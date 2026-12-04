@@ -5,3 +5,4 @@ date,big_gaps,gap_up_candidates,lone_day,paper_trades,logged_utc
 2026-12-01,0,0,True,0,2026-12-01 21:44
 2026-12-02,0,0,True,0,2026-12-02 21:44
 2026-12-03,5,2,False,0,2026-12-03 21:43
+2026-12-04,1,0,True,0,2026-12-04 21:43
