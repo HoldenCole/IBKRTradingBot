@@ -1,0 +1,23 @@
+{
+  "headline": "A flat week under a rising yield",
+  "deck": "The S&P 500 ended the week where it started, at <b>7,297</b>. The 10-year yield rose 9 bp to <b>5.02%</b> and the dollar is at its one-year high. Daily bars have turned up while the weekly decline grinds into week 5. The S&P 500 is <b>1.0%</b> below the 10-month line that will set January's regime.",
+  "changed": [
+    "<b>Daily cycle crossed zero.</b> The S&P 500 daily cycle moved above zero after 32 days below. The weekly cycle is still declining.",
+    "<b>Yields up.</b> The 10-year rose 9 bp to 5.02% and the 5-year 11 bp to 4.86%. Long Treasuries lost 0.9%.",
+    "<b>Metals bounced.</b> Gold rose 3.9%, silver 5.8% and gold miners 4.6%. Brent fell 4.0%.",
+    "<b>Rotation inside a flat tape.</b> Industrials gained 3.1% and energy 2.0%. Financials lost 1.2%."
+  ],
+  "watch": [
+    "<b>Weekly flip.</b> A turn up in the weekly cycle with the trend decline in week 4 or later has preceded firmer quarters while the monthly holds.",
+    "<b>Regime dials.</b> The S&P 500 needs +1.0% and commodities +1.6% to regain their 10-month lines by the December close.",
+    "<b>Monthly washout line.</b> 19% of members are in a monthly cycle decline, 31 points short of the 50% washout line.",
+    "<b>Rates.</b> The 10-year yield is back above 5%, 86 bp higher than at the start of the year."
+  ],
+  "qb": "Two clocks point up, one down. The <b>daily</b> cycle crossed above zero this week. The <b>weekly</b> cycle is in week 5 of its decline and the weekly trend in week 3. The <b>monthly</b> readings are still above zero, after 44 and 41 months, while 19% of members are in a monthly cycle decline.",
+  "nasdaq": "The Nasdaq-100 weekly trend reached week 4 of its decline, one week ahead of the S&P 500. Both monthly readings remain above zero.",
+  "equities": "A flat index hid a rotation. The S&P 500 finished the week unchanged while the equal-weight index rose 0.6%. Industrials gained 3.1%, energy 2.0% and utilities 1.6%. Financials lost 1.2%. Technology rose 0.4% and is still 20.4% below its high.",
+  "macro": "Rates moved against stocks. The 10-year yield rose 9 bp to 5.02% and the 5-year 11 bp to 4.86%. The dollar index gained 0.9% to 104.9, within 0.1% of its one-year high, and the euro fell 1.5%. VIX eased 9.0% to 21.7. Long Treasuries lost 0.9% and high-yield bonds 0.3%.",
+  "commodities": "Precious metals rebounded. Gold rose 3.9% to 3,783 and silver 5.8%, though both remain well below their 200-day averages. Gold miners gained 4.6%. Brent fell 4.0% while WTI was flat at 83.15. No mean-reversion rule fired.",
+  "technicals": "No closing buy trigger fired. SPY closed inside its Bollinger band with a 2-day RSI of 13.1 after a weak Friday, close to but above the usual oversold line of 10. QQQ also closed inside its band.",
+  "model": "Growth is the regime in force for December. Both dials now sit below their 10-month lines: the S&P 500 by 1.0% and commodities by 1.6%. On today's prices January would be Deflation. The quadrant balances flag is Intact, a disagreement that has more often been a whipsaw than a real exit."
+}
