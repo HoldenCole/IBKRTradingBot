@@ -80,3 +80,7 @@ The 3x swing plan remains the only fully tested strategy for this account.
 ## Update 2026-11-27 (entry 115): why the swing plan works
 
 The edge is buying sharp dips in US large-cap growth funds and selling once the bounce finishes. It is real timing (random entries make about a third as much), it is out of the market 85% of the time, which is why 3x survives, and its pay rises with fear (VIX above 30: +2.6% a trade at 1x). The same rules transfer to 8 of 21 other instruments, mainly semis, tech, discretionary and emerging markets, and fail on commodities, bonds, gold, small caps and most foreign indices. None of five candidate changes improved it in every era; a T-bill fund for idle cash is a lead once yields are high. See PORTFOLIOS.md entry 115.
+
+## Update 2026-12-16: account moved to FINRA's intraday margin rules
+
+The investor reports the account now runs under FINRA's intraday margin standard (Regulatory Notice 26-10, effective 4 June 2026, brokers phasing in to October 2027), which replaces the pattern-day-trader rule: no day-trade count and no $25,000 minimum; the broker instead limits intraday margin exposure. Effect on this project: same-day round trips are no longer capped, so intraday ideas (for example the gap fade of entry 92, which is open-to-close) are no longer blocked by account size. The swing plan holds for days and was never a day-trade strategy. A cash account or unlevered use of 3x funds needs no margin either way.
