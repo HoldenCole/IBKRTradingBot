@@ -2224,3 +2224,20 @@ User direction: look at adding entry 119's trend rule as an option under VAGG. P
 The modern window runs to November 2026, past the official September figures (+35.3%); the drawdown matches. **0 of 3 variants pass.**
 
 **Reading.** The sleeve is a weaker version of something VAGG already does. VAGG's regime switch is itself a trend-and-cycle rule, it earns more in every regime (Growth +4.9% a month against the sleeve's +2.0%; Deflation +4.3% against +0.9%), and the two move together (monthly correlation 0.65-0.76). The 17-fund sleeve did fall less in VAGG's six worst months (-5% to -13% against -21% to -27%), but it shaved only about 2.6 points off VAGG's modern drawdown and none off the earlier one, while costing 3-6 points of return a year. As a stand-alone rule for the small account (entry 119) it remains an idea; as part of VAGG it does not earn its place. No change to the matrix; any change is the investor's decision.
+
+## The swing signal held in levered tech (2026-12-17, entry 121)
+
+User direction: the swing plan is the best strategy so far; use its signal to go long levered tech. Pre-registered in `research/swing/PREREGISTRATION_121.md`. Code: `research/swing/study_signal_tech.py`; output in `research/swing/signal_tech_output.txt`.
+
+Same signals (SPY and QQQ dips), regime gate, exits and two slots. Only the fund held changes. Synthetic 3x, 9 bp a side, idle cash at zero, from July 2000.
+
+| every slot holds | CAGR | max DD | 2000-06 | 2007-16 | 2017-26 |
+|---|---|---|---|---|---|
+| live plan: 3x SPY or 3x QQQ, as signalled | +11.1% | -39% | +9.3% / -15% | +8.9% / -38% | +14.5% / -39% |
+| 3x QQQ | +11.2% | -43% | +9.0% / -18% | +8.4% / -38% | +15.6% / -43% |
+| 3x technology (XLK) | +12.1% | -43% | +6.4% / -21% | +8.0% / -35% | +20.6% / -43% |
+| 3x semiconductors (SMH) | +19.7% | -46% | +11.2% / -31% | +15.4% / -39% | +30.4% / -46% |
+
+Real funds, 2011-2026: live plan +10.1% / -39%; all-TQQQ +10.6% / -44%; all-TECL +13.2% / -43%; all-SOXL +21.7% / -46%.
+
+**Reading.** No variant passes the pre-registered gate (more return without a deeper drawdown in every era). Semiconductors is the exception worth noting: it earned more in all three eras, including 2000-2006 when the technology crash was still under way, so it is not only the recent semis boom. The price is a deeper fall in every era, worst in 2000-2006 (-31% against -15%). Broad tech and all-QQQ add little. The live plan is unchanged; holding semis on the same signal trades drawdown for return and is the investor's decision.
