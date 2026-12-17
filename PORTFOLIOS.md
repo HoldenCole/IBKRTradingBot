@@ -2243,3 +2243,24 @@ Real funds, 2011-2026: live plan +10.1% / -39%; all-TQQQ +10.6% / -44%; all-TECL
 **Reading.** No variant passes the pre-registered gate (more return without a deeper drawdown in every era). Semiconductors is the exception worth noting: it earned more in all three eras, including 2000-2006 when the technology crash was still under way, so it is not only the recent semis boom. The price is a deeper fall in every era, worst in 2000-2006 (-31% against -15%). Broad tech and all-QQQ add little. The live plan is unchanged; holding semis on the same signal trades drawdown for return and is the investor's decision.
 
 **Adopted as a parallel paper strategy (2026-12-17).** The investor chose to run the semis version beside the live plan. `src/portfolio/swing_soxl_logger.py` takes every signal and date from `paper/swing_trades.csv` and records the same trade held in SOXL (9 bp a side) in `paper/swing_soxl_trades.csv`, one row when each live trade closes, starting with swing trade 3 (entered 15 December). The daily run reports it beside the live 3x return. The live swing plan is unchanged.
+
+## The swing signal as a lever-up / trim switch in the matrix (2026-12-17, entry 122)
+
+User direction: use the swing signal to tell the main strategy when to lever up and when to trim. Pre-registered in `research/PREREGISTRATION_122.md`. Code: `research/lever_switch.py`; output in `research/lever_switch_output.txt`.
+
+The Nasdaq leg of each cell moves one notch on the 1x/2x/3x ladder (QQQ/QLD/TQQQ): up while the swing dip rule holds, down while the mirror "stretched" rule holds (2-day RSI above 90 and a close above the upper band). Everything else is the v9 matrix. Lever-up was active on about 14% of days, trim on about 12%.
+
+| tier, variant | 2007-2026 CAGR / Sortino / max DD | 1987-2006 CAGR / Sortino / max DD |
+|---|---|---|
+| AGG, v9 | +26.1% / 1.35 / -33.2% | +22.4% / 0.99 / -42.5% |
+| AGG, lever up on dips | +27.4% / 1.24 / -37.7% | +24.6% / 0.95 / -48.6% |
+| AGG, trim when stretched | +25.6% / 1.36 / -33.2% | +21.8% / 0.99 / -41.9% |
+| AGG, both | +26.9% / 1.25 / -37.7% | +24.0% / 0.94 / -48.4% |
+| MOD, v9 | +14.7% / 1.65 / -14.3% | +14.0% / 1.42 / -24.5% |
+| MOD, lever up on dips | +15.3% / 1.50 / -18.6% | +15.1% / 1.28 / -25.8% |
+| VAGG, v9 | +33.2% / 1.14 / -46.8% | +27.3% / 0.79 / -60.0% |
+| VAGG, both | +32.5% / 1.15 / -46.6% | +26.2% / 0.78 / -59.6% |
+
+MOD's 1x leg cannot be trimmed and VAGG's 3x legs cannot be levered up, so those rows show little change. **0 of 9 pass.**
+
+**Reading.** Levering up on dips earns about what the extra leverage should and no more: return rises, but drawdowns deepen by 4-6 points and Sortino falls, because some dips keep going (2008, 2020, 2022). Trimming after strength only gives up return; short-term strength tends to continue. The swing edge is real as a separate short trade held in cash otherwise (entry 79). Inside a book that is already long the Nasdaq, it adds nothing beyond plain leverage. No change to the matrix.
