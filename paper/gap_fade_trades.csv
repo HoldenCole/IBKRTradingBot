@@ -1,0 +1,2 @@
+date,ticker,gap_excess,sigma,open,close,fade_raw,fade_excess,net_raw
+2026-12-17,MRNA,0.1737,0.0493,261.98,242.05,0.0761,0.0962,0.0741
