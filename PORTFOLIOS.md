@@ -2264,3 +2264,21 @@ The Nasdaq leg of each cell moves one notch on the 1x/2x/3x ladder (QQQ/QLD/TQQQ
 MOD's 1x leg cannot be trimmed and VAGG's 3x legs cannot be levered up, so those rows show little change. **0 of 9 pass.**
 
 **Reading.** Levering up on dips earns about what the extra leverage should and no more: return rises, but drawdowns deepen by 4-6 points and Sortino falls, because some dips keep going (2008, 2020, 2022). Trimming after strength only gives up return; short-term strength tends to continue. The swing edge is real as a separate short trade held in cash otherwise (entry 79). Inside a book that is already long the Nasdaq, it adds nothing beyond plain leverage. No change to the matrix.
+
+## The swing trade inside the main account (2026-12-17, entry 123)
+
+User direction: hold the model's book; when the swing trade triggers, either sell part of the book to fund it or use margin. Pre-registered in `research/PREREGISTRATION_123.md`. Code: `research/swing_in_book.py`; output in `research/swing_in_book_output.txt`. Swing slots were open on about 16% of days.
+
+| tier, funding, slot size | 2007-2026 CAGR / Sortino / max DD | 1987-2006 CAGR / Sortino / max DD |
+|---|---|---|
+| AGG alone | +26.1% / 1.35 / -33% | +22.1% / 1.00 / -43% |
+| AGG, sell the book, 25% a slot | +28.5% / 1.32 / -39% | +25.1% / 0.98 / -54% |
+| AGG, margin, 25% a slot | +31.8% / 1.28 / -45% | +28.1% / 0.96 / -62% |
+| AGG, sell the book, 50% a slot | +30.3% / 1.19 / -46% | +26.3% / 0.81 / -69% |
+| AGG, margin, 50% a slot | +36.2% / 1.10 / -58% | +31.4% / 0.79 / -80% |
+| MOD alone | +14.7% / 1.65 / -14% | +13.8% / 1.40 / -24% |
+| MOD, sell the book, 25% a slot | +18.5% / 1.32 / -27% | +18.6% / 1.06 / -45% |
+| VAGG alone | +33.2% / 1.14 / -47% | +26.9% / 0.79 / -60% |
+| VAGG, margin, 50% a slot | +41.8% / 1.00 / -66% | +32.9% / 0.65 / -89% |
+
+**0 of 12 pass.** Every version adds return and every version deepens the drawdown far more, so Sortino falls. The worst case is October 1987: the dip rule bought 3x days before the crash. Margin also has a practical limit, because brokers set maintenance on 3x funds at roughly three times the normal requirement. The swing plan works because it sits in cash between trades; stacking it on a fully invested book removes that cushion. No change; the swing plan stays a separate account.
