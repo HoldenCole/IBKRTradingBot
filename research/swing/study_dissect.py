@@ -53,8 +53,9 @@ def exit_rule(df, kind="SMA5"):
 
 # ------------------------------------------------------------------ engine (same order of events as study_standalone.run)
 def engine(data, feats, universe=("SPY", "QQQ"), slots=2, entry="UNION", rsi_max=10, exit_="SMA5", max_hold=10,
-           gate="full", lev_fn=None, random_p=None, seed=0, ret_from=None, start=START):
-    """ret_from maps a signal symbol to the symbol whose returns are held (e.g. SMH -> SOXL); default itself."""
+           gate="full", lev_fn=None, random_p=None, seed=0, ret_from=None, start=START, veto=None):
+    """ret_from maps a signal symbol to the symbol whose returns are held (e.g. SMH -> SOXL); default itself.
+    veto: a daily True/False series; no new trade opens at a close where it is True."""
     days = feats.index[feats.index >= start]
     n = len(days)
     rng = np.random.default_rng(seed)
@@ -72,6 +73,7 @@ def engine(data, feats, universe=("SPY", "QQQ"), slots=2, entry="UNION", rsi_max
     quad = feats["quad"].reindex(days).values
     frag = ((feats["spy_ext200"].between(0, 0.03)) & (feats["rvol20"] > 0.16)).reindex(days).fillna(False).values
     vix = feats["vix"].reindex(days).values
+    no_new = np.zeros(n, bool) if veto is None else veto.reindex(days).fillna(False).values.astype(bool)
     levs = sorted({3} | ({2} if lev_fn else set()))
     pos = {L: np.zeros(n) for L in levs}; expo = {L: np.zeros(n) for L in levs}
     sides = np.zeros(n)
@@ -95,6 +97,8 @@ def engine(data, feats, universe=("SPY", "QQQ"), slots=2, entry="UNION", rsi_max
         if gate in ("full", "nofrag"):
             ok = isinstance(quad[i], str) and quad[i] in "GR"
         if gate == "full" and frag[i]:
+            ok = False
+        if no_new[i]:
             ok = False
         free = slots - len(held)
         if ok and free > 0:
