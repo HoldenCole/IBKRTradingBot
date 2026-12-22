@@ -2282,3 +2282,20 @@ User direction: hold the model's book; when the swing trade triggers, either sel
 | VAGG, margin, 50% a slot | +41.8% / 1.00 / -66% | +32.9% / 0.65 / -89% |
 
 **0 of 12 pass.** Every version adds return and every version deepens the drawdown far more, so Sortino falls. The worst case is October 1987: the dip rule bought 3x days before the crash. Margin also has a practical limit, because brokers set maintenance on 3x funds at roughly three times the normal requirement. The swing plan works because it sits in cash between trades; stacking it on a fully invested book removes that cushion. No change; the swing plan stays a separate account.
+
+## Buying SOXL after a fast chip rebound (2026-12-22, entry 124)
+
+User direction: price holds information, so a sell-off like 22 December can be anticipated from technicals. Pre-registered in `research/swing/PREREGISTRATION_124.md`. Code: `research/swing/study_rebound_filter.py`; output in `research/swing/rebound_filter_output.txt`. The signal is the chip index up 12% or more in four sessions while still 20% or more below its one-year high. Data stop on 30 November 2026, so the December rebound that prompted the idea is excluded.
+
+**Part A, the filter on the SOXL swing strategy: too rare to judge.** It would have blocked 1 of 421 trades. The strategy buys dips, so it is almost never buying just after a fast rebound. No change.
+
+**Part B, the filter on its own: holds.**
+
+| 3x chip index | held every day | cash for five sessions after a fast rebound |
+|---|---|---|
+| 1995-2006 CAGR / max DD | -42.6% / -100% | -24.0% / -100% |
+| 2007-2026 CAGR / max DD | +6.7% / -98% | +12.1% / -98% |
+
+Shuffling the same spells to random dates beat the filter in 0.1% and 0.8% of 1,000 runs. All 27 neighbouring definitions raised CAGR in both eras. Added after the results: 3x chips fell in 19 of 28 spells in the first era and 8 of 9 in the second, and no single spell carries the result.
+
+**Reading.** Fast rebounds far below the high tend to give some back within a week. The effect is short: chips were usually higher three months later in the modern era. It does nothing for the drawdown of holding 3x chips. Two cautions: the forward returns on this definition had been looked at before the test was written, and the modern era has only nine spells. Use: a reason to wait a week before any discretionary SOXL purchase. It is informational and never trades.

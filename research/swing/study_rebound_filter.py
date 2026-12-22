@@ -131,11 +131,32 @@ def part_b(c, irx):
     print("   VERDICT B:", "HOLDS" if c1 and c2 and n >= 18 else "does not hold")
 
 
+def spell_detail(c, irx):
+    """Added after the results (descriptive): each modern spell, and the second-era gain with one spell left out."""
+    rf = (irx / 100 / 252).reindex(c.index).ffill()
+    lev = (3 * c.pct_change() - 2 * (rf + 0.01 / 252) - 0.0095 / 252).loc["1995-06-01":]
+    out = filter_on(c).shift(1, fill_value=False).reindex(lev.index)
+    print("\n=== Added after the results: spell by spell ===")
+    for k, (x, y) in ERAS_B.items():
+        l, o = lev.loc[x:y], out.loc[x:y].values
+        ln = spells(o); st = np.flatnonzero(np.diff(np.r_[0, o.astype(int)]) == 1); base = cagr(l.values)
+        r = [np.prod(1 + l.values[s:s + n]) - 1 for s, n in zip(st, ln)]
+        loo = []
+        for s, n in zip(st, ln):
+            q = o.copy(); q[s:s + n] = False; loo.append(cagr(held(l.values, q)) - base)
+        print(f"   {k}: 3x fell in {sum(v < 0 for v in r)} of {len(r)} spells; gain {100 * (cagr(held(l.values, o)) - base):+.1f} points, "
+              f"smallest gain with one spell left out {100 * min(loo):+.1f}")
+        if k == "2007-26":
+            for s, n, v, d in zip(st, ln, r, loo):
+                print(f"      {l.index[s].date()} {n:2d} sessions, 3x {v:+.0%}; gain without this spell {100 * d:+.1f}")
+
+
 def main():
     c = sox()
     print(f"^SOX {c.index[0].date()} to {c.index[-1].date()}")
     part_a(c)
     part_b(c, load()["^IRX"]["close"])
+    spell_detail(c, load()["^IRX"]["close"])
 
 
 if __name__ == "__main__":
