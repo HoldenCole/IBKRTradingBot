@@ -494,7 +494,7 @@ def page_technicals(d, f, c, n, total):
     body = (sec(7, "Technicals", c["technicals"])
             + f'<div class="fig">{C.technical_chart(px["SPY"], "SPY  ·  S&P 500 ETF")}</div>'
             + f'<div class="fig" style="margin-top:4pt">{C.technical_chart(px["QQQ"], "QQQ  ·  Nasdaq-100 ETF")}</div>'
-            + '<div class="gap"></div><h3>Which buy triggers fired on Friday<span class="sub">with what each has returned since 1993 (SPY) and 1999 (QQQ)</span></h3>'
+            + f'<div class="gap"></div><h3>Which buy triggers fired on {d["asof"]:%A}<span class="sub">with what each has returned since 1993 (SPY) and 1999 (QQQ)</span></h3>'
             + trigger_table(f)
             + '<p class="src">Backtest. Next 5 days is the mean return from the trigger close. 1-in-20 low is the fifth-percentile worst low over those five days. Any day: SPY +0.23%, QQQ +0.26%.</p>')
     return page(n, total, "Technicals", body, d)
