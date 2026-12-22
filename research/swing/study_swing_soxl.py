@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from research.swing.data import CACHE, load  # noqa: E402
+from research.swing.data import CACHE, fetch_ohlc, load  # noqa: E402
 from research.swing.lib import daily_features, perf, rsi, sma  # noqa: E402
 from research.swing.study_3x_family import read  # noqa: E402
 from research.swing.study_dissect import SIDE, account, engine, entry_rule  # noqa: E402
@@ -37,6 +37,8 @@ def world(kind):
         feats = feats.loc[:H[1]]; w["start"] = H[0]
     d["HOLD"] = d["SMH"]
     if kind == "real":
+        if not (CACHE / "lev3_SOXL.csv").exists():
+            fetch_ohlc("SOXL", "2010-03-01").to_csv(CACHE / "lev3_SOXL.csv")
         d["HOLD"] = read("SOXL").loc[:END]; w.update(start="2011-06-01", lev=1)
     return {**w, "d": d, "f": feats, "rf": rf}
 
@@ -144,5 +146,28 @@ def checks(names):
               f"worst year {yr.min():+.0%}; $1,000 + $150 a month: ${bal:,.0f} from ${paid:,.0f} paid in")
 
 
+def practice():
+    """Added after the results (descriptive): the benchmark's trades in the real SOXL, filled at the close or at the next open."""
+    w = world("real"); f = w["d"]["HOLD"]
+    res = engine(w["d"], w["f"], ret_from={"SPY": "HOLD", "QQQ": "HOLD"}, start=w["start"]); t = res["trades"]
+    nxt = f["open"].shift(-1); c = f["close"]
+    r = pd.Series([c[x] / c[e] - 1 - 2 * SIDE for e, x in zip(t.entry, t.exit)], index=t.exit)
+    late = pd.Series([nxt.get(x, np.nan) / nxt[e] - 1 - 2 * SIDE for e, x in zip(t.entry, t.exit)], index=t.exit)
+    last = pd.Series([nxt.get(x, np.nan) / c[e] - 1 - 2 * SIDE for e, x in zip(t.entry, t.exit)], index=t.exit)
+    hold = pd.Series([len(x) for x in t.rets])
+    print(f"\n=== Added after the results: the benchmark in the real SOXL, June 2011 on ===\n   {len(t)} trades, {len(t) / (len(res['days']) / 252):.0f} a year, "
+          f"median hold {hold.median():.0f} sessions, in the market {(sum(res['expo'].values()) > 0).mean():.0%} of days")
+    for lab, x in (("bought and sold at the close", r), ("both at the next open", late), ("bought at the close, sold next open", last)):
+        x = x.dropna(); print(f"   {lab:38s} mean {x.mean():+.2%}, won {(x > 0).mean():.0%}, average win {x[x > 0].mean():+.1%}, average loss {x[x <= 0].mean():+.1%}, "
+                              f"worst {x.min():+.0%}, best {x.max():+.0%}, half-slot compounded {(1 + x / 2).prod() ** (1 / (len(res['days']) / 252)) - 1:+.1%} a year")
+    a = account(res, w["rf"], lev_override=1); eq = (1 + a).cumprod(); dd = eq / eq.cummax() - 1; lo = dd.idxmin()
+    under = (dd < 0).astype(int); runs = under.groupby((under == 0).cumsum()).sum()
+    print(f"   worst fall {dd.min():+.0%}: from {eq.loc[:lo].idxmax().date()} to {lo.date()}; longest time below a previous high {runs.max() / 252:.1f} years; now {dd.iloc[-1]:+.0%}")
+    print("   by year: " + ", ".join(f"{y} {v:+.0%}" for y, v in ((1 + a).groupby(a.index.year).prod() - 1).items()))
+
+
 if __name__ == "__main__":
-    checks(sys.argv[1:]) if len(sys.argv) > 1 else candidates()
+    if sys.argv[1:] == ["practice"]:
+        practice()
+    else:
+        checks([x for x in sys.argv[1:] if x != "V3"]) if len(sys.argv) > 1 else candidates()

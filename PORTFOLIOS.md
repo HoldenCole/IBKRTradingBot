@@ -2299,3 +2299,34 @@ User direction: price holds information, so a sell-off like 22 December can be a
 Shuffling the same spells to random dates beat the filter in 0.1% and 0.8% of 1,000 runs. All 27 neighbouring definitions raised CAGR in both eras. Added after the results: 3x chips fell in 19 of 28 spells in the first era and 8 of 9 in the second, and no single spell carries the result.
 
 **Reading.** Fast rebounds far below the high tend to give some back within a week. The effect is short: chips were usually higher three months later in the modern era. It does nothing for the drawdown of holding 3x chips. Two cautions: the forward returns on this definition had been looked at before the test was written, and the modern era has only nine spells. Use: a reason to wait a week before any discretionary SOXL purchase. It is informational and never trades.
+
+## A good way to swing SOXL (2026-12-22, entry 125)
+
+User direction: find a good way to swing SOXL. Pre-registered in `research/swing/PREREGISTRATION_125.md`. Code: `research/swing/study_swing_soxl.py`; output in `research/swing/swing_soxl_output.txt`. The benchmark is the strategy already on paper (entry 121): buy SOXL when SPY or QQQ makes a qualifying dip, sell when that index closes above its 5-day average or after 10 days. June 1995 to June 2000 is a holdout no SOXL swing rule had been tested on.
+
+| CAGR / max DD | 2000-06 | 2007-16 | 2017-26 | holdout 1995-00 | 2000-26 |
+|---|---|---|---|---|---|
+| **SPY/QQQ dips in SOXL (benchmark)** | +11.2% / -31% | +15.3% / -39% | +30.4% / -46% | +36.6% / -59% | +19.6% / -46% |
+| chips' own dips | +2.4% / -34% | +16.2% / -29% | +23.6% / -50% | +5.9% / -81% | +15.3% / -50% |
+| SPY, QQQ and chip dips | +11.1% / -28% | +15.4% / -38% | +32.2% / -50% | +34.7% / -71% | +20.3% / -50% |
+| only when chips dip too | +5.8% / -31% | +11.7% / -38% | +16.3% / -42% | +23.6% / -49% | +11.9% / -42% |
+| smaller when volatile | +11.5% / -30% | +15.3% / -39% | +28.4% / -46% | +29.9% / -58% | +19.0% / -46% |
+| chips' own exit | +10.7% / -23% | +15.1% / -39% | +33.3% / -47% | +17.4% / -75% | +20.5% / -47% |
+| chips above 200-day only | +8.7% / -13% | +13.1% / -23% | +22.2% / -46% | +68.5% / -45% | +15.3% / -46% |
+| 50-day breakout | -11.7% / -68% | -4.0% / -56% | +8.5% / -69% | +76.8% / -55% | -1.5% / -85% |
+| half dips, half breakout | +0.3% / -25% | +7.1% / -36% | +23.6% / -56% | +69.8% / -41% | +11.2% / -56% |
+| one full slot | +9.4% / -41% | +13.9% / -39% | +25.6% / -62% | +57.1% / -64% | +17.0% / -62% |
+
+**0 of 9 pass.** The benchmark beat the 95th percentile of random entries (+19.6% against +11.0%).
+
+Real SOXL, June 2011 to November 2026: +21.6% a year, worst fall -46%, 283 trades (18 a year), 69% won, average win +7.4%, average loss -8.3%, worst trade -32%, median hold 3 sessions, longest time below a previous high 3.3 years. From $1,000 plus $150 a month: $303,577 ($132,312 to the end of 2025). Buying and holding SOXL made more ($570,023) through a 90% fall.
+
+Added after the results, fills:
+
+| buy / sell | mean trade | a year |
+|---|---|---|
+| close / close | +2.53% | +23.1% |
+| next open / next open | +1.46% | +11.7% |
+| close / next open | +2.61% | +23.5% |
+
+**Reading.** The broad market's dip is a better signal for SOXL than SOXL's own chart, because chip dips on their own often keep going. Nothing tried improves on it. What matters most in practice is buying at the close on the signal day; waiting for the next open gives up about half the return. The sale can wait. No rule change. The next step is execution: trigger prices before the close.
