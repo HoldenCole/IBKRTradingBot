@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.data.weeks import prior_week_end
 from src.data.yahoo import fetch_yahoo_daily
 from src.portfolio import trend_cycle as tc
 
@@ -34,13 +35,23 @@ COMMODITIES = [("WTI crude", "CL=F"), ("Brent crude", "BZ=F"), ("Natural gas", "
 EXTRA = ["SPY", "QQQ", "DBC", "XLE", "GDX", "TLT"]
 
 
-def _cached(name: str, builder):
+def _cached(name: str, builder, asof: pd.Timestamp | None = None):
+    """Reuse a sweep under 12 hours old, or for a past date any sweep made on or after that date."""
     f = CACHE / name
-    if f.exists() and time.time() - f.stat().st_mtime < MAX_AGE_S:
-        return pickle.load(open(f, "rb"))
+    if f.exists():
+        made = pd.Timestamp(f.stat().st_mtime, unit="s")
+        if time.time() - f.stat().st_mtime < MAX_AGE_S or (asof is not None and made.normalize() > asof):
+            return pickle.load(open(f, "rb"))
     out = builder()
     CACHE.mkdir(parents=True, exist_ok=True)
     pickle.dump(out, open(f, "wb"))
+    return out
+
+
+def monthly_asof(monthly: pd.Series, daily: pd.Series, asof: pd.Timestamp) -> pd.Series:
+    """Month-end bars as they stood on asof: completed months, plus asof's month at its latest close."""
+    out = monthly[monthly.index < asof.replace(day=1)].copy()
+    out.loc[asof.to_period("M").to_timestamp("M")] = float(daily[daily.index <= asof].iloc[-1])
     return out
 
 
@@ -97,7 +108,12 @@ def classifier_history(spy: pd.Series, dbc: pd.Series) -> pd.DataFrame:
     return pd.DataFrame(out).dropna()
 
 
-def gather(verbose: bool = True) -> dict:
+def gather(verbose: bool = True, asof: pd.Timestamp | None = None) -> dict:
+    """asof rebuilds a past report: every series is cut at that date, and prices are restated to the
+    level quoted then (Yahoo's adjusted history moves with each later dividend). Index membership is today's."""
+    past = pd.Timestamp(asof) if asof is not None else None
+    cut = (lambda s: s[s.index <= past]) if past is not None else (lambda s: s)
+
     def say(x):
         if verbose:
             print(x, flush=True)
@@ -109,17 +125,20 @@ def gather(verbose: bool = True) -> dict:
     px = {}
     for s in syms:
         try:
-            px[s] = fetch_yahoo_daily(s, rng="2y")
+            px[s] = cut(fetch_yahoo_daily(s, rng="2y"))
+            if past is not None:
+                px[s] = px[s] * (float(cut(tc.fetch_close(s, rng="1y")).iloc[-1]) / float(px[s].iloc[-1]))
         except Exception as exc:  # noqa: BLE001
             say(f"  {s}: failed ({exc})")
     d["px"] = px
     asof = px["SPY"].index[-1]
+    if past is not None and asof != past:
+        raise ValueError(f"{past.date()} is not a trading day")
     d["asof"] = asof
-    wk_prev = px["SPY"].index[-6]
-    anchors = {"wk": wk_prev, "mtd": asof.replace(day=1) - pd.Timedelta(days=1),
+    anchors = {"wk": prior_week_end(asof), "mtd": asof.replace(day=1) - pd.Timedelta(days=1),
                "ytd": pd.Timestamp(asof.year, 1, 1) - pd.Timedelta(days=1)}
     d["anchors"] = anchors
-    d["week_start"] = px["SPY"].index[-5]
+    d["week_start"] = px["SPY"].index[px["SPY"].index > anchors["wk"]][0]
 
     d["indices"] = [perf_row(n, s, px[s], anchors) for n, s in INDICES if s in px]
     d["sectors"] = [perf_row(n, s, px[s], anchors) for n, s in SECTORS if s in px]
@@ -131,17 +150,19 @@ def gather(verbose: bool = True) -> dict:
 
     # --- quadrant balances: index states (long unadjusted closes) and member balances
     say("quadrant balances: index states")
-    d["idx_close"] = {name: tc.fetch_close(sym, rng="10y") for name, sym in (("S&P 500", "^GSPC"), ("Nasdaq-100", "^NDX"))}
+    d["idx_close"] = {name: cut(tc.fetch_close(sym, rng="10y")) for name, sym in (("S&P 500", "^GSPC"), ("Nasdaq-100", "^NDX"))}
     d["states"] = {name: tc.index_states(c) for name, c in d["idx_close"].items()}
     d["idx_monthly"] = {name: tc.fetch_bars(sym, "1mo", "1995-01-01") for name, sym in (("S&P 500", "^GSPC"), ("Nasdaq-100", "^NDX"))}
+    if past is not None:
+        d["idx_monthly"] = {k: monthly_asof(m, d["idx_close"][k], past) for k, m in d["idx_monthly"].items()}
     d["sector_states"] = {}
     for n, s in SECTORS:
         try:
-            d["sector_states"][s] = tc.index_states(tc.fetch_close(s, rng="10y"))
+            d["sector_states"][s] = tc.index_states(cut(tc.fetch_close(s, rng="10y")))
         except Exception:  # noqa: BLE001
             pass
     say("quadrant balances: member sweep (cached 12h)")
-    member_daily = _cached("report_members_1d.pkl", lambda: tc.fetch_member_closes(tc.fetch_sp500_members()))
+    member_daily = _cached("report_members_1d.pkl", lambda: tc.fetch_member_closes(tc.fetch_sp500_members()), past)
     fetch_bars = tc.fetch_bars
 
     def monthly():
@@ -153,7 +174,10 @@ def gather(verbose: bool = True) -> dict:
                 pass
             time.sleep(0.1)
         return out
-    member_monthly = _cached("report_members_1mo.pkl", monthly)
+    member_monthly = _cached("report_members_1mo.pkl", monthly, past)
+    if past is not None:
+        member_monthly = {k: monthly_asof(m, member_daily[k], past) for k, m in member_monthly.items() if k in member_daily}
+        member_daily = {k: cut(v) for k, v in member_daily.items()}
     d["balances"] = tc.quadrant_balances(member_daily)
     d["balance_hist"] = balance_history(member_daily, member_monthly)
     d["flag"] = tc.market_flag(d["states"]["S&P 500"], d["balances"])

@@ -170,7 +170,7 @@ Everything under `paper/` is append-only. Never edit or restate a row.
 | File | Written by | Meaning |
 |---|---|---|
 | `paper/ledger.csv` | monthly routine | The regime and every tier's book for each month, with the signals behind it |
-| `paper/watch.csv`, `paper/weekly.csv` | Saturday routine | Distance of each dial from its line, the provisional regime, the week |
+| `paper/watch.csv`, `paper/weekly.csv` | Saturday routine | Distance of each dial from its line, the provisional regime, the week. Weekly changes run from the prior week's last close; rows logged before 22 December 2026 counted five sessions instead, which was wrong for Thanksgiving week, so 27 November has a second, corrected row |
 | `paper/trend_cycle.csv` | daily routine | Quadrant Balances codes, member balances and the flag |
 | `paper/swing_trades.csv`, `paper/swing_daily.csv` | daily routine | The standalone swing paper account |
 | `paper/swing_live_account.json`, `paper/swing_live_orders.csv`, `paper/swing_live_trades.csv` | `src/portfolio/swing_live.py` | The live 3x swing account ($1,000 start, about $150 a month added): orders issued before each close, fills booked at the close until the real fill is confirmed |

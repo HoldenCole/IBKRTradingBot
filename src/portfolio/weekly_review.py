@@ -29,6 +29,7 @@ from pathlib import Path
 import pandas as pd
 from loguru import logger
 
+from src.data.weeks import week_return
 from src.data.yahoo import _ssl_context, fetch_yahoo_daily, fetch_yahoo_monthly
 from src.portfolio.matrix import R_TILT, TIERS, resolve_allocation
 from src.portfolio.paper_logger import (
@@ -41,11 +42,6 @@ from src.regime.quadrant import SMA_MONTHS, Quadrant
 
 WEEKLY_PATH = Path(__file__).resolve().parents[2] / "paper" / "weekly.csv"
 KEY_ASSETS = ["SPY", "QQQ", "XLE", "ERX", "DBC", "USO", "GLD", "GDX", "TLT", "SHY"]
-
-
-def _ret(s: pd.Series, n: int) -> float:
-    s = s.dropna()
-    return float(s.iloc[-1] / s.iloc[-1 - n] - 1) if len(s) > n else float("nan")
 
 
 def _mtd(s: pd.Series) -> float:
@@ -116,7 +112,7 @@ def run_review(tier: str = "AGG", balance: bool = False, today: date | None = No
     # 1. the week
     print(f"\n=== WEEKLY REVIEW — prices through {asof} · ledger month {month} ({in_force}, matrix restated={restated}) ===")
     print("1) The week / month-to-date:")
-    print("   " + "  ".join(f"{t} {_ret(prices[t], 5):+.1%}" for t in KEY_ASSETS if t in prices))
+    print("   " + "  ".join(f"{t} {week_return(prices[t]):+.1%}" for t in KEY_ASSETS if t in prices))
     print("   MTD: " + "  ".join(f"{t} {_mtd(prices[t]):+.1%}" for t in KEY_ASSETS if t in prices))
 
     # 2. boundaries + fragility (logs the watch row)
@@ -153,9 +149,9 @@ def run_review(tier: str = "AGG", balance: bool = False, today: date | None = No
 
     # 4. live book week
     book = allocs[tier]
-    legs = {a: (_ret(prices[a], 5), _mtd(prices[a])) for a in book if a in prices}
+    legs = {a: (week_return(prices[a]), _mtd(prices[a])) for a in book if a in prices}
     wk = sum(book[a] * legs[a][0] for a in legs); mtd = sum(book[a] * legs[a][1] for a in legs)
-    print(f"4) Live {tier} book: week {wk:+.2%}, MTD {mtd:+.2%}  (SPY week {_ret(prices['SPY'], 5):+.2%}, MTD {_mtd(prices['SPY']):+.2%})")
+    print(f"4) Live {tier} book: week {wk:+.2%}, MTD {mtd:+.2%}  (SPY week {week_return(prices['SPY']):+.2%}, MTD {_mtd(prices['SPY']):+.2%})")
     print("   legs: " + "  ".join(f"{a} {book[a]:.0%}: wk {legs[a][0]:+.1%} (contrib {book[a]*legs[a][0]:+.2%})" for a in legs))
 
     # 5. paper MTM
@@ -173,8 +169,8 @@ def run_review(tier: str = "AGG", balance: bool = False, today: date | None = No
     row = {"asof": str(asof), "logged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "spy_dist": w["spy_dist"], "dbc_dist": w["dbc_dist"], "provisional": w["provisional"], "in_force": w["in_force"],
            "prov_breadth": br, "fragile": w["fragile_now"],
-           "spy_wk": round(_ret(prices["SPY"], 5), 4), "qqq_wk": round(_ret(prices["QQQ"], 5), 4), "xle_wk": round(_ret(prices["XLE"], 5), 4),
-           "dbc_wk": round(_ret(prices["DBC"], 5), 4), "gld_wk": round(_ret(prices["GLD"], 5), 4), "tlt_wk": round(_ret(prices["TLT"], 5), 4),
+           "spy_wk": round(week_return(prices["SPY"]), 4), "qqq_wk": round(week_return(prices["QQQ"]), 4), "xle_wk": round(week_return(prices["XLE"]), 4),
+           "dbc_wk": round(week_return(prices["DBC"]), 4), "gld_wk": round(week_return(prices["GLD"]), 4), "tlt_wk": round(week_return(prices["TLT"]), 4),
            f"{tier.lower()}_book_wk": round(wk, 4), "balance_q4": (bal or {}).get("q4"), "balance_dominant": (bal or {}).get("dominant")}
     WEEKLY_PATH.parent.mkdir(parents=True, exist_ok=True)
     is_new = not WEEKLY_PATH.exists()

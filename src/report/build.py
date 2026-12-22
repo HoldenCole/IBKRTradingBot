@@ -292,6 +292,7 @@ def cover(d: dict, f: dict, c: dict, total: int) -> str:
 <div class="kicker">This week</div>
 <div class="headline">{c["headline"]}</div>
 <div class="deck">{c["deck"]}</div>
+{f'<p class="src"><b>Corrected edition.</b> {c["correction"]}</p>' if c.get("correction") else ""}
 {board(d)}
 <div class="trio">{flag_card(d, f)}
 <div><h3>What changed</h3><ul class="pts">{li(c["changed"])}</ul></div>
@@ -625,12 +626,13 @@ def build(d: dict) -> Path:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cached", action="store_true", help="reuse the last gathered data")
+    ap.add_argument("--asof", help="rebuild a past report, YYYY-MM-DD (a trading day)")
     a = ap.parse_args()
-    pk = D.CACHE / "report_data.pkl"
+    pk = D.CACHE / (f"report_data_{a.asof}.pkl" if a.asof else "report_data.pkl")
     if a.cached and pk.exists():
         d = pickle.load(open(pk, "rb"))
     else:
-        d = D.gather()
+        d = D.gather(asof=a.asof)
         pickle.dump(d, open(pk, "wb"))
     print(build(d))
 

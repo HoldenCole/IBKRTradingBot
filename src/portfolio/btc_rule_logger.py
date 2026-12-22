@@ -71,7 +71,7 @@ def log() -> list[dict]:
             eq = float(prev[-1]["rule_equity"])
     new = []
     for per, r in t.iterrows():
-        if str(per) in done:
+        if done and str(per) <= max(done):                     # forward record only: never backfill earlier months
             continue
         if not done and not new:
             eq = 1.0                                           # first logged month starts the forward record
