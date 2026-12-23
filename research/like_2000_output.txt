@@ -1,0 +1,49 @@
+prices to 2026-12-23 SPY 734.44 S&P 500 7378.44
+
+S&P 500 as it was, January portfolio: average of four start dates
+  VAGG  worst fall -40% (-48% to -32%), lowest value 11,954, low after 1 months | after 1m -32%  3m -35%  6m -32%  12m -28%  24m -23%  end 2003 +64% | months to get back [37, 35, 37, 19]
+  AGG   worst fall -19% (-21% to -17%), lowest value 16,154, low after 1 months | after 1m -14%  3m -16%  6m -13%  12m -4%  24m +10%  end 2003 +99% | months to get back [18, 14, 9, 9]
+  HALF  worst fall -12% (-14% to -10%), lowest value 17,511, low after 1 months | after 1m -9%  3m -11%  6m -7%  12m +1%  24m +13%  end 2003 +80% | months to get back [9, 9, 8, 8]
+  MOD   worst fall -7% (-7% to -7%), lowest value 18,828, low after 31 months | after 1m -3%  3m -5%  6m -2%  12m +6%  24m +17%  end 2003 +61% | months to get back [31, 31, 31, 31]
+  SPY   worst fall -48% (-48% to -48%), lowest value 10,511, low after 30 months | after 1m -3%  3m -5%  6m -5%  12m -24%  24m -24%  end 2003 -23% | months to get back [None, None, None, None]
+  QQQ   worst fall -83% (-83% to -83%), lowest value 3,430, low after 30 months | after 1m -23%  3m -21%  6m -21%  12m -64%  24m -70%  end 2003 -69% | months to get back [None, None, None, None]
+  QLD   worst fall -99% (-99% to -99%), lowest value 250, low after 30 months | after 1m -44%  3m -46%  6m -49%  12m -92%  24m -96%  end 2003 -96% | months to get back [None, None, None, None]
+
+S&P 500 as it was, after a 12% rally, from 100% QLD: average of four start dates
+  VAGG  worst fall -81% (-83% to -75%), lowest value 3,908, low after 3 months | after 1m -64%  3m -74%  6m -74%  12m -75%  24m -73%  end 2003 -40% | months to get back [None, None, None, None]
+  AGG   worst fall -67% (-71% to -62%), lowest value 6,550, low after 4 months | after 1m -52%  3m -62%  6m -60%  12m -58%  24m -51%  end 2003 -11% | months to get back [None, None, 43, None]
+  HALF  worst fall -50% (-53% to -46%), lowest value 10,118, low after 4 months | after 1m -36%  3m -44%  6m -43%  12m -39%  24m -31%  end 2003 +5% | months to get back [45, None, 41, 42]
+  MOD   worst fall -32% (-34% to -30%), lowest value 13,678, low after 4 months | after 1m -20%  3m -26%  6m -25%  12m -20%  24m -12%  end 2003 +21% | months to get back [30, 37, 29, 28]
+  SPY   worst fall -48% (-48% to -48%), lowest value 10,511, low after 30 months | after 1m -3%  3m -5%  6m -5%  12m -24%  24m -24%  end 2003 -23% | months to get back [None, None, None, None]
+  QQQ   worst fall -83% (-83% to -83%), lowest value 3,430, low after 30 months | after 1m -23%  3m -21%  6m -21%  12m -64%  24m -70%  end 2003 -69% | months to get back [None, None, None, None]
+  QLD   worst fall -99% (-99% to -99%), lowest value 250, low after 30 months | after 1m -44%  3m -46%  6m -49%  12m -92%  24m -96%  end 2003 -96% | months to get back [None, None, None, None]
+
+S&P 500 with tech at 43%, January portfolio: average of four start dates
+  VAGG  worst fall -40% (-48% to -32%), lowest value 11,954, low after 1 months | after 1m -32%  3m -35%  6m -31%  12m -26%  24m -23%  end 2003 +68% | months to get back [35, 35, 37, 19]
+  AGG   worst fall -19% (-21% to -17%), lowest value 16,154, low after 1 months | after 1m -14%  3m -16%  6m -13%  12m -4%  24m +10%  end 2003 +100% | months to get back [14, 14, 9, 8]
+  HALF  worst fall -13% (-14% to -11%), lowest value 17,489, low after 1 months | after 1m -9%  3m -11%  6m -7%  12m +1%  24m +13%  end 2003 +81% | months to get back [9, 9, 8, 8]
+  MOD   worst fall -7% (-7% to -7%), lowest value 18,790, low after 23 months | after 1m -3%  3m -5%  6m -2%  12m +6%  24m +16%  end 2003 +61% | months to get back [8, 31, 31, 31]
+  SPY   worst fall -53% (-53% to -53%), lowest value 9,490, low after 30 months | after 1m -6%  3m -8%  6m -7%  12m -29%  24m -30%  end 2003 -29% | months to get back [None, None, None, None]
+  QQQ   worst fall -83% (-83% to -83%), lowest value 3,430, low after 30 months | after 1m -23%  3m -21%  6m -21%  12m -64%  24m -70%  end 2003 -69% | months to get back [None, None, None, None]
+  QLD   worst fall -99% (-99% to -99%), lowest value 250, low after 30 months | after 1m -44%  3m -46%  6m -49%  12m -92%  24m -96%  end 2003 -96% | months to get back [None, None, None, None]
+
+S&P 500 with tech at 43%, after a 12% rally, from 100% QLD: average of four start dates
+  VAGG  worst fall -74% (-81% to -70%), lowest value 5,171, low after 3 months | after 1m -61%  3m -68%  6m -69%  12m -69%  24m -65%  end 2003 -23% | months to get back [None, None, None, None]
+  AGG   worst fall -55% (-60% to -51%), lowest value 9,016, low after 4 months | after 1m -43%  3m -51%  6m -50%  12m -46%  24m -37%  end 2003 +17% | months to get back [None, 38, 39, 41]
+  HALF  worst fall -40% (-43% to -36%), lowest value 12,012, low after 4 months | after 1m -30%  3m -35%  6m -35%  12m -30%  24m -21%  end 2003 +24% | months to get back [42, 35, 37, 30]
+  MOD   worst fall -25% (-27% to -22%), lowest value 15,007, low after 5 months | after 1m -16%  3m -20%  6m -20%  12m -14%  24m -5%  end 2003 +31% | months to get back [29, 27, 28, 18]
+  SPY   worst fall -53% (-53% to -53%), lowest value 9,490, low after 30 months | after 1m -6%  3m -8%  6m -7%  12m -29%  24m -30%  end 2003 -29% | months to get back [None, None, None, None]
+  QQQ   worst fall -83% (-83% to -83%), lowest value 3,430, low after 30 months | after 1m -23%  3m -21%  6m -21%  12m -64%  24m -70%  end 2003 -69% | months to get back [None, None, None, None]
+  QLD   worst fall -99% (-99% to -99%), lowest value 250, low after 30 months | after 1m -44%  3m -46%  6m -49%  12m -92%  24m -96%  end 2003 -96% | months to get back [None, None, None, None]
+
+Aggressive after a rally, month by month, first 24 
+2000-03 0.87 QLD 100% S&P +6%; 2000-04 0.53 QLD 100% S&P +2%; 2000-05 0.35 QLD 0% S&P +0%; 2000-06 0.35 QLD 0% S&P +2%; 2000-07 0.33 QLD 0% S&P +0%; 2000-08 0.38 QLD 0% S&P +5%; 2000-09 0.37 QLD 0% S&P -1%; 2000-10 0.37 QLD 0% S&P -2%; 2000-11 0.39 QLD 0% S&P -9%; 2000-12 0.40 QLD 0% S&P -8%; 2001-01 0.40 QLD 0% S&P -4%; 2001-02 0.40 QLD 0% S&P -12%; 2001-03 0.38 QLD 0% S&P -16%; 2001-04 0.40 QLD 0% S&P -7%; 2001-05 0.40 QLD 0% S&P -5%; 2001-06 0.41 QLD 0% S&P -6%; 2001-07 0.41 QLD 0% S&P -5%; 2001-08 0.42 QLD 0% S&P -10%; 2001-09 0.41 QLD 0% S&P -15%; 2001-10 0.44 QLD 0% S&P -12%; 2001-11 0.45 QLD 0% S&P -3%; 2001-12 0.45 QLD 0% S&P -2%; 2002-01 0.47 QLD 0% S&P -3%; 2002-02 0.48 QLD 0% S&P -4%
+
+Aggressive after a rally, month by month, first 24 (tech at 43%)
+2000-03 0.87 QLD 100% S&P +5%; 2000-04 0.58 QLD 100% S&P +0%; 2000-05 0.44 QLD 0% S&P -3%; 2000-06 0.44 QLD 0% S&P +1%; 2000-07 0.41 QLD 0% S&P -1%; 2000-08 0.42 QLD 0% S&P +5%; 2000-09 0.41 QLD 0% S&P -2%; 2000-10 0.43 QLD 0% S&P -4%; 2000-11 0.45 QLD 0% S&P -12%; 2000-12 0.46 QLD 0% S&P -11%; 2001-01 0.46 QLD 0% S&P -6%; 2001-02 0.47 QLD 0% S&P -15%; 2001-03 0.44 QLD 0% S&P -19%; 2001-04 0.46 QLD 0% S&P -10%; 2001-05 0.47 QLD 0% S&P -8%; 2001-06 0.48 QLD 0% S&P -7%; 2001-07 0.48 QLD 0% S&P -6%; 2001-08 0.49 QLD 0% S&P -11%; 2001-09 0.48 QLD 0% S&P -17%; 2001-10 0.52 QLD 0% S&P -12%; 2001-11 0.52 QLD 0% S&P -3%; 2001-12 0.53 QLD 0% S&P -2%; 2002-01 0.55 QLD 0% S&P -3%; 2002-02 0.55 QLD 0% S&P -5%
+
+real	0m29.860s
+user	1m21.663s
+sys	0m0.570s
+
+[exited with code 0]
