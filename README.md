@@ -30,6 +30,7 @@ Read in this order.
 | `DEPLOYMENT.md` | The manual runbook: account settings, day one, the monthly routine |
 | `AUTOMATION.md` | The hands-off executor, its cron schedule and staged go-live |
 | `PLAN_2027.md`, `CRASH_PLAN.md` | The plan for 2027 (setup, risks, ranges by tier, steps), and what the rules do in a crash |
+| `src/portfolio/scenario_odds.py` | Odds of each S&P 500 scenario from the month-end quadrant balances, frozen table in `scenario_odds.json`. Information only (entries 163 to 165) |
 | `report/README.md` | How the weekly PDF is built and what may go in it |
 | `STRATEGIES.md`, `CL1_USO_STRATEGY.md`, `CL_SURGE_CALLS.md`, `BIOTECH_CATALYST.md`, `COMMODITY_TREND_RESULTS.md` | Earlier strategy specs and their test results (section 10) |
 

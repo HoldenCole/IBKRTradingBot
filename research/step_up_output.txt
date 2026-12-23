@@ -1,0 +1,8 @@
+B1 trend turns up signals ['1988-09', '1991-02', '2001-12', '2002-11', '2003-04', '2009-05', '2016-05', '2023-03']
+   1987-2006 AGG 61%: +21.6% / -31% / 1.39 against fixed +21.2% / -30% / 1.37, better on 8 of 8 days
+   2007-2026 AGG 58%: +21.1% / -26% / 1.59 against fixed +20.5% / -28% / 1.53, better on 8 of 8 days
+   month-end gain +0.51%, beats 84% of shifts: no
+B2 cycle above zero signals ['1988-10', '1991-03', '1994-10', '2003-07', '2009-09', '2010-10', '2012-02', '2016-06', '2019-04', '2020-08', '2023-05']
+   1987-2006 AGG 60%: +21.4% / -31% / 1.36 against fixed +21.1% / -30% / 1.37, better on 7 of 8 days
+   2007-2026 AGG 66%: +20.9% / -37% / 1.38 against fixed +21.4% / -30% / 1.51, better on 0 of 8 days
+   month-end gain -0.13%, beats 45% of shifts: no
