@@ -2704,3 +2704,16 @@ What did matter to the portfolios was speed. From the S&P 500's high to its low,
 User view: economic numbers lag, only stock numbers matter, and AI is large enough that its trouble is everyone's. Descriptive; code `research/chips_lead.py`. Chips 30% or more below a one-year high with the S&P 500 within 10% of its own, nine episodes before this one. S&P 500 one year later: 1986 +40%, 1988 +29%, 1995 +24%, 1997 +23%, 1998 +21%, 2000 -9% (then lower), 2004 +15%, 2006 +22%, 2008 -34%. In 2000 and 2008 the index was at or below its 200-day average, and small caps were 22% and 16% below their high; now it is 0.8% below and small caps are 13% down. Nine cases, so weak evidence either way.
 
 This fall has been narrow so far: chips -33%, S&P 500 -12%, equal-weight S&P 500 -2% from 6 October to 15 December.
+
+## Deflation Treasuries only in an uptrend (2026-12-23, entry 142)
+
+User direction, expecting more Fed hikes. Pre-registered in `research/PREREGISTRATION_142.md`; code `research/d_bonds.py`, output beside it. AGG after 5 bp a side:
+
+| | 1987-2006 | 2007-2026 |
+|---|---|---|
+| Now | +23.5% / -41.9% | +27.0% / -33.4% |
+| TLT and TMF only in an uptrend | +23.6% / -41.9% | +26.8% / -33.6% |
+| TMF only in an uptrend, TLT always | +23.6% / -41.9% | +26.9% / -33.5% |
+| Both, only when bill rates are also rising | +23.6% / -41.9% | +26.7% / -33.6% |
+
+**Not adopted: none passes.** Since 2007 the rule changed nine months, and the book did better without it on average (+3.35% against +2.97%). With rates rising there are five past months in all: the rule helped in April 1994 (-3.2% against -4.4%) and October 2022 (-0.3% against -4.0%) and cost in November 2018, November 2022 (+7.7% against +11.9%) and January 2023 (+5.5% against +10.6%). Five months cannot settle it; they give no reason to change the book. This answers the bond half of the point left open in entry 140. The matrix stays at v16.

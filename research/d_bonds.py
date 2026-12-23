@@ -42,6 +42,7 @@ if __name__ == "__main__":
         for i, s in enumerate(S):
             if e["act"]["AGG"][s][0] != "D": continue
             hi = S[i + 1] if i + 1 < len(S) else R[""].index[-1]; c = lambda r: (1 + r[(r.index > s) & (r.index <= hi)]).prod() - 1
+            if hi <= s: continue  # the coming month has no returns yet
             up = bool(e["up"].asof(s)); allD.append((up, c(R[""])))
             if not up: rows.append(((s + pd.offsets.MonthEnd(1)).strftime("%Y-%m"), c(R[""]), c(R["T1"]), c(R["T2"]), c(e["rets"][e["long"]].fillna(0)), bool(e["hike"].asof(s))))
         d = pd.DataFrame(rows, columns=["month", "now", "T1", "T2", "bond", "rising"])
