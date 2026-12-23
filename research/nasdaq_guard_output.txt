@@ -1,0 +1,92 @@
+share of days below its 200-day average:  {'1987-2006': 'S&P 26%, Nasdaq 29%, both 21%', '2007-2026': 'S&P 23%, Nasdaq 20%, both 18%'}
+1987-2006 AGG fast method against the usual one: largest gap 0e+00, blank days 0
+1987-2006 MOD fast method against the usual one: largest gap 0e+00, blank days 0
+1987-2006 VAGG fast method against the usual one: largest gap 0e+00, blank days 0
+2007-2026 AGG fast method against the usual one: largest gap 0e+00, blank days 20
+2007-2026 MOD fast method against the usual one: largest gap 0e+00, blank days 20
+2007-2026 VAGG fast method against the usual one: largest gap 0e+00, blank days 20
+
+AGG: average of eight decision days, 1987-2006 | 2007-2026
+  S&P 500 only (now)      +24.17% / -40.2% / 1.16 | +25.24% / -39.6% / 1.37   late +23.87% / -40.5% / 1.15 | +24.92% / -38.3% / 1.35
+  either index            +24.30% / -39.4% / 1.18 | +24.89% / -39.4% / 1.35   late +23.99% / -39.7% / 1.16 | +24.44% / -38.3% / 1.32   control +24.27% / -39.0% / 1.18 | +25.26% / -39.2% / 1.38   mark 1 Y-  mark 2 Y-   days with a shallower fall [7, 1], more return [7, 0]
+  Nasdaq-100 only         +23.95% / -41.0% / 1.14 | +24.64% / -41.6% / 1.30   late +23.95% / -41.1% / 1.14 | +24.24% / -42.4% / 1.26   control +24.21% / -39.8% / 1.17 | +25.21% / -40.2% / 1.36   mark 1 --  mark 2 --   days with a shallower fall [5, 1], more return [2, 0]
+  half for each           +24.07% / -40.2% / 1.15 | +24.95% / -40.6% / 1.34   late +23.92% / -40.5% / 1.14 | +24.60% / -40.4% / 1.31   control +24.19% / -40.0% / 1.17 | +25.22% / -39.9% / 1.36   mark 1 --  mark 2 --   days with a shallower fall [7, 1], more return [3, 0]
+  a full share for each   +24.32% / -36.4% / 1.19 | +24.82% / -39.3% / 1.39   late +24.02% / -37.1% / 1.18 | +24.14% / -38.6% / 1.33   control +24.52% / -37.1% / 1.21 | +25.35% / -37.6% / 1.43   mark 1 Y-  mark 2 --   days with a shallower fall [7, 5], more return [6, 3]
+  month end alone: now +25.39% / -39.5% / 1.22 | +29.01% / -29.4% / 1.63; N1 +25.58% / -38.5% / 1.24 | +28.73% / -29.4% / 1.62; N2 +24.99% / -41.4% / 1.18 | +28.92% / -30.1% / 1.61; N3 +25.20% / -39.0% / 1.20 | +28.98% / -29.7% / 1.62; N4 +25.70% / -36.0% / 1.26 | +28.88% / -29.4% / 1.65
+
+MOD: average of eight decision days, 1987-2006 | 2007-2026
+  S&P 500 only (now)      +15.04% / -19.5% / 1.73 | +13.62% / -15.2% / 1.59   late +14.43% / -19.9% / 1.65 | +13.27% / -14.2% / 1.54
+  either index            +15.69% / -18.4% / 1.85 | +13.22% / -15.2% / 1.55   late +14.86% / -18.7% / 1.73 | +12.82% / -14.2% / 1.50   control +15.18% / -19.0% / 1.76 | +13.60% / -15.2% / 1.59   mark 1 Y-  mark 2 Y-   days with a shallower fall [8, 0], more return [8, 0]
+  Nasdaq-100 only         +15.38% / -18.8% / 1.76 | +13.00% / -17.5% / 1.48   late +14.80% / -20.5% / 1.64 | +12.77% / -17.4% / 1.43   control +15.09% / -19.2% / 1.74 | +13.64% / -15.2% / 1.59   mark 1 Y-  mark 2 Y-   days with a shallower fall [5, 2], more return [7, 0]
+  half for each           +15.22% / -19.1% / 1.76 | +13.32% / -16.2% / 1.55   late +14.63% / -19.9% / 1.67 | +13.03% / -15.6% / 1.50   control +15.06% / -19.4% / 1.74 | +13.63% / -15.2% / 1.59   mark 1 Y-  mark 2 Y-   days with a shallower fall [6, 2], more return [7, 0]
+  a full share for each   +15.89% / -17.3% / 1.89 | +12.81% / -17.6% / 1.41   late +14.71% / -17.4% / 1.72 | +12.25% / -16.5% / 1.37   control +15.56% / -18.5% / 1.81 | +13.41% / -15.7% / 1.49   mark 1 Y-  mark 2 Y-   days with a shallower fall [7, 0], more return [8, 0]
+  month end alone: now +15.84% / -19.2% / 1.82 | +15.24% / -12.7% / 1.77; N1 +16.60% / -18.1% / 1.95 | +14.85% / -12.7% / 1.73; N2 +16.14% / -18.1% / 1.83 | +15.00% / -11.8% / 1.72; N3 +16.00% / -18.6% / 1.85 | +15.13% / -11.5% / 1.75; N4 +16.93% / -18.1% / 2.01 | +14.61% / -12.7% / 1.66
+
+VAGG: average of eight decision days, 1987-2006 | 2007-2026
+  S&P 500 only (now)      +28.62% / -59.9% / 0.89 | +32.65% / -56.5% / 1.15   late +28.54% / -60.4% / 0.89 | +32.41% / -55.9% / 1.14
+  either index            +28.67% / -59.6% / 0.90 | +32.40% / -56.4% / 1.15   late +28.51% / -59.9% / 0.89 | +32.03% / -56.0% / 1.13   control +28.69% / -59.0% / 0.90 | +32.70% / -56.1% / 1.16   mark 1 Y-  mark 2 --   days with a shallower fall [5, 1], more return [5, 0]
+  Nasdaq-100 only         +28.43% / -60.3% / 0.88 | +32.14% / -57.8% / 1.12   late +28.42% / -60.8% / 0.88 | +31.80% / -58.6% / 1.10   control +28.64% / -59.6% / 0.89 | +32.58% / -57.0% / 1.14   mark 1 --  mark 2 --   days with a shallower fall [2, 1], more return [3, 0]
+  half for each           +28.53% / -59.9% / 0.88 | +32.41% / -57.1% / 1.14   late +28.49% / -60.5% / 0.88 | +32.11% / -57.3% / 1.12   control +28.63% / -59.8% / 0.89 | +32.62% / -56.7% / 1.15   mark 1 --  mark 2 --   days with a shallower fall [3, 1], more return [3, 1]
+  a full share for each   +28.68% / -56.5% / 0.91 | +32.62% / -54.6% / 1.19   late +28.59% / -57.7% / 0.90 | +32.05% / -54.4% / 1.16   control +28.85% / -56.1% / 0.92 | +33.03% / -53.8% / 1.21   mark 1 Y-  mark 2 --   days with a shallower fall [8, 7], more return [6, 5]
+  month end alone: now +30.59% / -56.9% / 0.95 | +38.07% / -42.5% / 1.43; N1 +30.70% / -56.2% / 0.96 | +37.89% / -42.5% / 1.43; N2 +30.25% / -57.1% / 0.93 | +38.07% / -43.5% / 1.42; N3 +30.43% / -56.6% / 0.94 | +38.07% / -43.0% / 1.43; N4 +30.68% / -53.4% / 0.96 | +38.17% / -42.2% / 1.46
+
+switches a year {'now': [6.7, 6.4], 'N1': [7.8, 7.2], 'N2': [7.5, 6.2], 'N3': [13.4, 11.8], 'N4': [13.4, 11.8]}
+
+AGG 1987-2006 by year, average of the days, points against now
+     1987  1988  1989  1990  1991  1992  1993  1994  1995  1996  1997   1998  1999  2000  2001  2002  2003  2004  2005  2006  2007
+N1    0.0  -0.2  -0.8   0.4   0.0   2.3  -4.4  -0.0   0.0  -0.6  -0.2   -8.3   0.0   0.7   0.0   0.2   0.0   0.1   3.6   4.3   0.0
+N2   -0.7   0.3  -0.8   0.4   1.6   3.2  -4.4  -2.0   0.0  -0.1  -0.2  -20.0  -0.2   1.0  -0.3  -0.3   0.5   0.2   3.5   4.3   0.0
+N3   -0.3   0.2  -0.4   0.2   0.8   1.6  -2.2  -1.0   0.0  -0.1  -0.1  -10.0  -0.1   0.5  -0.2  -0.2   0.2   0.1   1.8   2.1   0.0
+N4    6.0  -0.5  -0.8   0.7  -0.6   0.4  -4.4  -0.3   0.0  -0.8  -0.2  -15.9   0.0  -0.4   0.7   1.5  -0.0  -1.3   2.5   5.5   0.0
+now  -5.0 -13.0  38.0 -15.0  81.0  -3.0  21.0 -12.0  37.0  45.0  14.0  168.0  73.0  14.0   8.0  22.0  58.0  19.0  23.0  16.0   3.0
+
+AGG 2007-2026 by year, average of the days, points against now
+     2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+N1    0.0   0.0   0.0   0.0  -1.8  -3.7  -2.7   0.0   0.0  -0.0   0.0   1.6  -0.1   0.0   0.0  -0.4  -1.4   0.0  -0.1   0.3
+N2   -1.5  -0.7   2.4  -3.0  -6.4   0.3  -2.7   1.5   0.8  -1.6   0.0   0.6  -0.1  -2.9   0.0  -0.4   0.6   0.0  -0.1   0.9
+N3   -0.7  -0.3   1.2  -1.5  -3.2   0.2  -1.3   0.8   0.4  -0.8   0.0   0.3  -0.0  -1.4   0.0  -0.2   0.3   0.0  -0.1   0.4
+N4    0.0   1.3  -0.2  -1.1  -1.7  -5.1  -2.7  -1.1  -1.2   1.3   0.0   1.8  -1.9   0.2   0.0   0.1  -2.0   0.0  -1.1   1.3
+now  27.0  25.0  22.0  22.0  29.0  17.0  70.0  24.0  -2.0  15.0  24.0  -6.0  39.0  40.0  42.0  -4.0  76.0  29.0  30.0  22.0
+prices to 2026-12-23 SPY 734.44 S&P 500 7378.44
+
+AGG, January portfolio: average worst fall over four start dates, then value at the end
+  S&P 500 only (now)      1987 -26%  2000 -26%  2008 -20%  2020 -22%  2022 -24%   average -23.4%   ends -19% +84% +82% +61% +25%   average +47%
+  either index            1987 -25%  2000 -26%  2008 -20%  2020 -22%  2022 -24%   average -23.2%   ends -19% +85% +82% +61% +25%   average +47%
+  Nasdaq-100 only         1987 -25%  2000 -26%  2008 -20%  2020 -22%  2022 -24%   average -23.2%   ends -19% +84% +84% +62% +27%   average +47%
+  half for each           1987 -26%  2000 -26%  2008 -20%  2020 -22%  2022 -24%   average -23.3%   ends -19% +84% +83% +62% +26%   average +47%
+  a full share for each   1987 -24%  2000 -19%  2008 -20%  2020 -21%  2022 -22%   average -21.2%   ends -19% +99% +81% +74% +28%   average +53%
+
+AGG, after a rally: average worst fall over four start dates, then value at the end
+  S&P 500 only (now)      1987 -48%  2000 -65%  2008 -26%  2020 -38%  2022 -36%   average -42.6%   ends -42% -4% +49% +29% +16%   average +10%
+  either index            1987 -48%  2000 -55%  2008 -26%  2020 -37%  2022 -34%   average -40.0%   ends -42% +19% +49% +29% +20%   average +15%
+  Nasdaq-100 only         1987 -48%  2000 -55%  2008 -27%  2020 -37%  2022 -34%   average -40.1%   ends -42% +19% +51% +31% +22%   average +16%
+  half for each           1987 -48%  2000 -60%  2008 -26%  2020 -37%  2022 -35%   average -41.4%   ends -42% +7% +50% +30% +19%   average +13%
+  a full share for each   1987 -40%  2000 -58%  2008 -26%  2020 -32%  2022 -34%   average -38.0%   ends -35% +10% +50% +43% +20%   average +18%
+
+VAGG, January portfolio: average worst fall over four start dates, then value at the end
+  S&P 500 only (now)      1987 -39%  2000 -40%  2008 -24%  2020 -35%  2022 -34%   average -34.4%   ends -29% +64% +107% +69% +35%   average +49%
+  either index            1987 -38%  2000 -40%  2008 -24%  2020 -35%  2022 -34%   average -34.2%   ends -29% +66% +107% +69% +34%   average +49%
+  Nasdaq-100 only         1987 -38%  2000 -40%  2008 -24%  2020 -35%  2022 -35%   average -34.3%   ends -29% +65% +110% +70% +37%   average +50%
+  half for each           1987 -38%  2000 -40%  2008 -24%  2020 -35%  2022 -35%   average -34.3%   ends -29% +64% +108% +69% +36%   average +50%
+  a full share for each   1987 -37%  2000 -36%  2008 -24%  2020 -31%  2022 -33%   average -32.1%   ends -29% +79% +106% +81% +38%   average +55%
+
+VAGG, after a rally: average worst fall over four start dates, then value at the end
+  S&P 500 only (now)      1987 -69%  2000 -81%  2008 -38%  2020 -55%  2022 -55%   average -59.4%   ends -63% -40% +48% +21% +5%   average -6%
+  either index            1987 -68%  2000 -75%  2008 -38%  2020 -55%  2022 -53%   average -57.8%   ends -63% -24% +48% +21% +10%   average -2%
+  Nasdaq-100 only         1987 -68%  2000 -75%  2008 -38%  2020 -55%  2022 -53%   average -57.9%   ends -63% -24% +49% +22% +12%   average -1%
+  half for each           1987 -68%  2000 -78%  2008 -38%  2020 -55%  2022 -54%   average -58.7%   ends -63% -33% +48% +21% +8%   average -3%
+  a full share for each   1987 -64%  2000 -77%  2008 -37%  2020 -50%  2022 -52%   average -56.1%   ends -58% -28% +49% +32% +11%   average +1%
+
+MOD, January portfolio: average worst fall over four start dates, then value at the end
+  S&P 500 only (now)      1987 -14%  2000  -7%  2008 -10%  2020  -9%  2022 -13%   average -10.6%   ends -7% +61% +36% +35% +6%   average +26%
+  either index            1987 -14%  2000  -7%  2008 -10%  2020  -9%  2022 -13%   average -10.5%   ends -8% +62% +36% +35% +6%   average +26%
+  Nasdaq-100 only         1987 -14%  2000  -7%  2008 -10%  2020  -9%  2022 -13%   average -10.5%   ends -8% +61% +37% +35% +7%   average +27%
+  half for each           1987 -14%  2000  -7%  2008 -10%  2020  -9%  2022 -13%   average -10.5%   ends -7% +61% +36% +35% +7%   average +26%
+  a full share for each   1987 -13%  2000  -7%  2008 -10%  2020  -9%  2022 -12%   average -10.1%   ends -7% +69% +35% +43% +8%   average +29%
+
+MOD, after a rally: average worst fall over four start dates, then value at the end
+  S&P 500 only (now)      1987 -16%  2000 -32%  2008 -13%  2020 -12%  2022 -18%   average -18.1%   ends -9% +21% +23% +26% +4%   average +13%
+  either index            1987 -15%  2000 -20%  2008 -13%  2020 -11%  2022 -16%   average -15.2%   ends -10% +37% +24% +27% +7%   average +17%
+  Nasdaq-100 only         1987 -16%  2000 -20%  2008 -14%  2020 -11%  2022 -16%   average -15.3%   ends -10% +37% +25% +28% +7%   average +17%
+  half for each           1987 -16%  2000 -26%  2008 -13%  2020 -11%  2022 -17%   average -16.7%   ends -9% +29% +24% +27% +6%   average +15%
+  a full share for each   1987 -10%  2000 -26%  2008 -12%  2020 -11%  2022 -18%   average -15.2%   ends -2% +28% +25% +36% +6%   average +19%

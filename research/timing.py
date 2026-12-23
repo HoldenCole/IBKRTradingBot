@@ -12,7 +12,7 @@ from src.portfolio.daily_guard import GUARDED
 
 N, T = steps.N, ("AGG", "MOD", "VAGG"); KS = (-10, -8, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15)
 MIX = {"M1 four quarters, 0/5/10/15 days after": (0, 5, 10, 15), "M2 a fifth on each of the last 5 days": (-4, -3, -2, -1, 0), "M3 two halves, 0 and 10 days after": (0, 10)}
-ERA = None
+ERA = None; LEVEL = {}      # LEVEL: other versions of the daily rule, {name: share of the usual move at each close} (entry 160)
 
 
 def weights(a):
@@ -20,13 +20,13 @@ def weights(a):
     n, k, dial, guard = a; mod, sp, inf = (P, "VFINX", "GSCI") if n == N[0] else (E, "SPY", "DBC"); px = mod.load_all(); px = px[px[sp].notna()]; e = ERA["AGG", n]; R = e["rets"].fillna(0.0); C = {c: j for j, c in enumerate(R.columns)}
     s = px.shift(-k); F = steps.forced(mod, s); g, i = (steps.dials(s[x])[dial] for x in (sp, inf)); S = sorted(F["G"]["AGG"]); d = px.index; out = {}
     end = np.array([d.searchsorted(x + pd.offsets.MonthEnd(0), side="right") - 1 for x in S]) + k; keep = [j for j, p in enumerate(end) if 0 <= p < len(d)]; when = d[end[keep]]; mo = np.searchsorted(when.values, R.index.values, side="left") - 1; ok = mo >= 0
-    c = e["c"]; b = (c < c.rolling(200).mean()).astype(float).shift(1).reindex(R.index, method="ffill").fillna(0).values[ok, None]
+    c = e["c"]; b = (LEVEL[guard] if isinstance(guard, str) else (c < c.rolling(200).mean()).astype(float)).shift(1).reindex(R.index, method="ffill").fillna(0).values[ok, None]
     for t in T:
         M = np.zeros((2, len(keep), len(C)))
         for r, j in enumerate(keep):
             q = S[j]; y = q + pd.offsets.MonthEnd(0); u, v = float(g.loc[:y].iloc[-1]), float(i.loc[:y].iloc[-1])
             for lab, p in (("G", u * (1 - v)), ("R", u * v), ("S", (1 - u) * v), ("D", (1 - u) * (1 - v))):
-                x = GUARDED[t] * guard if lab in "GR" else 0
+                x = GUARDED[t] * bool(guard) if lab in "GR" else 0
                 for f, w in F[lab][t][q].items(): M[0, r, C[f]] += p * w; M[1, r, C[f]] += p * w * (1 - x)
                 for f, w in F["S"][t][q].items() if x else (): M[1, r, C[f]] += p * w * x
         out[t] = pd.DataFrame((1 - b) * M[0, mo[ok]] + b * M[1, mo[ok]], index=R.index[ok], columns=R.columns)
