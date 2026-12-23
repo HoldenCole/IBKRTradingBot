@@ -2746,3 +2746,22 @@ Charts for the user (`research/sell_half_charts.py`): every year the S&P 500 fel
 ## Half of the daily guard added to AGG, matrix v17 (2026-12-23, entry 144)
 
 User decision, after seeing the charts of entry 143. In a Growth or Reflation month with the S&P 500 below its 200-day average, half of AGG moves to its Stagflation book; it returns once the index closes back above. No cell changes. The rule missed one of the four marks set before the test (10 points behind in 2012 against a limit of 8), and one session late it earned less than no rule since 2007 (+26.5% against +27.0%); both were stated before the decision. What it buys is smaller falls: -29% against -33%, and -37% against -42% in 1987-2006. The 3:40pm alert and the executor now cover AGG. With the index below its average on the day of adoption, the starting position is QLD 50, SHY 46.25, ERY 3.75.
+
+## Half of the daily guard on the other tiers (2026-12-23, entry 145)
+
+User direction, after AGG adopted it. Pre-registered in `research/PREREGISTRATION_145.md`; code `research/half_guard.py` and `research/half_guard_charts.py`, output beside them, chart `reports/charts/sell_half_other_portfolios.png`. After 5 bp a side, at the close:
+
+| | 1987-2006 | 2007-2026 | fast falls 1987, 1998, 2018, 2020 | one session late |
+|---|---|---|---|---|
+| VAGG now | +28.8% / -59.5% | +34.7% / -46.9% | -40, -57, -45, -33% | |
+| **VAGG half** | **+30.2% / -52.9%** | **+36.1% / -41.2%** | **-25, -43, -31, -32%** | +29.5%, +34.5% |
+| MOD now | +14.2% / -24.5% | +14.9% / -14.5% | -19, -14, -12, -9% | |
+| MOD half | +15.1% / -19.4% | +14.8% / -14.4% | -10, -9, -7, -9% | +14.2%, +14.3% |
+| CONS now (full guard) | +10.3% / -9.4% | +7.9% / -9.3% | -1, -7, -2, -2% | +9.4%, +7.6% |
+| CONS half | +9.9% / -10.4% | +8.2% / -9.3% | -7, -9, -4, -3% | +9.4%, +8.1% |
+
+**None passes every mark.** VAGG repeats AGG's result: three marks pass at the close and late, and the yearly mark fails (14 points behind in 2012, 10 in 2023; 18 late in 2023). Four of six nearby settings pass the same three marks. Its gain also rests on a few years, 2010, 2011, 2016, 2018 and 2022.
+
+MOD gains nothing since 2007 beyond smaller fast falls: the same worst fall, slightly less return, and 0.6 points a year less when a day late. CONS at half breaks its 10% limit.
+
+The matrix stays at v17. VAGG at half is a user decision.
