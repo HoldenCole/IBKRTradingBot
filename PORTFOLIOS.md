@@ -2824,3 +2824,13 @@ User direction, weighing VAGG for 2027 while worried about a crash. Pre-register
 **None passes.** The crashes hit while the signals were calm: under T1, 1998 still costs 44% and 2020 33%. A fixed mix earns the same with a smaller fall, and the quadrant balances add nothing to the 200-day average and the regime. The timing beats 58% of random timings in the first era and 94% in the second; the mark was 90% in both.
 
 **Months that began like December 2026** (weekly trend in quadrant 4, monthly cycle and trend in 3): 36 finished cases, many of them neighbours of each other. The S&P 500 was higher three months later in 28. Most were Stagflation or Deflation months, where both tiers hold few stocks. Two were Growth months: September 1996 (AGG +22%, VAGG +34%) and December 2018 (-15%, -24%). That is too few to say anything about a Growth January.
+
+## Equal-weight, factor and risk-managed ETFs (2026-12-23, entry 150)
+
+User question. Descriptive only: 13 funds, dividends included, each over its own life since 2007 against SPY and QQQ on the same days, and by the regime in force. Code `research/etf_shelf.py`, output beside it. One era, no trading rule tested.
+
+- Return a year against SPY and QQQ: RSP +9.7% (10.6, 15.7), USMV +11.7% (14.5, 18.8), SPLV +9.9% (13.5, 18.0), MTUM +14.2% (14.0, 19.3), SPMO +17.0% (14.1, 18.7), QUAL +13.1% (13.4, 18.7), VLUE +12.7% (14.0, 19.3), SCHD +13.4% (14.5, 18.8), RPAR +2.8% (14.3, 19.0).
+- Growth months, the only place Aggressive is all Nasdaq: every fund trailed QQQ. Equal weight +11% against +23%.
+- Low volatility did not help in the fast 2020 fall and did in the slow 2022 one.
+- Reflation months: VLUE +13%, COWZ +12%, SCHD +12% against QQQ +5 to +6%. Entry 27 tested value there; it helped after 2007 and hurt before. No change.
+- Since 6 October 2026: SPLV +6%, SCHD +6%, USMV +3%, RSP +2%, SPY -6%, QQQ -11%, SPMO -16%, MTUM -17%.
