@@ -2592,3 +2592,25 @@ In a Growth or Reflation month VAGG holds its Stagflation book while the S&P 500
 **The alert.** `src/portfolio/guard_alert.py`, run at 15:40 New York on weekdays, compares the book each tier should hold with the last one announced (`state/guard_alerts.csv`) and speaks only on a change, a new month's book, or a data problem. It places no orders. A 3:40pm reading can differ from the close when the index is near the line; no intraday history was available to measure that.
 
 `src/portfolio/cons_guard.py` is now `src/portfolio/daily_guard.py`.
+
+## Matrix v13: the Aggressive tier (2026-12-23, entry 136)
+
+User direction: do for AGG, the live tier, what was done for VAGG. Pre-registered in `research/PREREGISTRATION_136.md`. Code: `research/agg_max.py`; output in `research/agg_max_output.txt`. After 5 bp a side, guard read from the price-only S&P 500, CAGR / worst fall:
+
+| | 1987-2006 | 2007-2026 | bar |
+|---|---|---|---|
+| AGG v12 | +21.7% / -42.6% | +26.2% / -33.4% | |
+| Growth: half TQQQ | +23.6% / -49.7% | +28.8% / -39.2% | no, falls too deep |
+| Stagflation: 3x bonds | +23.5% / -41.9% | +27.0% / -33.4% | passes |
+| Deflation: QLD for QQQ | +21.6% / -41.8% | +27.6% / -33.1% | no |
+| 200-day guard alone | +24.7% / -39.4% | +25.8% / -29.2% | no |
+| **3x bonds plus guard (v13)** | **+26.2% / -39.5%** | **+27.5% / -27.3%** | passes at the close |
+| v13, one session late | +24.3% / -36.2% | +25.3% / -31.7% | no |
+
+**Adopted by user decision.** AGG's 60% bond sleeve in Stagflation is TMF in a bond uptrend, SHY otherwise. In a Growth or Reflation month below the 200-day average AGG holds that Stagflation book.
+
+**What it costs.** Calendar years without and with the guard, on the v12 cells with 3x bonds left out: 2023 +76% and +68%, 2025 +43% and +35%, 2026 to 21 December +26% and +13%. What it buys: 1987 -16% and +9%, 2018 -15% and -2%, 2022 -10% and +4%. The 3x-bond gain since 2007 rests on the same nine months as VAGG's (entry 134), September 2011 above all.
+
+**Near the line.** The index has crossed its average 14 times since March 2023, sometimes back within days. Out since the close of 4 December 2026; QLD closed at 72.42 that day and traded near 75.9 on the morning of 23 December.
+
+The alert covers AGG from 23 December 2026. Its starting book was recorded as the December month book, QLD 100%, so the first alert reads as a switch. MOD is the only tier with neither change.

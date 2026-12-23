@@ -166,18 +166,19 @@ def test_shorts_off_restores_v4_long_only_cells():
 
 def test_shorts_off_restores_long_only_s_cells():
     # energy sleeve falls back to SHY -> the pre-v6 S-cells exactly
-    for tier, cash, bond in [("MOD", 0.50, "TLT"), ("AGG", 0.40, "TLT"), ("VAGG", 0.30, "TMF")]:
+    for tier, cash, bond in [("MOD", 0.50, "TLT"), ("AGG", 0.40, "TMF"), ("VAGG", 0.30, "TMF")]:
         a = resolve_allocation(tier, Quadrant.STAGFLATION, tlt_trend_up=True,
                                include_shorts=False)
         assert a == pytest.approx({"SHY": cash, bond: round(1 - cash, 2)}), tier
 
 
-def test_vagg_stagflation_holds_3x_bonds_only_in_a_bond_uptrend():
+def test_agg_and_vagg_stagflation_hold_3x_bonds_only_in_a_bond_uptrend():
     for trend in (False, None):  # unknown fails closed to short Treasuries
         assert resolve_allocation("VAGG", Quadrant.STAGFLATION, tlt_trend_up=trend) == pytest.approx({"SHY": 0.925, "ERY": 0.075})
     up = resolve_allocation("VAGG", Quadrant.STAGFLATION, tlt_trend_up=True)
     assert up == pytest.approx({"SHY": 0.225, "TMF": 0.70, "ERY": 0.075})
-    assert "TMF" not in resolve_allocation("AGG", Quadrant.STAGFLATION, tlt_trend_up=True)
+    assert resolve_allocation("AGG", Quadrant.STAGFLATION, tlt_trend_up=True) == pytest.approx({"SHY": 0.325, "TMF": 0.60, "ERY": 0.075})  # v13
+    assert "TMF" not in resolve_allocation("MOD", Quadrant.STAGFLATION, tlt_trend_up=True)
 
 
 def test_energy_short_resolves_in_s_cell():

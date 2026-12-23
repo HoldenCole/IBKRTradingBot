@@ -20,7 +20,7 @@ Safety model:
     are ever traded. Anything else in the account is ignored and does
     not count toward rotation equity — the rotation manages its own
     sleeve only.
-  - CONS and VAGG run every trading day because of their 200-day guard.
+  - CONS, AGG and VAGG run every trading day because of their 200-day guard.
     They trade only when the book to hold has changed, a holding is 5 points
     off target, or 5% of the sleeve is idle cash. If the index cannot be
     read, nothing is traded.

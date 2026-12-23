@@ -1,4 +1,4 @@
-"""Playbook matrix v12 — locked allocation per (risk tier, quadrant).
+"""Playbook matrix v13 — locked allocation per (risk tier, quadrant).
 
 Design rules (PORTFOLIOS.md): MOD defines WHAT each regime owns; CONS
 dilutes with cash; AGG/VAGG escalate octane only. v3 changes (validated
@@ -94,6 +94,11 @@ decision): VAGG gets the same daily 200-day guard as CONS
 (src/portfolio/daily_guard.py), into its own Stagflation cell. No weight
 changes. It depends on trading near the close: a day late it earned less
 than no guard in 2007-2026.
+
+v13 change (Aggressive tier only, PORTFOLIOS.md entry 136, user decision):
+AGG gets both v11's 3x bonds in Stagflation (TMF for TLT in a bond
+uptrend) and the daily 200-day guard. MOD is now the only tier with
+neither.
 """
 
 from __future__ import annotations
@@ -104,7 +109,7 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v12"
+MATRIX_VERSION = "v13"
 
 # Global switch for the short book. OFF -> every short placeholder
 # resolves to its long fallback, restoring the v4 long-only cells.
@@ -149,7 +154,7 @@ MATRIX: dict[str, dict[Quadrant, dict[str, float]]] = {
     "AGG": {
         G: {"QLD": 1.00},
         R: {"QQQ": 0.30, "ERX": 0.25, "GLD": 0.25, "DBC": 0.20},  # v8: 1x eq / 2x energy; v9: bullion in R
-        Q_S: {"SHY": 0.25, SHORT_ENERGY: 0.15, COND_DURATION: 0.60},
+        Q_S: {"SHY": 0.25, SHORT_ENERGY: 0.15, COND_DURATION_3X: 0.60},  # v13: 3x bonds
         D: {"TLT": 0.25, SHORT_OIL: 0.15, "TMF": 0.15, "GDX": 0.30, "QQQ": 0.15},  # v9: miners in D
     },
     "VAGG": {

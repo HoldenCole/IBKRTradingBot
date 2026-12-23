@@ -130,9 +130,9 @@ def test_dust_deltas_skipped(ledger, tmp_path):
     # positions within a few dollars of target — nothing worth trading
     equity = 11000.0
     positions = {t: Position(quantity=1.0, market_value=w * equity - 10)
-                 for t, w in ALLOCS["AGG"].items()}
+                 for t, w in ALLOCS["MOD"].items()}
     broker = FakeBroker(cash=40.0, positions=positions)
-    report = run(broker, ledger, tmp_path, tier="AGG", execute=True)
+    report = run(broker, ledger, tmp_path, tier="MOD", execute=True)
     assert report.results == []
     assert len(report.skipped) == 4
 

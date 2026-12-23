@@ -1,12 +1,12 @@
-"""Daily 200-day guard for the Conservative and Very Aggressive tiers (TESTS.md entries 133-135).
+"""Daily 200-day guard for CONS, AGG and VAGG (TESTS.md entries 133-136).
 
 In a Growth or Reflation month these tiers hold the month's book only while the S&P 500
 is at or above its 200-day average. Below it, each holds its own Stagflation book. Back
 above, it returns to the month's book. Stagflation and Deflation books are never touched,
-nor are MOD and AGG.
+nor is MOD.
 
 The trade belongs near the close. A day late, CONS falls 13.8% instead of 9.4% in 1987,
-and VAGG earns less than with no guard in 2007-2026.
+and AGG and VAGG earn less than with no guard in 2007-2026.
 
     python3 -m src.portfolio.daily_guard      # the reading and the books to hold now
 """
@@ -22,7 +22,7 @@ import pandas as pd
 from src.portfolio.matrix import resolve_allocation
 from src.regime.quadrant import Quadrant
 
-GUARDED = ("CONS", "VAGG")
+GUARDED = ("CONS", "AGG", "VAGG")
 RISK_ON = (Quadrant.GROWTH, Quadrant.REFLATION)
 INDEX = "^GSPC"
 WINDOW = 200

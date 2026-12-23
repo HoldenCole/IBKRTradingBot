@@ -1,6 +1,8 @@
 """Entry 136 — the Aggressive tier: more return, and the 200-day guard. See PREREGISTRATION_136.md.
 
     python3 -m research.agg_max
+
+It was run on matrix v12 (commit 338a06c). v13 adopted S1, so S1 and S2 change nothing when this is run now.
 """
 from __future__ import annotations
 
