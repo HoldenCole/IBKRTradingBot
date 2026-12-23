@@ -67,7 +67,7 @@ Requirements: Linux, Java 17+, Python 3.11+, ~2GB RAM.
 ## Schedule (crontab, box set to America/New_York)
 
 ```cron
-# CONS (matrix v15): EVERY trading day at 15:40 ET, because of the daily
+# CONS (matrix v16): EVERY trading day at 15:40 ET, because of the daily
 # 200-day guard. Trades only when the book changes, a holding is 5 points off target,
 # or 5% of the sleeve is idle cash; so it also covers rotations and contributions.
 # 40 15 * * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier CONS --execute >> logs/rotation.log 2>&1

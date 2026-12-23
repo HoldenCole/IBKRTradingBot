@@ -1,6 +1,8 @@
 """Entry 139 — the Moderate tier. See PREREGISTRATION_139.md.
 
     python3 -m research.mod_max
+
+It was run on matrix v15 (commit c523fa6). v16 adopted S1, so S1 changes nothing when this is run now.
 """
 from __future__ import annotations
 
@@ -26,7 +28,7 @@ def change(lab, w, n, keys):
     if lab == "G" and "G2" in keys: w = {n["Q"]: 1.0}
     if lab == "G" and "G3" in keys: w = {n["Q"]: .7, n["IEF"]: .15, n["GLD"]: .15}
     if (lab == "R" and "R1" in keys) or (lab == "D" and "D1" in keys): w[n["Q"]] = w.pop(n["SPY"])
-    if lab == "S" and "S1" in keys and n["TLT"] in w: w[n["TLT"]] /= 2; w[n["TMF"]] = w[n["TLT"]]
+    if lab == "S" and "S1" in keys and n["TLT"] in w and n["TMF"] not in w: w[n["TLT"]] /= 2; w[n["TMF"]] = w[n["TLT"]]
     return w
 
 

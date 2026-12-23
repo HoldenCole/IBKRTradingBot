@@ -112,7 +112,7 @@ def all_chart(S, path):
 
 
 def mod_chart(path):
-    """Entry 139: Moderate now, with half its TLT in TMF, and with the sell rule, in both eras."""
+    """Entry 139: Moderate now, with half its TLT in TMF, and with the sell rule, in both eras. Drawn on matrix v15; v16 adopted the bond change."""
     from research.mod_max import go, setup
     era = setup(); opt = [("With the sell rule", ("P",), ORANGE), ("With the bond change", ("S1",), AQUA), ("Now", (), BLUE)]
     fig, ax = plt.subplots(3, 1, figsize=(9, 11.5), height_ratios=[1.2, 1.2, .75]); fig.subplots_adjust(.075, .075, .74, .865, hspace=.38)

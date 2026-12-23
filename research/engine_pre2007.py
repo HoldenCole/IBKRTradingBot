@@ -1,7 +1,7 @@
 """Pre-2007 (1987-2006) replication engine — the out-of-sample era.
 Proxies: VFINX (SPY), ^NDX (QQQ; NDX2/NDX3 simulated), VUSTX (TLT; VUSTX3
 simulated), FKRCX (GLD), FSENX (XLE; FSENX2 simulated), FSAGX (GDX),
-FDFAX (XLP), ^SPGSCI (DBC), ^IRX cash. Cells mirror the live matrix at v15
+FDFAX (XLP), ^SPGSCI (DBC), ^IRX cash. Cells mirror the live matrix at v16
 (AGG R = 1x equity + 2x energy; bullion CEF in R, miners FSAGX in D for AGG/VAGG). Shorts synthetic. Same transform hook as
 research.engine so rules can be era-checked with identical code."""
 from __future__ import annotations
@@ -22,7 +22,7 @@ CELLS = {
  "CONS": {G: {"VFINX":.36,"VUSTX":.36,"FKRCX":.18,"CASH":.10}, R: {"VFINX":.189,"FSENX":.1575,"FKRCX":.1575,"GSCI":.126,"CASH":.37},  # v10; its daily guard is not in this engine
           S: {"CASH":.64,"COND":.36}, D: {"VUSTX":.36,"CASH":.325,"FKRCX":.225,"VFINX":.09}},
  "MOD":  {G: {"NDX":.70,"VUSTX":.30}, R: {"VFINX":.30,"FSENX":.25,"FKRCX":.25,"GSCI":.20},
-          S: {"CASH":.40,"SH_EN":.10,"COND":.50}, D: {"VUSTX":.35,"SH_CO":.10,"FKRCX":.30,"FDFAX":.15,"VFINX":.10}},
+          S: {"CASH":.40,"SH_EN":.10,"COND":.25,"COND3":.25}, D: {"VUSTX":.35,"SH_CO":.10,"FKRCX":.30,"FDFAX":.15,"VFINX":.10}},
  "AGG":  {G: {"NDX2":1.0}, R: {"NDX":.30,"FSENX2":.25,"CEF":.25,"GSCI":.20},  # v9: bullion in R
           S: {"CASH":.25,"SH_EN":.15,"COND3":.60}, D: {"VUSTX":.25,"SH_CO":.15,"VUSTX3":.15,"FSAGX":.30,"NDX":.15}},  # v9: miners in D
  "VAGG": {G: {"NDX3":1.0}, R: {"NDX3":.30,"FSENX2":.25,"CEF":.25,"GSCI":.20},  # v9: bullion in R
@@ -57,7 +57,7 @@ def build(px, start="1987-01-01", end="2006-12-31", transform=None):
             w = dict(CELLS[tier][quad])
             if "COND" in w:
                 x = w.pop("COND"); k = "VUSTX" if up else "CASH"; w[k] = w.get(k, 0) + x
-            if "COND3" in w:  # v11 VAGG, v13 AGG: the same sleeve in 3x bonds
+            if "COND3" in w:  # v11 VAGG, v13 AGG, v16 half of MOD: the same sleeve in 3x bonds
                 x = w.pop("COND3"); k = "VUSTX3" if up else "CASH"; w[k] = w.get(k, 0) + x
             if transform is not None: w = transform(tier, st, QMAP[quad], dict(w))
             parts.append(sum(win[a].fillna(0.0)*wt for a, wt in w.items()))

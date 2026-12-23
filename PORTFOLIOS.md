@@ -2675,4 +2675,6 @@ User direction: look at what to do for MOD. Pre-registered in `research/PREREGIS
 
 **Mixing AGG and CONS (follow-up, chosen after seeing the results).** 35% AGG and 65% CONS with its guard: +15.5% / -20.1% and +14.9% / -15.6%. Better before 2007, no better since, and it needs the daily check.
 
-Nothing is adopted. The matrix stays at v15 until the user decides.
+**Adopted by user decision the same day, as matrix v16: the bond change, without the guard.** In Stagflation with bonds in an
+uptrend MOD holds SHY 45, TLT 25, TMF 25, ERY 5; otherwise SHY 95, ERY 5. December 2026 is a Growth month, so MOD's
+holdings do not change (QQQ 70, IEF 30). GrowthProjection.xlsx still carries v9 numbers.

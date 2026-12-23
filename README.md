@@ -82,16 +82,17 @@ months hide violent equity rebounds, because the classifier lags the low.
 ### The four risk tiers
 
 MOD defines what each regime owns. CONS dilutes it with cash. AGG and VAGG add leverage, nothing else.
+MOD's one leveraged holding is 3x bonds, 25% in Stagflation when bonds are in an uptrend (v16).
 The ladder is monotonic: more risk, more return, in almost every regime and era.
 
-### The matrix, version 15 (`src/portfolio/matrix.py`)
+### The matrix, version 16 (`src/portfolio/matrix.py`)
 
 Weights in percent. All holdings are ordinary ETFs.
 
 | Tier | Growth | Reflation | Stagflation | Deflation |
 |---|---|---|---|---|
 | **CONS** | SPY 36, IEF 36, GLD 18, SHY 10 | SPY 18.9, XLE 15.75, GLD 15.75, DBC 12.6, SHY 37 | SHY 64, duration 36 | TLT 36, SHY 32.5, GLD 22.5, SPY 9 |
-| **MOD** | QQQ 70, IEF 30 | SPY 30, XLE 25, GLD 25, DBC 20 | SHY 40, short energy 10, duration 50 | TLT 35, short oil 10, GLD 30, XLP 15, SPY 10 |
+| **MOD** | QQQ 70, IEF 30 | SPY 30, XLE 25, GLD 25, DBC 20 | SHY 40, short energy 10, duration 25, 3x duration 25 | TLT 35, short oil 10, GLD 30, XLP 15, SPY 10 |
 | **AGG** | QLD 100 | QQQ 30, ERX 25, GLD 25, DBC 20 | SHY 25, short energy 15, 3x duration 60 | TLT 25, short oil 15, TMF 15, GDX 30, QQQ 15 |
 | **VAGG** | TQQQ 100 | TQQQ 30, ERX 25, GLD 25, DBC 20 | SHY 15, short energy 15, 3x duration 70 | TMF 35, TLT 5, short oil 15, GDX 30, QLD 15 |
 
@@ -101,7 +102,7 @@ book. The other three tiers have no daily rule. `python3 -m src.portfolio.guard_
 
 Four signals resolve those cells into the month's actual book:
 
-- **Conditional duration (stagflation).** "Duration" becomes TLT (TMF in AGG and VAGG) when TLT is above its own 10-month average,
+- **Conditional duration (stagflation).** "Duration" becomes TLT, and "3x duration" becomes TMF, when TLT is above its own 10-month average,
   otherwise SHY.
 - **Momentum tilt (reflation).** The three real-asset lines (energy, gold, commodities) are re-weighted
   45 / 32.5 / 22.5 by trailing six-month return.
@@ -112,13 +113,13 @@ Four signals resolve those cells into the month's actual book:
 
 ### Official numbers
 
-Matrix v15, January 2007 to 21 December 2026, from `research/official_stats.py`
+Matrix v16, January 2007 to 21 December 2026, from `research/official_stats.py`
 (stored in `research/evidence_current.json`):
 
 | | CAGR | Sortino | Worst drawdown |
 |---|---|---|---|
 | CONS | +8.5% | 1.59 | −9.3% |
-| MOD | +14.9% | 1.67 | −14.3% |
+| MOD | +15.3% | 1.66 | −14.3% |
 | AGG | +27.4% | 1.39 | −33.1% |
 | VAGG | +35.0% | 1.19 | −46.8% |
 | SPY | +10.6% | 0.66 | −55.2% |
@@ -150,6 +151,7 @@ Leveraged ETFs decay in choppy markets.
 | v13 | AGG: 3x bonds in Stagflation and the daily 200-day guard (entry 136) |
 | v14 | AGG: the guard removed the same day, 3x bonds kept (entry 137) |
 | v15 | VAGG: the guard removed the same day, 3x bonds kept (entry 138) |
+| v16 | MOD: half of the Stagflation bonds in 3x bonds, no daily guard (entry 139) |
 
 ---
 
