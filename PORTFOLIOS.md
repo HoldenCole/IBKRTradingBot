@@ -2806,3 +2806,21 @@ User decision, after entry 147: the safer tiers protect more, the riskier ones s
 Entry 147 found no best share, so this is a choice between lag in good years and loss in fast crashes, not a tested optimum. With the index below its average the starting positions are AGG QLD 75, SHY 23.1, ERY 1.9; VAGG TQQQ 85, SHY 13.9, ERY 1.1.
 
 **A fault found while setting it.** The order code never sells a holding that is less than 5 points over target. VAGG's switch in a Reflation month takes 3 to 4.5 points out of each holding, so it would have bought SHY and sold nothing. Sells inside the band are now made when the buys are short by more than 1% of the account; ordinary drift still does not trigger a sale. The order sheet follows the same rule and was checked against the code in both Growth and Reflation. No live order was affected.
+
+## Moving from AGG to VAGG on the quadrant balances (2026-12-23, entry 149)
+
+User direction, weighing VAGG for 2027 while worried about a crash. Pre-registered in `research/PREREGISTRATION_149.md`; code `research/tier_switch.py`, output beside it. Matrix v19 with its live guard, 5 bp a side, at the close; CAGR / maximum drawdown:
+
+| | 1987-2006 | 2007-2026 | share of days in VAGG |
+|---|---|---|---|
+| AGG always | +24.3% / -38% | +27.4% / -29% | 0 |
+| T1, as proposed | +27.7% / -53% | +32.9% / -40% | 31%, 28% |
+| T2, decided once a month | +26.9% / -53% | +34.4% / -40% | 31%, 30% |
+| T3, weekly trend rising | +26.3% / -45% | +28.7% / -33% | 16%, 14% |
+| C, without quadrant balances | +28.2% / -53% | +32.5% / -40% | 31%, 29% |
+| VAGG always | +29.3% / -57% | +35.2% / -43% | 100% |
+| Fixed mix with T1's return | +27.7% / -49% | +32.9% / -38% | 59%, 68% weight |
+
+**None passes.** The crashes hit while the signals were calm: under T1, 1998 still costs 44% and 2020 33%. A fixed mix earns the same with a smaller fall, and the quadrant balances add nothing to the 200-day average and the regime. The timing beats 58% of random timings in the first era and 94% in the second; the mark was 90% in both.
+
+**Months that began like December 2026** (weekly trend in quadrant 4, monthly cycle and trend in 3): 36 finished cases, many of them neighbours of each other. The S&P 500 was higher three months later in 28. Most were Stagflation or Deflation months, where both tiers hold few stocks. Two were Growth months: September 1996 (AGG +22%, VAGG +34%) and December 2018 (-15%, -24%). That is too few to say anything about a Growth January.
