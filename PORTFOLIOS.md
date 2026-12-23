@@ -2614,3 +2614,22 @@ User direction: do for AGG, the live tier, what was done for VAGG. Pre-registere
 **Near the line.** The index has crossed its average 14 times since March 2023, sometimes back within days. Out since the close of 4 December 2026; QLD closed at 72.42 that day and traded near 75.9 on the morning of 23 December.
 
 The alert covers AGG from 23 December 2026. Its starting book was recorded as the December month book, QLD 100%, so the first alert reads as a switch. MOD is the only tier with neither change.
+
+## Matrix v14: the guard comes off the Aggressive tier (2026-12-23, entry 137)
+
+User direction: 13% in a year when the tier made 26% is not an Aggressive return. The guard adopted in entry 136 was removed the same day, before it was traded. The 3x bonds in Stagflation stay. Code: `research/agg_guard_cost.py`; output in `research/agg_guard_cost_output.txt`. After 5 bp a side, 3x bonds in both versions, CAGR / worst fall:
+
+| From | no guard (v14) | with the guard |
+|---|---|---|
+| 1987 to 2006 | +23.5% / -42% | +26.2% / -40% |
+| 2007 | +27.0% / -33% | +27.5% / -27% |
+| 2013 | +28.5% / -33% | +28.0% / -27% |
+| 2016 | +27.2% / -33% | +28.8% / -27% |
+| 2019 | +38.7% / -30% | +36.2% / -27% |
+| 2023 | +44.3% / -21% | +36.8% / -17% |
+
+**Why it goes.** Since 2007 it was ahead in 5 calendar years and behind in 10. Half a point a year of extra return needs every trade made at the close; one session late it is 1.7 points a year worse. It fell 41% behind between August 2011 and December 2015. Three of the five times it was out in 2025-26 the QLD-type book rose while it sat out. Selling only further below the average makes 2026 worse, not better.
+
+**What is given up.** The guard's value is in long declines: 1987, 2010-11, 2016, 2018 and 2022 since the start of the two eras. Without it AGG's worst fall since 2007 is 33%, not 27%.
+
+MOD and AGG have no daily rule. CONS and VAGG keep theirs.

@@ -19,7 +19,7 @@ for the first three months, then nearly zero.
 
 ## The 3:40pm switch alert (until the executor is live)
 
-`python3 -m src.portfolio.guard_alert` says when CONS, AGG or VAGG should change books and what
+`python3 -m src.portfolio.guard_alert` says when CONS or VAGG should change books and what
 to hold. A scheduled task runs it at 15:40 New York on weekdays and messages only on
 SWITCH or PROBLEM. The last book announced per tier is kept in `state/guard_alerts.csv`;
 do not edit it, or a switch can be missed or repeated. It places no orders. On days the
@@ -67,14 +67,14 @@ Requirements: Linux, Java 17+, Python 3.11+, ~2GB RAM.
 ## Schedule (crontab, box set to America/New_York)
 
 ```cron
-# CONS, AGG and VAGG (matrix v13): EVERY trading day at 15:40 ET, because of the daily
+# CONS and VAGG (matrix v14): EVERY trading day at 15:40 ET, because of the daily
 # 200-day guard. Trades only when the book changes, a holding is 5 points off target,
 # or 5% of the sleeve is idle cash; so it also covers rotations and contributions.
-40 15 * * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier AGG --execute >> logs/rotation.log 2>&1
+40 15 * * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier VAGG --execute >> logs/rotation.log 2>&1
 
-# MOD instead: first trading day of the month (runs on the 1st-3rd; the extra
+# MOD and AGG instead: first trading day of the month (runs on the 1st-3rd; the extra
 # runs are no-ops once positions match) and mid-month after the contribution settles.
-# 40 15 1-3,15-17 * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier MOD --execute >> logs/rotation.log 2>&1
+# 40 15 1-3,15-17 * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier AGG --execute >> logs/rotation.log 2>&1
 
 # Saturday weekly review (8am ET, after the week's close): watch row,
 # provisional monthly signals, live-book week, mark-to-market, S&P balance.
@@ -119,7 +119,7 @@ which is the failure mode silent automation actually has.
 - **Shorts off**: `INCLUDE_SHORTS=False` in `src/portfolio/matrix.py`
   — next ledger row resolves long-only, executor follows.
 - **Abort conditions** (no orders placed): HALT present, no S&P 500
-  reading for the CONS, AGG and VAGG daily guard, no ledger row
+  reading for the CONS and VAGG daily guard, no ledger row
   for the month, open orders already working, weights don't sum to 1,
   buys exceed equity, bad quotes.
 - **Audit trail**: `paper/ledger.csv` = what the model decided;
