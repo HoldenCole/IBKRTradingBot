@@ -2547,3 +2547,30 @@ After 5 bp a side, CAGR / worst fall:
 **The code.** `rotation_executor --tier CONS` applies the guard and can run daily: it trades only when the book changes, a holding is 5 points off target, or 5% of the sleeve is idle cash. With no index reading it trades nothing. `order_calc` and the order workbook apply it too. The monthly ledger still logs the month's book, so its CONS mark-to-market leaves the guard out. The December 2026 ledger row is v9; the executor uses the 90% books from the January row. `research/cons_target.py` and entry 132's scripts ran on the v9 cells. GrowthProjection.xlsx has not been refreshed.
 
 **On 21 December 2026** the S&P 500 was 0.45% below its 200-day average, so CONS holds 100% SHY.
+
+## Maximising the Very Aggressive tier (2026-12-23, entry 134, matrix v11)
+
+User direction: the opposite of CONS; maximise VAGG's return. Pre-registered in `research/PREREGISTRATION_134.md`. Code: `research/vagg_max.py` and `vagg_max_followup.py`; output in `research/vagg_max_output.txt`. After 5 bp a side, CAGR / worst fall:
+
+| Change | 1987-2006 | 2007-2026 | verdict |
+|---|---|---|---|
+| VAGG v10 | +26.6% / -60% | +33.7% / -47% | |
+| Growth: half SOXL | +27.3% / -69% | +35.2% / -52% | no, 2 of 4 halves |
+| Growth: all SOXL | +26.5% / -75% | +34.6% / -62% | no |
+| Reflation: 50% TQQQ | +26.3% / -72% | +32.8% / -50% | no |
+| Reflation: 2x gold for gold | +25.8% / -63% | +34.6% / -47% | no |
+| Reflation: 50 TQQQ, 50 ERX | +27.9% / -77% | +35.4% / -54% | no, breaks the 75% limit |
+| Reflation: all TQQQ | +18.9% / -92% | +27.6% / -74% | no |
+| **Stagflation: 3x bonds** | **+28.8% / -60%** | **+34.7% / -47%** | **passes, v11** |
+| Deflation: TQQQ for QLD | +26.4% / -60% | +35.0% / -47% | no |
+| Deflation: more TQQQ | +25.6% / -58% | +37.4% / -48% | no |
+| 200-day guard | +29.1% / -55% | +36.7% / -42% | no, fails one session late |
+| 3x bonds plus the guard | +30.8% / -55% | +39.3% / -40% | no, fails one session late |
+
+**VAGG was already near its return ceiling.** Adding more leverage or concentration makes the falls deeper, and the compounding lost there cancels the extra gain.
+
+**v11: 3x bonds in Stagflation.** VAGG's 70% bond sleeve is TMF, not TLT, when TLT is above its 10-month average; SHY otherwise as before. It fits the ladder rule: the same asset with more octane. 1987-2006: 23 months, 16 better, and still ahead without its best three. 2007-2026: 9 months, 5 better, and September 2011 is more than the whole gain. Holds at 20 bp a side, after a rough tax estimate, and with real TQQQ, TMF and ERX prices since 2010. The 3-year windows are split about evenly. It pays only when stocks fall and bonds rise; stock and bond falls together are left to the bond-trend filter.
+
+**Candidate, not adopted: the 200-day guard on top.** Below the average in Growth or Reflation, hold VAGG's Stagflation book. At the close it adds return and cuts the worst fall in both eras. The price-only index gives about +36% since 2007 where the dividend-adjusted fund gives +39%, so the size is uncertain. One session late the 2007-2026 return is +31.9%, below the model; with real funds since 2010, +40.7% at the close becomes +32.9%. 11 of 15 nearby settings beat VAGG in both eras, at the close and one session late alike. Without the 3x bonds the guard is weak: 4 of 15 at the close, none late.
+
+**Risks.** The worst model day is -30% (31 August 1998). VAGG lost 60% in the older era and 47% in the newer one. Cells were designed on the modern sample. GrowthProjection.xlsx has not been refreshed.

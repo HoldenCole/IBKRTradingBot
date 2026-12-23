@@ -1,4 +1,4 @@
-"""Playbook matrix v10 — locked allocation per (risk tier, quadrant).
+"""Playbook matrix v11 — locked allocation per (risk tier, quadrant).
 
 Design rules (PORTFOLIOS.md): MOD defines WHAT each regime owns; CONS
 dilutes with cash; AGG/VAGG escalate octane only. v3 changes (validated
@@ -81,6 +81,13 @@ v10 change (Conservative tier only, PORTFOLIOS.md entry 133, user decision):
   (src/portfolio/cons_guard.py): in Growth or Reflation, hold the CONS
   Stagflation cell while the S&P 500 is below its 200-day average.
   MOD, AGG and VAGG are unchanged and have no guard.
+
+v11 change (Very Aggressive tier only, PORTFOLIOS.md entry 134, user
+direction: maximise VAGG's return):
+- VAGG's Stagflation duration sleeve is 3x bonds (TMF, was TLT) when TLT
+  is above its 10-month average, SHY otherwise as before. +2.2pp / +1.0pp
+  CAGR in the two eras with no deeper maximum drawdown. Same asset, more
+  octane; the bond-trend condition is unchanged.
 """
 
 from __future__ import annotations
@@ -91,7 +98,7 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v10"
+MATRIX_VERSION = "v11"
 
 # Global switch for the short book. OFF -> every short placeholder
 # resolves to its long fallback, restoring the v4 long-only cells.
@@ -100,6 +107,8 @@ INCLUDE_SHORTS = True
 # Placeholder resolved by resolve_allocation(): TLT in a bond uptrend,
 # SHY (cash) otherwise. Fail-closed: unknown trend -> cash.
 COND_DURATION = "COND_DURATION"
+COND_DURATION_3X = "COND_DURATION_3X"  # v11: the same condition, held in TMF
+COND_BOND = {COND_DURATION: "TLT", COND_DURATION_3X: "TMF"}
 
 # Short placeholders. Each maps to (2x-inverse ETF, leverage) for the
 # margin-free implementation, and to a long fallback used when shorts
@@ -140,7 +149,7 @@ MATRIX: dict[str, dict[Quadrant, dict[str, float]]] = {
     "VAGG": {
         G: {"TQQQ": 1.00},
         R: {"TQQQ": 0.30, "ERX": 0.25, "GLD": 0.25, "DBC": 0.20},  # v9: bullion in R
-        Q_S: {"SHY": 0.15, SHORT_ENERGY: 0.15, COND_DURATION: 0.70},
+        Q_S: {"SHY": 0.15, SHORT_ENERGY: 0.15, COND_DURATION_3X: 0.70},  # v11: 3x bonds
         D: {"TMF": 0.35, "TLT": 0.05, SHORT_OIL: 0.15, "GDX": 0.30, "QLD": 0.15},  # v9: miners in D
     },
 }
@@ -163,7 +172,8 @@ def all_tickers() -> list[str]:
     for tier in MATRIX.values():
         for weights in tier.values():
             out.update(weights)
-    out.discard(COND_DURATION)
+    out.difference_update(COND_BOND)
+    out.update(COND_BOND.values())
     for placeholder, (etf, _lev) in SHORT_IMPL.items():
         out.discard(placeholder)
         out.add(etf)
@@ -182,7 +192,8 @@ def resolve_allocation(
 ) -> dict[str, float]:
     """Concrete weights for a tier/quadrant given the resolution signals.
 
-    - COND_DURATION -> TLT if tlt_trend_up else SHY (None fails closed to SHY)
+    - COND_DURATION -> TLT (COND_DURATION_3X -> TMF) if tlt_trend_up else SHY
+      (None fails closed to SHY)
     - Short placeholders (include_shorts defaults to the module-level
       INCLUDE_SHORTS switch): ON -> inverse ETF at weight/leverage plus
       SHY for the remainder; OFF -> the long fallback (v4 cells).
@@ -195,9 +206,11 @@ def resolve_allocation(
     if include_shorts is None:
         include_shorts = INCLUDE_SHORTS
     base = dict(MATRIX[tier][quadrant])
-    if COND_DURATION in base:
-        w = base.pop(COND_DURATION)
-        bond = "TLT" if tlt_trend_up else "SHY"
+    for placeholder, fund in COND_BOND.items():
+        if placeholder not in base:
+            continue
+        w = base.pop(placeholder)
+        bond = fund if tlt_trend_up else "SHY"
         base[bond] = round(base.get(bond, 0.0) + w, 4)
     for placeholder, (etf, leverage) in SHORT_IMPL.items():
         if placeholder not in base:

@@ -1,6 +1,8 @@
 """Entry 134 — maximise the Very Aggressive tier's return. See PREREGISTRATION_134.md.
 
     python3 -m research.vagg_max
+
+It was run on matrix v10 (commit 2c40b0f). v11 adopted S1, so S1 changes nothing when this is run now.
 """
 from __future__ import annotations
 

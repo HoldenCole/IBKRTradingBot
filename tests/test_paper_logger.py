@@ -125,7 +125,7 @@ def test_append_entry_snapshots_resolved_s_cell(tmp_path):
     append_entry(Quadrant.STAGFLATION, date(2026, 9, 1), path, tlt_trend_up=True)
     allocs = json.loads(load_ledger(path).loc[0, "allocations"])
     # v6: VAGG S = 15% energy short (7.5% ERY + 7.5% SHY) + conditional TLT
-    assert allocs["VAGG"] == {"SHY": 0.225, "TLT": 0.70, "ERY": 0.075}
+    assert allocs["VAGG"] == {"SHY": 0.225, "TMF": 0.70, "ERY": 0.075}  # v11: 3x bonds
     assert allocs["CONS"] == {"SHY": 0.64, "TLT": 0.36}  # v10
 
 
@@ -166,10 +166,18 @@ def test_shorts_off_restores_v4_long_only_cells():
 
 def test_shorts_off_restores_long_only_s_cells():
     # energy sleeve falls back to SHY -> the pre-v6 S-cells exactly
-    for tier, cash in [("MOD", 0.50), ("AGG", 0.40), ("VAGG", 0.30)]:
+    for tier, cash, bond in [("MOD", 0.50, "TLT"), ("AGG", 0.40, "TLT"), ("VAGG", 0.30, "TMF")]:
         a = resolve_allocation(tier, Quadrant.STAGFLATION, tlt_trend_up=True,
                                include_shorts=False)
-        assert a == pytest.approx({"SHY": cash, "TLT": round(1 - cash, 2)}), tier
+        assert a == pytest.approx({"SHY": cash, bond: round(1 - cash, 2)}), tier
+
+
+def test_vagg_stagflation_holds_3x_bonds_only_in_a_bond_uptrend():
+    for trend in (False, None):  # unknown fails closed to short Treasuries
+        assert resolve_allocation("VAGG", Quadrant.STAGFLATION, tlt_trend_up=trend) == pytest.approx({"SHY": 0.925, "ERY": 0.075})
+    up = resolve_allocation("VAGG", Quadrant.STAGFLATION, tlt_trend_up=True)
+    assert up == pytest.approx({"SHY": 0.225, "TMF": 0.70, "ERY": 0.075})
+    assert "TMF" not in resolve_allocation("AGG", Quadrant.STAGFLATION, tlt_trend_up=True)
 
 
 def test_energy_short_resolves_in_s_cell():
