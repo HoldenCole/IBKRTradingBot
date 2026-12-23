@@ -1,0 +1,35 @@
+"""One wide chart of the four portfolios with the live daily guard, against the S&P 500.
+
+    python3 -m research.four_portfolios_chart
+"""
+import numpy as np, pandas as pd
+from research import half_guard as h
+from research.fast_crash import sim
+from research.portfolio_charts import AQUA, BLUE, INK, MUTE, OUT, RED, YELLOW, FixedLocator, FuncFormatter, NullLocator, bare, md, plt, usd
+from research.sell_triggers import stats
+from src.portfolio.daily_guard import GUARDED
+
+ROWS = (("VAGG", "Very Aggressive", RED), ("AGG", "Aggressive", BLUE), ("MOD", "Moderate", YELLOW), ("SPX", "S&P 500", "#8a8a8a"), ("CONS", "Conservative", AQUA))
+
+if __name__ == "__main__":
+    m = "2007-2026"; h.ERA = h.load(); R = {t: sim(h.ERA[t, m], "A", half=s) for t, s in GUARDED.items()}; R["SPX"] = h.ERA["AGG", m]["rets"]["SPY"].reindex(R["AGG"].index).fillna(0.0)
+    fig, ax = plt.subplots(figsize=(14, 7.6)); fig.subplots_adjust(.062, .115, .60, .80)
+    fig.text(.062, .955, "What $1 invested in January 2007 is worth now", fontsize=24, fontweight="bold", va="top")
+    fig.text(.062, .885, "All four portfolios with the current rules, against the S&P 500", fontsize=15, color=MUTE, va="top"); bare(ax, "", "y"); ax.set_yscale("log"); end = {}
+    for t, name, c in reversed(ROWS):
+        y = (1 + R[t]).cumprod(); w = pd.concat([pd.Series([1.0], index=[pd.Timestamp("2007-01-01")]), y.resample("W").last().iloc[:-1], y.iloc[-1:]]); ax.plot(w.index, w, color=c, lw=3 if t != "SPX" else 2.4, zorder=4 if t != "SPX" else 3); end[t] = y.iloc[-1]
+        ax.plot([w.index[-1]], [w.iloc[-1]], "o", ms=10, color=c, mec="white", mew=1.4, clip_on=False, zorder=9)
+    ax.yaxis.set_major_locator(FixedLocator([1, 3, 10, 30, 100, 300])); ax.yaxis.set_minor_locator(NullLocator()); ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: usd(v))); ax.set_xlim(pd.Timestamp("2007-01-01"), R["AGG"].index[-1]); ax.set_ylim(.4, 700)
+    ax.set_xticks([pd.Timestamp(y, 1, 1) for y in range(2007, 2027, 3)]); ax.xaxis.set_major_formatter(md.DateFormatter("%Y")); ax.tick_params(labelsize=14, pad=6)
+    fig.canvas.draw(); inv = fig.transFigure.inverted(); at = {t: inv.transform(ax.transData.transform((ax.get_xlim()[1], end[t])))[1] for t, *_ in ROWS}; order = [t for t, *_ in ROWS]; pos = dict(at)
+    order.sort(key=lambda t: -at[t])
+    for i in range(1, len(order)): pos[order[i]] = min(pos[order[i]], pos[order[i - 1]] - .068)
+    X = (.622, .79, .885, .975); top = pos[order[0]] + .06; info = {t: (n, c) for t, n, c in ROWS}
+    for x, lab, ha in zip(X[1:], ("Now worth", "A year", "Worst fall"), ("right",) * 3): fig.text(x, top, lab, fontsize=13, color=MUTE, ha=ha, va="center")
+    for t in order:
+        s = stats(R[t]); y = pos[t]; fig.add_artist(plt.Line2D([.603, .618], [at[t], y], color="#b5b5b5", lw=1)); b = "semibold" if t != "SPX" else "normal"
+        fig.text(X[0], y, info[t][0], fontsize=15, fontweight=b, va="center"); vals = (f"${end[t]:,.0f}" if end[t] >= 10 else f"${end[t]:.2f}", f"{s['CAGR'] * 100:.1f}%", f"{s['maxDD'] * 100:.0f}%")
+        for x, v in zip(X[1:], vals): fig.text(x, y, v, fontsize=15, fontweight=b, ha="right", va="center")
+        print(info[t][0], vals)
+    fig.text(.062, .025, "To 21 December 2026. Each gridline is about 3 times the one below. Past prices replayed, after trading costs, before tax.", fontsize=12, color=MUTE); fig.savefig(OUT / "four_portfolios.png", dpi=170, facecolor="white")
+    print(pd.DataFrame({t: ((1 + r).groupby(r.index.year).prod() - 1) * 100 for t, r in R.items()}).round(0).astype(int).loc[[2008, 2020, 2022, 2025, 2026]].to_string())

@@ -178,4 +178,4 @@ if __name__ == "__main__":
     print(pd.DataFrame({k: y(r) for k, r in T.items()}).round(0).astype(int).to_string())
     rule_chart("Aggressive", off["AGG"], on["AGG"], [1, 3, 10, 30, 100], OUT / "aggressive_sell_rule.png")
     rule_chart("Very Aggressive", off["VAGG"], on["VAGG"], [1, 3, 10, 30, 100, 300], OUT / "very_aggressive_sell_rule.png")
-    all_chart([("S&P 500", spy, "#8a8a8a", 1.5), ("Conservative", on["CONS"], AQUA, 2), ("Moderate", off["MOD"], YELLOW, 2), ("Very Aggressive", off["VAGG"], RED, 2), ("Aggressive", off["AGG"], BLUE, 2)], OUT / "four_portfolios.png")
+    all_chart([("S&P 500", spy, "#8a8a8a", 1.5), ("Conservative", on["CONS"], AQUA, 2), ("Moderate", off["MOD"], YELLOW, 2), ("Very Aggressive", off["VAGG"], RED, 2), ("Aggressive", off["AGG"], BLUE, 2)], OUT / "four_portfolios_v16.png")
