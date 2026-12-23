@@ -1,6 +1,6 @@
 """Line charts: AGG and VAGG with and without the daily 200-day sell rule, and the four portfolios together.
 
-    python3 -m research.portfolio_charts          # add --mod for the Moderate options of entry 139 only
+    python3 -m research.portfolio_charts          # add --mod for the Moderate options of entry 139 only, --old for the four portfolios 1987 to 2006 only
 
 Modern engine, 5 bp a side, price-only S&P 500 for the rule, before tax. Writes reports/charts/*.png.
 """
@@ -100,14 +100,14 @@ def rule_chart(name, off, on, ticks, path):
     fig.savefig(path, dpi=200, facecolor="white"); plt.close(fig)
 
 
-def all_chart(S, path):
+def all_chart(S, path, title="The four portfolios and the S&P 500 since 2007", start="$1 invested in January 2007", ticks=(1, 3, 10, 30, 100, 300), notes=("To 21 December 2026. Past prices replayed, after trading costs, before tax. S&P 500 is SPY with dividends.",)):
     fig, ax = plt.subplots(2, 1, figsize=(9, 10), height_ratios=[2.5, 1]); fig.subplots_adjust(.145, .075, .74, .855, hspace=.3)
-    head(fig, "The four portfolios and the S&P 500 since 2007", "As they stand today: only Conservative has the daily sell rule.")
-    e = panel(ax[0], "$1 invested in January 2007", S, "log", [1, 3, 10, 30, 100, 300]); fall_bars(ax[1], "Worst fall from a high", [S[i] for i in (3, 4, 2, 1, 0)])
+    head(fig, title, "As they stand today: only Conservative has the daily sell rule.")
+    e = panel(ax[0], start, S, "log", list(ticks)); fall_bars(ax[1], "Worst fall from a high", [S[i] for i in (3, 4, 2, 1, 0)])
     h, l = ax[0].get_legend_handles_labels(); o = [l.index(x) for x in ("Very Aggressive", "Aggressive", "Moderate", "Conservative", "S&P 500")]
     fig.legend([h[i] for i in o], [l[i] for i in o], loc="upper left", bbox_to_anchor=(.066, .93), ncol=5, frameon=False, fontsize=10.5, handlelength=1.4, columnspacing=1.3)
     fig.canvas.draw(); end_labels(ax[0], e, lambda lab, y: f"{lab}  {usd(y.iloc[-1])}", .055)
-    fig.text(.075, .02, "To 21 December 2026. Past prices replayed, after trading costs, before tax. S&P 500 is SPY with dividends.", fontsize=9.5, color=MUTE)
+    fig.text(.075, .012, "\n".join(notes), fontsize=9.5, color=MUTE, linespacing=1.5)
     fig.savefig(path, dpi=200, facecolor="white"); plt.close(fig)
 
 
@@ -130,8 +130,22 @@ def mod_chart(path):
     fig.text(.075, .02, "Past prices replayed, after trading costs, before tax. Sell rule: every switch made at the close.", fontsize=9.5, color=MUTE); fig.savefig(path, dpi=200, facecolor="white"); plt.close(fig)
 
 
+def old_chart(path):
+    """The four portfolios on the older engine, 1987 to 2006."""
+    from research.mod_max import go, setup
+    e = setup()["1987-2006"]; T = {t: go(e, ("P",) if t == "CONS" else (), tier=t).loc[:"2006"] for t in ("CONS", "MOD", "AGG", "VAGG")}
+    T["SPX"] = e["rets"]["VFINX"].loc[T["MOD"].index[0]:"2006"]
+    print(T["MOD"].index[0].date(), T["MOD"].index[-1].date(), "missing S&P days", int(T["SPX"].isna().sum()))
+    y = {t: ((1 + r).groupby(r.index.year).prod() - 1) * 100 for t, r in T.items()}
+    for t, r in T.items(): s = stats(r); print(f"{t:5s} {s['CAGR']:+.1%} / {s['maxDD']:.1%}  $1 = {(1 + r).prod():.2f}  " + " ".join(f"{k % 100:02d}:{v:.0f}" for k, v in y[t].items()))
+    all_chart([("S&P 500", T["SPX"], "#8a8a8a", 1.5), ("Conservative", T["CONS"], AQUA, 2), ("Moderate", T["MOD"], YELLOW, 2), ("Very Aggressive", T["VAGG"], RED, 2), ("Aggressive", T["AGG"], BLUE, 2)], path,
+              "The four portfolios and the S&P 500, 1987 to 2006", "$1 invested in early 1987", (1, 3, 10, 30, 100),
+              ("Past prices replayed, after trading costs, before tax. Most of these ETFs did not exist yet, so index and mutual fund", "prices stand in, and the 2x and 3x funds are calculated from them. S&P 500 is an index fund with dividends."))
+
+
 if __name__ == "__main__":
     import sys
+    if "--old" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); old_chart(OUT / "four_portfolios_1987_2006.png"); sys.exit()
     if "--mod" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); mod_chart(OUT / "moderate_options.png"); sys.exit()
     off, on, spy = data(); OUT.mkdir(parents=True, exist_ok=True)
     for n, r in [*((f"{t} without", r) for t, r in off.items()), *((f"{t} with", r) for t, r in on.items()), ("S&P 500", spy)]:
