@@ -2353,3 +2353,31 @@ Mean return on money at risk, after spread and fees:
 **Single stocks.** With no price history to test, the check was how much a next-day call could cost and still break even: 1.43 to 1.53 times normal volatility, below the 1.62 to 1.87 charged on SPY and QQQ at the same setups. NVDA (1.66 to 2.01) and AAPL (1.49 to 1.73) were highest, chosen with hindsight.
 
 **Reading.** The bounce is real, but one-day options charge for it in advance. A 3x fund is the better vehicle. The deep band break is the strongest setup here and is worth its own test at larger size in the 3x funds. Same-day trades remain untested, because they need paid intraday quotes.
+
+## The deep band break in SOXL and the 3x funds, at bigger size (2026-12-23, entry 127)
+
+Follow-up to entry 126, approved by the user. Pre-registered in `research/swing/PREREGISTRATION_127.md`. Code: `research/swing/study_deep_band.py` and `deep_band_followup.py`; output in `research/swing/deep_band_output.txt`. A deep break is a SPY or QQQ close 1% or more below its lower Bollinger band.
+
+CAGR / maximum drawdown, synthetic 3x:
+
+| held in SOXL | 2000-06 | 2007-16 | 2017-26 | 1995-2000 holdout |
+|---|---|---|---|---|
+| baseline (paper strategy) | +11.2% / -31% | +15.3% / -39% | +30.4% / -46% | +36.6% / -59% |
+| ignore the gate when deep | +8.7% / -55% | +19.6% / -46% | +25.7% / -69% | +45.6% / -59% |
+| all free cash when deep | +11.4% / -31% | +12.3% / -39% | +31.0% / -46% | +35.8% / -58% |
+| both | +3.7% / -63% | +18.9% / -46% | +27.1% / -68% | +47.6% / -58% |
+
+| held in 3x SPY / QQQ | 2000-06 | 2007-16 | 2017-26 | 1987-95 holdout |
+|---|---|---|---|---|
+| baseline (live plan) | +9.3% / -15% | +9.0% / -38% | +14.5% / -39% | -0.8% / -66% |
+| ignore the gate when deep | +13.8% / -29% | +13.2% / -53% | +8.7% / -63% | +1.2% / -66% |
+| all free cash when deep | +9.5% / -15% | +7.0% / -38% | +14.8% / -37% | +1.2% / -66% |
+| both | +13.5% / -34% | +13.8% / -49% | +8.1% / -66% | +3.2% / -66% |
+
+**0 of 6 pass.** Real funds from June 2011, $1,000 plus $150 a month: SOXL baseline $303,577, bigger $281,931, no gate $219,853, both $227,363.
+
+**Why bigger size did not help.** The baseline already buys these: 26 deep breaks with the gate open, +8.7% each in SOXL. In 24 of the 26 the second slot was in use as well, so the account was already full or close to it. Extra size pushed out 14 other trades that averaged +10.0%.
+
+**Why the gate stays.** With the gate shut the setup still wins often, but holds the worst trades: SOXL -56% (7 September 2001) and -49% (9 March 2020).
+
+**The 1987 warning.** The gate was open in October 1987. The live rule in 3x funds held both slots into Black Monday: -53% on the day and -64% from 14 to 20 October. The same trades unlevered lost 18% and 24%. This is an existing risk of the plan, not something a candidate added. The model uses closing prices and a constant daily 3x. Today's market-wide halts (7%, 13%, 20%) did not exist then, and a real 3x fund could do better or worse. No chip index covers 1987.
