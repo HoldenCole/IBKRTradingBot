@@ -2834,3 +2834,22 @@ User question. Descriptive only: 13 funds, dividends included, each over its own
 - Low volatility did not help in the fast 2020 fall and did in the slow 2022 one.
 - Reflation months: VLUE +13%, COWZ +12%, SCHD +12% against QQQ +5 to +6%. Entry 27 tested value there; it helped after 2007 and hurt before. No change.
 - Since 6 October 2026: SPLV +6%, SCHD +6%, USMV +3%, RSP +2%, SPY -6%, QQQ -11%, SPMO -16%, MTUM -17%.
+
+## Is tech the best sector? (2026-12-23, entry 151)
+
+User question. Descriptive; Fidelity sector funds with dividends (the Nasdaq-100 is price only), return a year inside each regime. Code `research/sector_by_regime.py`, output beside it.
+
+| Growth months | 1987-1996 | 1997-1999 | 2000-2006 | 2007-2016 | 2017-2026 |
+|---|---|---|---|---|---|
+| months | 43 | 22 | 9 | 39 | 38 |
+| Nasdaq-100 | +15% | +44% | +52% | +14% | +30% |
+| Chips | +23% | +19% | +97% | +15% | +40% |
+| Health care | +12% | +25% | -1% | +28% | +8% |
+| Banks | +28% | +10% | +26% | +6% | 0% |
+| S&P 500 | +13% | +23% | +29% | +10% | +19% |
+
+- Tech, chips, software and the Nasdaq-100 are at or near the top of Growth months in both eras; the Nasdaq-100 beat the S&P 500 in 65% and 68% of them. No other group holds up in both: banks +22% then +3%, health care +14% then +18%.
+- The lead over the S&P 500 is present in all five sub-periods but small in 1987-1996 and 2007-2016 (2 and 4 points), when other sectors did better.
+- Reflation: energy +15% and +17%, the Nasdaq-100 +12% and +8%. Stagflation: almost everything fell after 2007. Deflation: gold miners +55% and +69%, the Nasdaq-100 -7% and +48%.
+- Held all the time, 2000-2012: gold miners +12.8%, energy +9.8%, S&P 500 +1.6%, Nasdaq-100 -2.5% a year. The case for the Nasdaq rests on the regime switch.
+- Chips beat the Nasdaq-100 in Growth by 2 and 5 points with deeper worst months (-20% and -18% against -17% and -9%); rejected in August for concentration and because both eras contain a tech boom.
