@@ -25,7 +25,7 @@ if __name__ == "__main__":
     for t, name, c in reversed(ROWS):
         y = (1 + R[t]).cumprod(); w = pd.concat([pd.Series([1.0], index=[start]), y.resample("W").last().iloc[:-1], y.iloc[-1:]]); ax.plot(w.index, w, color=c, lw=3 if t != "SPX" else 2.4, zorder=4 if t != "SPX" else 3); end[t] = y.iloc[-1]
         ax.plot([w.index[-1]], [w.iloc[-1]], "o", ms=10, color=c, mec="white", mew=1.4, clip_on=False, zorder=9)
-    ax.yaxis.set_major_locator(FixedLocator([1, 3, 10, 30, 100, 300])); ax.yaxis.set_minor_locator(NullLocator()); ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: usd(v))); ax.set_xlim(start, R["AGG"].index[-1]); ax.set_ylim(*((.42, 260) if old else (.4, 700)))
+    ax.yaxis.set_major_locator(FixedLocator([1, 3, 10, 30, 100, 300, 1000])); ax.yaxis.set_minor_locator(NullLocator()); ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: usd(v))); ax.set_xlim(start, R["AGG"].index[-1]); ax.set_ylim(*((.42, 330) if old else (.4, 1150)))
     ax.set_xticks([pd.Timestamp(y, 1, 1) for y in (range(1988, 2007, 3) if old else range(2007, 2027, 3))]); ax.xaxis.set_major_formatter(md.DateFormatter("%Y")); ax.tick_params(labelsize=14, pad=6)
     fig.canvas.draw(); inv = fig.transFigure.inverted(); at = {t: inv.transform(ax.transData.transform((ax.get_xlim()[1], end[t])))[1] for t, *_ in ROWS}; order = [t for t, *_ in ROWS]; pos = dict(at)
     order.sort(key=lambda t: -at[t])
