@@ -33,3 +33,5 @@ for lab, z in (("no extra filter", R[(R["rising200"] + R["near high"] + R["recen
     print(f"   {lab}: {len(z)} definitions, cases {z.n.min()} to {z.n.max()}, 90-day median {z['median'].min():+.1%} to {z['median'].max():+.1%}, share up {z.up.min():.0%} to {z.up.max():.0%}")
 print("\nFour-day definitions that include today and have 1 to 8 earlier cases:")
 z = R[R.now & (R.n <= 8) & (R.days == 4)]; print(z.drop(columns=["now"]).round(3).to_string(index=False) if len(z) else "   none")
+print("\nDefinitions where every earlier case fell (any number of days):")
+print(R[R.up == 0].drop(columns=["now"]).round(3).to_string(index=False))

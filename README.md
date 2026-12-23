@@ -173,6 +173,7 @@ Everything under `paper/` is append-only. Never edit or restate a row.
 | `paper/watch.csv`, `paper/weekly.csv` | Saturday routine | Distance of each dial from its line, the provisional regime, the week. Weekly changes run from the prior week's last close; rows logged before 22 December 2026 counted five sessions instead, which was wrong for Thanksgiving week, so 27 November has a second, corrected row |
 | `paper/trend_cycle.csv` | daily routine | Quadrant Balances codes, member balances and the flag |
 | `paper/swing_trades.csv`, `paper/swing_daily.csv` | daily routine | The standalone swing paper account |
+| `paper/trend_daily.csv` | daily routine | The 200-day sell trigger on a 3x S&P 500 fund (entry 129): in or out, distance from the average, paper account. From 22 December 2026 |
 | `paper/swing_live_account.json`, `paper/swing_live_orders.csv`, `paper/swing_live_trades.csv` | `src/portfolio/swing_live.py` | The live 3x swing account ($1,000 start, about $150 a month added): orders issued before each close, fills booked at the close until the real fill is confirmed |
 | `paper/overrides.csv` | by hand | Any time the investor departs from the model's book, with the reason and the re-entry rule |
 
@@ -364,7 +365,7 @@ them: recreate them if the old session is gone. `AUTOMATION.md` has the cron equ
 |---|---|---|
 | Monthly ledger | 1st of the month, 14:05 UTC | Writes the ledger row, shows the new book, compares with the Quadrant Balances flag and any candidate |
 | Saturday review | Saturdays, 12:00 UTC | Weekly watch and review, Quadrant Balances, builds and sends Quadrant Weekly, then a chat briefing covering the personal side |
-| Daily reading | Weekdays, 16:40 New York | `trend_cycle --members --log`, then the swing paper logger. Sends a short daily, weekly and monthly reading |
+| Daily reading | Weekdays, 16:40 New York | `trend_cycle --members --log`, then the swing, SOXL, sell-trigger, gap-fade and bitcoin paper logs and the history check. Sends a short daily, weekly and monthly reading |
 
 All three are informational. None of them trades.
 
@@ -384,8 +385,10 @@ src/portfolio/orders_workbook.py builds RotationOrders.xlsx
 src/portfolio/watch.py, weekly_review.py   the weekly watch and Saturday review
 src/portfolio/trend_cycle.py     Quadrant Balances
 src/portfolio/swing_logger.py    the swing paper account
+src/portfolio/trend_logger.py    the 200-day sell trigger's paper account
 src/execution/rotation_executor.py   the automated executor
 src/report/                  Quadrant Weekly: data, charts, build, render
+src/report/history_check.py  a fixed list of S&P 500 events checked against history (entry 130)
 src/data/yahoo.py            price fetchers used by everything
 src/broker, src/risk, src/strategies, src/backtest, src/main.py   the original bot framework
 report/                      print stylesheet, fonts, report README
@@ -410,6 +413,8 @@ python3 -m pytest -q                              # the whole suite, no network 
 python3 -m src.portfolio.weekly_review --tier AGG --balance   # Saturday review (about 5 minutes)
 python3 -m src.portfolio.trend_cycle --members --log          # Quadrant Balances reading
 python3 -m src.portfolio.swing_logger                         # swing paper account, once per trading day
+python3 -m src.portfolio.trend_logger                         # sell trigger paper log, fills missed days
+python3 -m src.report.history_check                           # listed events that started today (--all for the table)
 python3 research/fetch_pre2007.py                             # rebuild the research cache
 ```
 

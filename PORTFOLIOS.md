@@ -2443,3 +2443,26 @@ User direction: an earlier project of theirs went to cash when one moving averag
 With SOXL in the swing half the modern figure is +18.4% / -41%, against +21.6% / -46% for SOXL swing alone. This was built after seeing the results, so it is a lead, not a pass.
 
 **State on 21 December 2026.** All five pairs are in the sell state on the Nasdaq-100 and chips, and four of five on the S&P 500 (only 50/200 is up). Informational. Nothing changed.
+
+## Sell trigger on paper, and a history checker (2026-12-23, entry 130)
+
+**Sell trigger.** At the user's request the entry 129 rule is on the paper log from 22 December 2026: `src/portfolio/trend_logger.py`, `paper/trend_daily.csv`. It holds UPRO while the S&P 500 closes at or above its 200-day average and cash otherwise, and shows the half-and-half account beside the swing plan. No real orders.
+
+**History checker.** The user likes historical statistics but not random numbers. `src/report/history_check.py` holds a fixed list of 12 events, written down before any result in `research/history/PREREGISTRATION_130.md`. Each is compared with random days from the same quarter-century and the same side of the 200-day average, corrected for 12 tries, and must agree before and after 1975 and at a looser and tighter setting. Output: `research/history/events_output.txt`.
+
+| event | cases since 1928 | next 90 days | similar days | label |
+|---|---|---|---|---|
+| up 6%+ in four days, still below the 200-day | 40 | +2.9% | +0.8% | ordinary |
+| up 3%+ in one day | 76 | +2.1% | +1.2% | ordinary |
+| down 3%+ in one day | 91 | +1.5% | +1.2% | ordinary |
+| down 6%+ in five days | 79 | +3.7% | +1.2% | hint |
+| first close below the 200-day after 60+ days above | 65 | +3.0% | +1.8% | ordinary |
+| first close above the 200-day after 60+ days below | 32 | +0.6% | +2.2% | ordinary |
+| 50-day crosses below 200-day | 50 | +3.2% | +1.5% | ordinary |
+| 50-day crosses above 200-day | 50 | +3.8% | +2.2% | ordinary |
+| first close 10%+ below the high | 72 | +1.9% | +1.7% | ordinary |
+| first close 20%+ below the high | 45 | +1.1% | +0.7% | ordinary |
+| first 252-day high in 120+ sessions | 38 | +2.7% | +2.3% | ordinary |
+| six down closes in a row | 97 | +2.3% | +1.7% | ordinary |
+
+**The BTIG claim** (`research/history/btig_rally.py`, `btig_output.txt`). Quoted: up 6.6% in four days, still below the 200-day average, only 4 earlier cases since 1928, all lower 90 days later, median -7.5%. A plain reading finds 34 finished cases, median +1.8%, 56% up. By period the median is -2.6% (1928-49), +5.9% (1950-99) and +14.4% (2000 on). Across 93 nearby definitions, the 9 where every case fell all rest on one episode, March 2022. The quote does not give the filters behind its four cases, so they could not be reproduced.
