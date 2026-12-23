@@ -83,18 +83,18 @@ def scale_to(a, target):
 class Puts:
     def __init__(self, days, min_dte=14):
         q = pd.read_parquet(CACHE / "options_eod" / "SPY_puts50.parquet")
-        q = q[(q.ask >= q.bid) & (q.bid >= 0) & (q.ask > 0)]
+        q = q[(q.ask >= q.bid) & (q.bid >= 0) & (q.ask > 0) & (q.ask <= 3 * q.bid + 0.10)]
         self.q = {d: g for d, g in q.groupby("date")}; self.min = min_dte
 
     def buy(self, d, S, otm):
         g = self.q.get(d)
         if g is None:
             return None
-        g = g[g.dte >= self.min]
+        g = g[(g.dte >= self.min) & ((g.strike / S - (1 - otm)).abs() <= 0.02)]
         if not len(g):
             return None
         g = g[g.dte == g.dte.min()]; r = g.iloc[np.abs(g.strike.values - (1 - otm) * S).argmin()]
-        return None if abs(r.strike / S - (1 - otm)) > 0.02 else (r.expiration, r.strike, float(r.ask))
+        return r.expiration, r.strike, float(r.ask)
 
     def value(self, d, exp, k, S):
         g = self.q.get(d)

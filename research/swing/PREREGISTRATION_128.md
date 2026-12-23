@@ -52,3 +52,9 @@ itself.
 
 Descriptive: every S&P 500 one-day fall of 6% or more since 1928: which triggers were on at the close before, how often
 each trigger is on at all, and the S&P 500's next day and next five days after each trigger.
+
+## Amendment before any result (2026-12-23)
+
+A plumbing check on one ordinary day found a put quoted 0.00 bid, 1.76 ask in a thinly traded expiry. A quote is used only
+if the ask is at most 3 times the bid plus $0.10. The expiry is the nearest at least 14 days away that has such a quote
+within 2% of the wanted strike.
