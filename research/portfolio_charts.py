@@ -167,7 +167,7 @@ def half_chart(path):
 if __name__ == "__main__":
     import sys
     if "--half" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); half_chart(OUT / "aggressive_sell_half.png"); sys.exit()
-    if "--old" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); old_chart(OUT / "four_portfolios_1987_2006.png"); sys.exit()
+    if "--old" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); old_chart(OUT / "four_portfolios_1987_2006_v16.png"); sys.exit()
     if "--mod" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); mod_chart(OUT / "moderate_options.png"); sys.exit()
     off, on, spy = data(); OUT.mkdir(parents=True, exist_ok=True)
     for n, r in [*((f"{t} without", r) for t, r in off.items()), *((f"{t} with", r) for t, r in on.items()), ("S&P 500", spy)]:
