@@ -1,0 +1,79 @@
+check, 2010 to now: rebuilt 37.6x real 70.2x daily correlation 0.9958
+prices 1985-07-30 to 2026-12-23 | now -87% below the one-year high
+
+buy 80% below the 1y high
+ X1 thirds at 2x, 4x, 8x: 3 cases, average 3.40x, middle 4.71x, winners 67%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 4.77x out 1995-03-27 | after 1, 3, 5 years 0.44x 0.26x 0.91x | low 0.25x
+    1996-01-09 fell a further -63% before doubling after 12 months | result 4.71x out 2000-02-03 | after 1, 3, 5 years 1.74x 2.58x 4.71x | low 0.37x
+    2000-05-23 fell a further   0% before doubling after 0 months | result 0.74x still open | after 1, 3, 5 years 0.78x 0.73x 0.73x | low 0.73x
+ X2 third at 2x, rest under the 200-day: 13 cases, average 1.42x, middle 1.63x, winners 62%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 0.43x out 1989-06-29 | after 1, 3, 5 years 0.44x 0.43x 0.43x | low 0.29x
+    1996-01-09 fell a further -63% before doubling after 12 months | result 0.85x out 1996-10-17 | after 1, 3, 5 years 0.85x 0.85x 0.85x | low 0.37x
+    1996-10-29 fell a further   0% before doubling after 1 months | result 3.22x out 1997-10-23 | after 1, 3, 5 years 3.22x 3.22x 3.22x | low 1.00x
+    1997-12-11 fell a further -78% before doubling after 18 months | result 1.84x out 1999-10-19 | after 1, 3, 5 years 1.06x 1.84x 1.84x | low 0.22x
+    2000-05-23 fell a further   0% before doubling after 0 months | result 1.77x out 2000-07-05 | after 1, 3, 5 years 1.77x 1.77x 1.77x | low 1.00x
+    2000-07-27 fell a further -100% before now, never doubled | result 0.00x out 2003-05-07 | after 1, 3, 5 years 0.04x 0.00x 0.00x | low 0.00x
+    2003-06-09 fell a further -20% before doubling after 5 months | result 1.71x out 2004-03-10 | after 1, 3, 5 years 1.71x 1.71x 1.71x | low 0.80x
+    2004-09-07 fell a further  -1% before doubling after 11 months | result 1.63x out 2005-02-28 | after 1, 3, 5 years 1.63x 1.63x 1.63x | low 0.98x
+    2008-03-10 fell a further -92% before doubling after 104 months | result 0.24x out 2010-02-04 | after 1, 3, 5 years 0.10x 0.24x 0.24x | low 0.08x
+    2020-03-18 fell a further  -2% before doubling after 1 months | result 2.64x out 2020-06-08 | after 1, 3, 5 years 2.64x 2.64x 2.64x | low 0.98x
+    2022-06-16 fell a further -49% before doubling after 13 months | result 1.03x out 2023-02-21 | after 1, 3, 5 years 1.03x 1.03x - | low 0.51x
+    2025-04-03 fell a further -28% before doubling after 3 months | result 2.17x out 2025-06-27 | after 1, 3, 5 years 2.17x - - | low 0.72x
+    2026-11-05 fell a further -26% before now, never doubled | result 0.98x still open | after 1, 3, 5 years - - - | low 0.74x
+ X3 third at 2x, rest at the old high: 3 cases, average 3.93x, middle 5.14x, winners 67%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 5.91x out 1995-03-24 | after 1, 3, 5 years 0.44x 0.26x 0.91x | low 0.25x
+    1996-01-09 fell a further -63% before doubling after 12 months | result 5.14x out 2000-01-14 | after 1, 3, 5 years 1.74x 1.75x 5.14x | low 0.37x
+    2000-05-23 fell a further   0% before doubling after 0 months | result 0.74x still open | after 1, 3, 5 years 0.78x 0.73x 0.73x | low 0.73x
+ X4 all at 2x: 5 cases, average 1.65x, middle 2.00x, winners 80%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 2.00x out 1993-08-03 | after 1, 3, 5 years 0.44x 0.26x 0.91x | low 0.25x
+    1996-01-09 fell a further -63% before doubling after 12 months | result 2.00x out 1997-01-21 | after 1, 3, 5 years 1.74x 2.00x 2.00x | low 0.37x
+    1997-12-11 fell a further -78% before doubling after 18 months | result 2.05x out 1999-06-21 | after 1, 3, 5 years 1.06x 2.05x 2.05x | low 0.22x
+    2000-05-23 fell a further   0% before doubling after 0 months | result 2.20x out 2000-06-02 | after 1, 3, 5 years 2.20x 2.20x 2.20x | low 1.00x
+    2000-07-27 fell a further -100% before now, never doubled | result 0.00x still open | after 1, 3, 5 years 0.04x 0.00x 0.00x | low -0.00x
+ X5 no selling: 1 cases, average 0.12x, middle 0.12x, winners 0%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 0.12x still open | after 1, 3, 5 years 0.44x 0.26x 0.91x | low -0.00x
+
+buy 80% below the 3y high
+ X1 thirds at 2x, 4x, 8x: 3 cases, average 3.40x, middle 4.71x, winners 67%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 4.77x out 1995-03-27 | after 1, 3, 5 years 0.44x 0.26x 0.91x | low 0.25x
+    1996-01-09 fell a further -63% before doubling after 12 months | result 4.71x out 2000-02-03 | after 1, 3, 5 years 1.74x 2.58x 4.71x | low 0.37x
+    2000-05-23 fell a further   0% before doubling after 0 months | result 0.74x still open | after 1, 3, 5 years 0.78x 0.73x 0.73x | low 0.73x
+ X2 third at 2x, rest under the 200-day: 16 cases, average 1.27x, middle 1.12x, winners 62%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 0.43x out 1989-06-29 | after 1, 3, 5 years 0.44x 0.43x 0.43x | low 0.29x
+    1996-01-09 fell a further -63% before doubling after 12 months | result 0.85x out 1996-10-17 | after 1, 3, 5 years 0.85x 0.85x 0.85x | low 0.37x
+    1997-12-10 fell a further -82% before doubling after 19 months | result 1.65x out 1999-10-19 | after 1, 3, 5 years 0.86x 1.65x 1.65x | low 0.18x
+    2000-05-23 fell a further   0% before doubling after 0 months | result 1.77x out 2000-07-05 | after 1, 3, 5 years 1.77x 1.77x 1.77x | low 1.00x
+    2000-07-27 fell a further -100% before now, never doubled | result 0.00x out 2003-05-07 | after 1, 3, 5 years 0.04x 0.00x 0.00x | low 0.00x
+    2006-07-10 fell a further -97% before doubling after 136 months | result 1.20x out 2007-03-01 | after 1, 3, 5 years 1.20x 1.20x 1.20x | low 0.78x
+    2008-01-04 fell a further -95% before doubling after 110 months | result 0.17x out 2010-02-04 | after 1, 3, 5 years 0.11x 0.17x 0.17x | low 0.05x
+    2011-08-08 fell a further -12% before doubling after 21 months | result 1.56x out 2012-01-30 | after 1, 3, 5 years 1.56x 1.56x 1.56x | low 0.88x
+    2020-03-18 fell a further  -2% before doubling after 1 months | result 2.64x out 2020-06-08 | after 1, 3, 5 years 2.64x 2.64x 2.64x | low 0.98x
+    2022-06-16 fell a further -49% before doubling after 13 months | result 1.03x out 2023-02-21 | after 1, 3, 5 years 1.03x 1.03x - | low 0.51x
+    2023-02-24 fell a further  -8% before doubling after 10 months | result 0.98x out 2023-03-10 | after 1, 3, 5 years 0.98x 0.98x - | low 0.98x
+    2023-04-25 fell a further   0% before doubling after 2 months | result 1.03x out 2023-05-04 | after 1, 3, 5 years 1.03x 1.03x - | low 1.00x
+    2023-05-09 fell a further   0% before doubling after 2 months | result 1.50x out 2023-09-21 | after 1, 3, 5 years 1.50x 1.50x - | low 1.00x
+    2023-10-30 fell a further   0% before doubling after 2 months | result 2.40x out 2024-07-30 | after 1, 3, 5 years 2.40x 2.40x - | low 1.00x
+    2025-04-03 fell a further -28% before doubling after 3 months | result 2.17x out 2025-06-27 | after 1, 3, 5 years 2.17x - - | low 0.72x
+    2026-11-05 fell a further -26% before now, never doubled | result 0.98x still open | after 1, 3, 5 years - - - | low 0.74x
+ X3 third at 2x, rest at the old high: 3 cases, average 4.77x, middle 5.14x, winners 67%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 8.42x out 1995-05-15 | after 1, 3, 5 years 0.44x 0.26x 0.91x | low 0.25x
+    1996-01-09 fell a further -63% before doubling after 12 months | result 5.14x out 2000-01-14 | after 1, 3, 5 years 1.74x 1.75x 5.14x | low 0.37x
+    2000-05-23 fell a further   0% before doubling after 0 months | result 0.74x still open | after 1, 3, 5 years 0.78x 0.73x 0.73x | low 0.73x
+ X4 all at 2x: 5 cases, average 1.67x, middle 2.00x, winners 80%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 2.00x out 1993-08-03 | after 1, 3, 5 years 0.44x 0.26x 0.91x | low 0.25x
+    1996-01-09 fell a further -63% before doubling after 12 months | result 2.00x out 1997-01-21 | after 1, 3, 5 years 1.74x 2.00x 2.00x | low 0.37x
+    1997-12-10 fell a further -82% before doubling after 19 months | result 2.15x out 1999-07-14 | after 1, 3, 5 years 0.86x 2.15x 2.15x | low 0.18x
+    2000-05-23 fell a further   0% before doubling after 0 months | result 2.20x out 2000-06-02 | after 1, 3, 5 years 2.20x 2.20x 2.20x | low 1.00x
+    2000-07-27 fell a further -100% before now, never doubled | result 0.00x still open | after 1, 3, 5 years 0.04x 0.00x 0.00x | low -0.00x
+ X5 no selling: 1 cases, average 0.12x, middle 0.12x, winners 0%
+    1987-10-20 fell a further -75% before doubling after 70 months | result 0.12x still open | after 1, 3, 5 years 0.44x 0.26x 0.91x | low -0.00x
+
+other levels, main sells X2, one-year high:
+  70%: 16 cases, average 1.10x, middle 1.21x, winners 56%, results 1986:1.78x 1987:0.43x 1990:1.80x 1995:0.45x 1997:1.54x 2000:1.29x 2000:0.98x 2000:0.00x 2004:1.20x 2006:1.54x 2008:0.17x 2011:1.69x 2020:2.29x 2022:0.71x 2025:1.22x 2026:0.49x
+  75%: 14 cases, average 1.16x, middle 1.32x, winners 57%, results 1987:0.43x 1990:1.99x 1995:0.58x 1997:1.65x 2000:1.29x 2000:1.46x 2000:0.00x 2003:1.94x 2004:1.36x 2008:0.20x 2020:2.29x 2022:0.90x 2025:1.57x 2026:0.59x
+  80%: 13 cases, average 1.42x, middle 1.63x, winners 62%, results 1987:0.43x 1996:0.85x 1996:3.22x 1997:1.84x 2000:1.77x 2000:0.00x 2003:1.71x 2004:1.63x 2008:0.24x 2020:2.64x 2022:1.03x 2025:2.17x 2026:0.98x
+  85%: 8 cases, average 1.17x, middle 1.05x, winners 50%, results 1987:0.43x 1996:1.12x 1998:2.40x 2000:0.00x 2008:0.46x 2022:1.33x 2025:2.63x 2026:0.98x
+  90%: 6 cases, average 1.45x, middle 1.11x, winners 50%, results 1987:0.81x 1996:1.41x 1998:3.75x 2000:0.00x 2008:0.73x 2022:2.01x
+
+main version without 2026: 12 cases, average 1.46x, middle 1.67x, winners 67%; before 2010 1.30x (n=9), after 1.95x (n=3); random days average 1.10x, middle 0.96x, beats 96% of random sets
+bar 1-4: [np.False_, np.True_, np.True_, True] no
