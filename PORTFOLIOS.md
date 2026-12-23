@@ -2891,3 +2891,40 @@ User direction. Pre-registered in `research/PREREGISTRATION_153.md`; code `resea
 | Fixed 50%, no trigger | +22.3% / -36% | +23.5% / -29% | | |
 
 **None passes.** Smaller moves only shrink the cost. They miss the rebounds: 1998 (-12 to -58 points in the year), 2020 (-16 for E), 2023 (-16 for D). They do not soften the worst falls, because equal weight falls with everything else. The stand-in before 2003 returned 0.8 points a year more than RSP in the years both exist, which favours the switch. With entry 152, ten ideas for splitting tech from the rest have now failed.
+
+## Steps instead of all or nothing (2026-12-23, entry 154)
+
+User direction. Pre-registered in `research/PREREGISTRATION_154.md`; code `research/steps.py`, `research/steps_followup.py`, `research/swing/study_steps.py`, outputs beside them. Matrix v19 with its guard, at the close, CAGR / maximum drawdown / Sortino:
+
+| AGG | 1987-2006 | 2007-2026 |
+|---|---|---|
+| Now, one 10-month line | +24.3% / -38% / 1.15 | +27.4% / -29% / 1.48 |
+| P1 share of the 8 to 12-month lines it is above | +25.4% / -39% / 1.22 | +29.0% / -29% / 1.63 |
+| P2 by distance from the line | +24.8% / -39% / 1.20 | +28.7% / -32% / 1.64 |
+| P3 buy back in halves | +23.8% / -39% / 1.14 | +27.5% / -29% / 1.55 |
+| P4 sell in halves | +25.0% / -39% / 1.18 | +27.0% / -36% / 1.45 |
+| P5 guard grows with depth | +25.2% / -37% / 1.20 | +26.9% / -29% / 1.45 |
+| P6 guard on five averages | +24.1% / -37% / 1.14 | +27.3% / -29% / 1.47 |
+
+P1 on the other tiers, now then P1: MOD +15.1% / -19% to +15.8% / -19% and +14.8% / -14% to +15.2% / -13%; VAGG +29.3% / -57% to +30.8% / -57% and +35.2% / -43% to +38.0% / -43%. Both meet every mark. **AGG, which decides, does not:** the first-era fall is 1.6 points deeper and the limit was 1.
+
+What P1 is, from the follow-up (done after seeing it):
+
+- Single averages of 8, 9, 10, 11 and 12 months gave AGG +27.0, 24.7, 24.3, 25.8, 24.3% and +29.5, 29.0, 27.4, 27.2, 28.3%. Their mean is +25.2% and +28.3%, so most of P1's gain is that 10 was a below-average pick. The mix itself adds 0.2 and 0.6 points.
+- Sets 9-11, 7-13, 8/10/12 and 10-12 also beat the live rule in both eras; 6-14 does not after 2007.
+- The gain comes from the inflation dial before 2007 and the growth dial after. It is not significant (t 0.8 and 0.9). 27% of months differ. Trading falls from 3.5 and 3.3 to 3.2 and 3.0 times the account a year.
+- Stocks and bills only, 1927-1956 and 1957-1986: 10 months +8.0% and +10.3%, steps +7.7% and +9.8%. No gain there, and no more than half a point lost.
+- Reading: about the same return expected, with less riding on one line. On 23 December SPY was above two of the five lines (needs 748.87, 744.35, 733.31, 727.82, 723.87 for 8 to 12 months), so January would be 40% Growth and 60% Deflation rather than one or the other.
+
+Older strategies, all or nothing then in steps:
+
+| | first period | second | third |
+|---|---|---|---|
+| Swing plan at 3x, no regime gate | +25.8% / -41% | +11.7% / -53% | +13.3% / -57% |
+| S1b sized 50 / 75 / 100% by RSI(2) under 10 / 5 / 2.5 | +24.4% / -31% | +10.7% / -42% | +14.7% / -33% |
+| plain plan at S1b's average size | +19.9% / -30% | +9.2% / -41% | +11.4% / -40% |
+| 3x Nasdaq-100, 200-day rule, then steps | +12.8% / -96%, +18.7% / -93% | +21.3% / -66%, +20.0% / -59% | |
+| 3x chips, 200-day rule, then steps | +14.1% / -90%, +23.4% / -94% | +24.4% / -83%, +29.4% / -74% | |
+| Bitcoin, 10-month rule, then steps | +126% / -73%, +119% / -73% | +26.0% / -46%, +17.4% / -42% | |
+
+S1b is a lead: the deeper the dip, the better the trade, in all three periods. No rule was changed.

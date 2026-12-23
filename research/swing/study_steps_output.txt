@@ -1,0 +1,35 @@
+
+S1 swing plan at 3x, no regime gate
+  S1 all in, all out                      +25.8% / -41% /  0.59   +11.7% / -53% /  0.27   +13.3% / -57% /  0.23   held 14%   
+  S1a half, then half on a lower close    +23.2% / -39% /  0.59    +9.8% / -49% /  0.25   +14.6% / -43% /  0.30   held 11%   --Y
+  S1b more when more oversold             +24.4% / -31% /  0.73   +10.7% / -42% /  0.30   +14.7% / -33% /  0.39   held 10%   --Y
+  S1c sell in halves                      +22.8% / -41% /  0.57   +10.0% / -54% /  0.25   +14.8% / -53% /  0.30   held 17%   --Y
+     all or nothing at the size of S1a (77%): +21.4% / -33% /  0.64    +9.9% / -44% /  0.30   +11.9% / -44% /  0.27
+     all or nothing at the size of S1b (70%): +19.9% / -30% /  0.65    +9.2% / -41% /  0.30   +11.4% / -40% /  0.28
+     all or nothing at the size of S1c (116%): +28.7% / -46% /  0.57   +12.7% / -59% /  0.25   +13.8% / -66% /  0.21
+
+S2 3x Nasdaq-100
+  200-day, all or nothing                 +12.8% / -96% /  0.25   +21.3% / -66% /  0.52   held 74%   
+  five averages in steps                  +18.7% / -93% /  0.43   +20.0% / -59% /  0.56   held 71%   Y-
+    single 50-day                         +20.7% / -90% /  0.41   +14.7% / -54% /  0.38   held 66%   Y-
+    single 100-day                        +22.3% / -91% /  0.47   +13.1% / -71% /  0.33   held 70%   Y-
+    single 150-day                         +8.1% / -99% /  0.16   +23.3% / -65% /  0.58   held 73%   -Y
+    single 250-day                        +15.3% / -88% /  0.28   +20.1% / -66% /  0.48   held 75%   Y-
+
+S2 3x chips (FSELX as the index)
+  200-day, all or nothing                 +14.1% / -90% /  0.25   +24.4% / -83% /  0.40   held 67%   
+  five averages in steps                  +23.4% / -94% /  0.49   +29.4% / -74% /  0.56   held 66%   -Y
+    single 50-day                         +32.5% / -96% /  0.58   +26.6% / -77% /  0.46   held 62%   -Y
+    single 100-day                        +19.5% / -98% /  0.35   +23.3% / -82% /  0.40   held 66%   --
+    single 150-day                        +15.1% / -97% /  0.27   +27.7% / -87% /  0.47   held 67%   --
+    single 250-day                        +14.3% / -92% /  0.23   +25.9% / -77% /  0.43   held 68%   -Y
+
+S3 bitcoin
+  10-month, all or nothing                +126.1% / -73% /  2.24   +26.0% / -46% /  0.78   held 71%   
+  five averages in steps                  +118.9% / -73% /  2.13   +17.4% / -42% /  0.57   held 68%   --
+    single 6-month                        +126.8% / -71% /  2.01   +16.4% / -41% /  0.52   held 62%   --
+    single 8-month                        +126.1% / -73% /  2.24    -0.3% / -57% / -0.01   held 66%   --
+    single 12-month                       +97.0% / -85% /  1.58   +20.1% / -49% /  0.59   held 70%   --
+    single 14-month                       +106.0% / -83% /  1.76   +21.8% / -50% /  0.63   held 73%   --
+
+now: Nasdaq-100 above {50: True, 100: False, 150: False, 200: False, 250: True}
