@@ -2381,3 +2381,33 @@ CAGR / maximum drawdown, synthetic 3x:
 **Why the gate stays.** With the gate shut the setup still wins often, but holds the worst trades: SOXL -56% (7 September 2001) and -49% (9 March 2020).
 
 **The 1987 warning.** The gate was open in October 1987. The live rule in 3x funds held both slots into Black Monday: -53% on the day and -64% from 14 to 20 October. The same trades unlevered lost 18% and 24%. This is an existing risk of the plan, not something a candidate added. The model uses closing prices and a constant daily 3x. Today's market-wide halts (7%, 13%, 20%) did not exist then, and a real 3x fund could do better or worse. No chip index covers 1987.
+
+## Crash insurance and crash exits for the swing plan (2026-12-23, entry 128)
+
+User direction: crash insurance for when certain triggers hit, or ways to get out before major crashes. Pre-registered in `research/swing/PREREGISTRATION_128.md`. Code: `research/swing/study_crash_guard.py` and `crash_guard_followup.py`; output in `research/swing/crash_guard_output.txt`. The control for every trial is the plain plan at a smaller size with the same CAGR, because holding less is the simplest protection there is.
+
+**Getting out: 0 of 10.** The five triggers do fire before many crashes (at least one was on before 16 of the 19 one-day falls of 6% or more since 1950), but they are also on when dips pay best. Selling on a 4% two-day drop costs 3.4 points a year and deepens the maximum drawdown from -39% to -56%. The nearest miss was 5-day volatility of 30%+ (cost 1.4 points, 1987-95 fall -45% against -66%), which lost to the control in 1950-86.
+
+**Insurance: triggered puts clear the bar at every strike.** SPY puts at real bid and ask, 2008 to 12 December 2025, bought only when a trade is open and the S&P 500 shows one of: down 4% in two days, 5-day volatility 30%+, a 3-sigma five-day fall, or a close below the 200-day average. Nearest expiry at least 14 days out, full cover.
+
+| 3x plan, 2008-2025 | CAGR | worst 5 sessions | 19 October 1987 (estimate) | control: worst 5 / 1987 |
+|---|---|---|---|---|
+| no puts | +10.7% | -35% | -53% | |
+| 5% below | +9.4% | -20% | +5% | -30% / -46% |
+| 10% below | +10.0% | -26% | -10% | -32% / -49% |
+| 15% below | +10.2% | -29% | -25% | -33% / -50% |
+
+Limits: the puts returned only 40 to 60 cents on the dollar; the maximum drawdown barely moves (-39% to -37%), because slow losses are not covered; the 1987 figures are estimates from intrinsic value and average cost, and 1987 was known when the triggers were written; a fall with no warning is not covered (1955, 1989, 1997).
+
+**At real size.** One SPY contract covers about 24 times what a $1,000 account needs, so a real put is a bet on a crash as well as cover. $1,000 plus $150 a month, at least one contract, 41 triggered spells in 18 years:
+
+| | 3x plan | SOXL |
+|---|---|---|
+| no puts | $102,571 | $314,911 |
+| 10% below | $93,138 | $282,030 |
+| 15% below | $96,497 | $294,081 |
+| 20% below | $98,901 | $302,625 |
+
+**The dip signal before 1990.** Unlevered, no costs and no regime gate, the average trade on the S&P 500 was about zero or negative from the 1920s to the 1940s and in the 1960s and 1970s, +0.1% in the 1950s and 1980s, and +0.67%, +0.50%, +0.25%, +0.52% in the 1990s, 2000s, 2010s and 2020s. In the 1960s and 1970s a down day tended to be followed by another (day-to-day correlation +0.15 and +0.25); since 2000 it has been the reverse. At 3x without the gate the plan lost 95% or more in both early periods. The gate's inputs do not exist that far back, so the gated plan cannot be tested there. The edge belongs to the modern market and could fade; the live plan should be judged against its log.
+
+**Status.** Nothing changed. The triggered 15% put is a candidate and the user's decision.
