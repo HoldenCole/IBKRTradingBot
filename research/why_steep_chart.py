@@ -8,7 +8,7 @@ from research.portfolio_charts import AQUA, BLUE, MUTE, OUT, YELLOW, plt
 ROWS = (("AGG", "Aggressive: also borrow, 2x Nasdaq", BLUE), ("Nasdaq without borrowing", "Then use the Nasdaq", YELLOW), ("S&P 500 without borrowing", "Add our switching rules", AQUA), ("S&P 500 held", "S&P 500, just held", "#8a8a8a"))
 
 if __name__ == "__main__":
-    X = pd.read_pickle(sys.argv[1]); fig, axs = plt.subplots(1, 2, figsize=(16, 8), sharey=True); fig.subplots_adjust(.05, .10, .94, .69, wspace=.17)
+    X = pd.read_pickle(sys.argv[1]); fig, axs = plt.subplots(1, 2, figsize=(16, 8), sharey=True); fig.subplots_adjust(.05, .10, .94, .69, wspace=.24)
     fig.text(.05, .965, "Why Aggressive is so much steeper than the S&P 500", fontsize=25, fontweight="bold", va="top"); fig.text(.05, .89, "What $1 became, adding one piece at a time. The number at the end is the return per year", fontsize=15, color=MUTE, va="top"); x = .05
     for _, lab, col in ROWS[::-1]: fig.add_artist(plt.Line2D([x, x + .02], [.80, .80], color=col, lw=4)); fig.text(x + .025, .80, lab, fontsize=14, va="center"); x += .055 + .0074 * len(lab)
     for ax, (n, D) in zip(axs, X.items()):
