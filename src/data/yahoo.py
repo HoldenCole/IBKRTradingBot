@@ -21,6 +21,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 import pandas as pd
+from loguru import logger
 
 _CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
 _HEADERS = {"User-Agent": "Mozilla/5.0"}
@@ -77,7 +78,33 @@ def fetch_yahoo_daily(symbol: str, rng: str = "2y") -> pd.Series:
     reject the result anyway. For long histories use explicit windows.
     """
     url = f"{_CHART.format(symbol=symbol)}?range={rng}&interval=1d"
-    return _closes(_result(_get_json(url), symbol), symbol, "1d")
+    res = _result(_get_json(url), symbol)
+    return fill_missing_days(_closes(res, symbol, "1d"), res, symbol)
+
+
+def fill_missing_days(s: pd.Series, result: dict, symbol: str) -> pd.Series:
+    """Yahoo sometimes lists a recent session with an empty close (22 Dec 2026). Fill it from
+    the last 5-minute bar of that day. A month's last session that cannot be filled raises:
+    the monthly signals would otherwise read the day before."""
+    days = pd.to_datetime(result.get("timestamp") or [], unit="s", utc=True).tz_convert(None).normalize()
+    recent = days[days > days.max() - pd.Timedelta(days=7)] if len(days) else days
+    gaps = [d for d in recent.unique() if d not in s.index]
+    if not gaps:
+        return s
+    try:
+        r = _result(_get_json(f"{_CHART.format(symbol=symbol)}?range=5d&interval=5m"), symbol)
+        bars = pd.Series(r["indicators"]["quote"][0]["close"], index=pd.to_datetime(r["timestamp"], unit="s", utc=True).tz_convert("America/New_York"), dtype="float64").dropna()
+        last = bars.groupby(bars.index.tz_localize(None).normalize()).last()
+    except Exception as exc:  # noqa: BLE001 - handled below, day by day
+        logger.warning(f"{symbol}: could not read intraday bars ({exc})"); last = pd.Series(dtype="float64")
+    for d in gaps:
+        if d in last.index:
+            s.loc[d] = float(last[d]); logger.warning(f"{symbol}: no daily close for {d.date()}, using the last intraday price {last[d]:,.2f}")
+        elif (d + pd.offsets.BDay(1)).month != d.month:
+            raise ValueError(f"{symbol}: the month's last close ({d.date()}) is missing")
+        else:
+            logger.warning(f"{symbol}: no close for {d.date()}")
+    return s.sort_index()
 
 
 def fetch_yahoo_monthly(symbol: str, years: int = 5) -> pd.Series:

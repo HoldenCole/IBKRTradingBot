@@ -26,6 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 from loguru import logger
+from pandas.tseries.holiday import GoodFriday, USMemorialDay
 
 from src.portfolio.matrix import (
     INCLUDE_SHORTS,
@@ -33,9 +34,9 @@ from src.portfolio.matrix import (
     R_TILT,
     TIERS,
     all_tickers,
-    resolve_allocation,
+    resolve_mix,
 )
-from src.regime.quadrant import SMA_MONTHS, Quadrant, classify, shadow_classify
+from src.regime.quadrant import SMA_MONTHS, Quadrant, classify, regime_mix, shadow_classify
 
 LEDGER_PATH = Path("paper/ledger.csv")
 LEDGER_COLUMNS = ["month", "logged_at", "quadrant", "matrix_version", "signals", "allocations"]
@@ -139,6 +140,18 @@ def completed_month_closes(daily: pd.Series, today: date) -> pd.Series:
     return daily[daily.index < cutoff].resample("ME").last().dropna()
 
 
+def check_month_end(prices: dict[str, pd.Series], today: date) -> None:
+    """The regime is read at the month's last session. Stop if the feed ends before it."""
+    first = pd.Timestamp(today.replace(day=1)); d = first - pd.offsets.BDay(1)
+    shut = set(GoodFriday.dates(d - pd.Timedelta(days=400), d + pd.Timedelta(days=5))) | set(USMemorialDay.dates(d - pd.Timedelta(days=400), d + pd.Timedelta(days=5)))
+    while d in shut:
+        d -= pd.offsets.BDay(1)
+    for t in ("SPY", "DBC", "TLT"):
+        have = prices[t][prices[t].index < first].index.max()
+        if have < d:
+            raise RuntimeError(f"{t}: the last price of the month is from {have.date()}, the {d.date()} close is missing; run again later")
+
+
 # Fragility shadow (entry 70, PORTFOLIOS.md): modern-era crash months were
 # entered with SPY barely above its 10m line AND elevated realized vol.
 # Era-flipped pre-2007, so it is INFORMATIONAL — logged alongside, feeds no
@@ -183,6 +196,8 @@ def compute_signals(prices: dict[str, pd.Series], today: date) -> dict:
     quadrant = classify(spy_m, dbc_m)
     if quadrant is None:
         raise RuntimeError("not enough history to classify the quadrant")
+    if regime_mix(spy_m, dbc_m) is None:
+        logger.warning("under 12 months of history: no five-step mix, every tier uses the single 10-month line")
     shadow = shadow_classify(spy_m, dbc_m)  # informational fast-entry variant
 
     tlt_m = completed_month_closes(prices["TLT"], today)
@@ -222,7 +237,7 @@ def compute_signals(prices: dict[str, pd.Series], today: date) -> dict:
 
     fragility = fragility_signal(prices["SPY"], quadrant, today)
 
-    return {"quadrant": quadrant, "tlt_trend_up": tlt_up,
+    return {"quadrant": quadrant, "mix": regime_mix(spy_m, dbc_m), "tlt_trend_up": tlt_up,
             "commodity_momentum": momentum,
             "breadth": breadth, "breadth_washout": washout,
             "shadow_quadrant": shadow.name if shadow else None,
@@ -249,8 +264,7 @@ def provisional_allocations(as_of: date) -> tuple[str, str, dict, dict]:
             logger.warning(f"{t}: fetch failed ({exc}) — continuing without it")
     sig = compute_signals(prices, as_of)
     quad = sig["quadrant"]
-    allocs = {tier: resolve_allocation(tier, quad, sig["tlt_trend_up"], sig["commodity_momentum"],
-                                       breadth_washout=sig["breadth_washout"]) for tier in TIERS}
+    allocs = {tier: resolve_mix(tier, quad, sig) for tier in TIERS}
     return as_of.strftime("%Y-%m"), quad.name, allocs, sig
 
 
@@ -278,13 +292,7 @@ def current_allocations(path: Path = LEDGER_PATH) -> tuple[str, str, dict, bool]
     if str(row["matrix_version"]) != MATRIX_VERSION and isinstance(signals, str) and signals:
         sig = json.loads(signals)
         quad = Quadrant[quadrant]
-        allocs = {
-            tier: resolve_allocation(
-                tier, quad, sig.get("tlt_trend_up"), sig.get("commodity_momentum"),
-                include_shorts=sig.get("include_shorts"),
-                breadth_washout=sig.get("breadth_washout"))
-            for tier in TIERS
-        }
+        allocs = {tier: resolve_mix(tier, quad, sig) for tier in TIERS}      # a row without a mix stays one cell
         restated = True
     return month, quadrant, allocs, restated
 
@@ -302,6 +310,7 @@ def append_entry(
     shadow_quadrant: str | None = None,
     managed_futures: dict[str, float] | None = None,
     fragility: dict | None = None,
+    mix: dict[str, float] | None = None,
 ) -> bool:
     """Append this month's row with resolved allocations. False if logged."""
     ledger = load_ledger(path)
@@ -309,11 +318,8 @@ def append_entry(
     if not ledger.empty and (ledger["month"] == month).any():
         logger.info(f"{month} already logged — nothing to do")
         return False
-    allocs = {
-        tier: resolve_allocation(tier, quadrant, tlt_trend_up, commodity_momentum,
-                                 breadth_washout=breadth_washout)
-        for tier in TIERS
-    }
+    sig = {"mix": mix, "tlt_trend_up": tlt_trend_up, "commodity_momentum": commodity_momentum, "breadth_washout": breadth_washout}
+    allocs = {tier: resolve_mix(tier, quadrant, sig) for tier in TIERS}
     shadow_delever = None
     if fragility and fragility.get("fragile"):
         shadow_delever = {tier: delever_one_notch(allocs[tier]) for tier in ("AGG", "VAGG")}
@@ -324,6 +330,7 @@ def append_entry(
         "matrix_version": MATRIX_VERSION,
         "signals": json.dumps(
             {
+                "mix": mix,  # v20: share of each cell in MOD, AGG and VAGG
                 "tlt_trend_up": tlt_trend_up,
                 "commodity_momentum": commodity_momentum or {},
                 "include_shorts": INCLUDE_SHORTS,
@@ -400,10 +407,11 @@ def run_paper_log(path: Path = LEDGER_PATH) -> None:
             if t in ("SPY", "DBC", "TLT"):
                 raise
             logger.warning(f"{t}: fetch failed ({exc}) — continuing without it")
+    check_month_end(prices, today)
     sig = compute_signals(prices, today)
     quadrant = sig["quadrant"]
     logger.info(
-        f"Quadrant in force for {today:%Y-%m}: {quadrant.name} "
+        f"Quadrant in force for {today:%Y-%m}: {quadrant.name}, mix {sig['mix']} "
         f"(tlt_up={sig['tlt_trend_up']}, breadth={sig['breadth']}, "
         f"washout={sig['breadth_washout']}, mom={sig['commodity_momentum']})"
     )
@@ -420,7 +428,7 @@ def run_paper_log(path: Path = LEDGER_PATH) -> None:
         logger.info(f"Fragility shadow: ext {frag['ext']:+.1%}, 20d vol {frag['rvol20']:.0%} — not fragile")
     for tier in TIERS:
         logger.info(f"  {tier:>5} target: "
-                    f"{resolve_allocation(tier, quadrant, sig['tlt_trend_up'], sig['commodity_momentum'], breadth_washout=sig['breadth_washout'])}")
+                    f"{resolve_mix(tier, quadrant, sig)}")
     try:
         balance = fetch_sp500_balance(today)
     except Exception as exc:  # noqa: BLE001 - informational, never blocks the row
@@ -436,7 +444,7 @@ def run_paper_log(path: Path = LEDGER_PATH) -> None:
                  sp500_balance=balance,
                  shadow_quadrant=sig["shadow_quadrant"],
                  managed_futures=sig["managed_futures"],
-                 fragility=sig.get("fragility"))
+                 fragility=sig.get("fragility"), mix=sig["mix"])
 
     ledger = load_ledger(path)
     referenced: set[str] = set(all_tickers()) | {"SPY"}

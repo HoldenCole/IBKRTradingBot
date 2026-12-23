@@ -175,7 +175,8 @@ def run_rotation(
     row = current_month_row(today, ledger_path)
     month = str(row["month"])
     weights: dict[str, float] = json.loads(row["allocations"])[tier]
-    if daily_guard.applies(tier, Quadrant[str(row["quadrant"])]):
+    sig = daily_guard.row_signals(row)
+    if daily_guard.applies(tier, Quadrant[str(row["quadrant"])], sig):
         try:
             reading = read_guard(today)
         except daily_guard.GuardUnavailable as exc:
@@ -183,8 +184,7 @@ def run_rotation(
         logger.info(f"{tier} guard: {reading}")
         if reading.day != today:
             logger.warning(f"{tier} guard is using the price of {reading.day}, not today's")
-        weights = daily_guard.book(tier, Quadrant[str(row["quadrant"])], weights, reading.inside,
-                                  daily_guard.row_bond_trend(row))
+        weights = daily_guard.book(tier, Quadrant[str(row["quadrant"])], weights, reading.inside, sig)
     universe = rotation_universe(ledger_path)
 
     pending = broker.open_order_tickers() & universe

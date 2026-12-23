@@ -38,6 +38,26 @@ ACTIVE_QUADRANTS: dict[str, set[Quadrant]] = {
 }
 
 
+STEP_MONTHS = (8, 9, 10, 11, 12)     # matrix v20: one fifth of each dial per average
+
+
+def dial(month_closes: pd.Series) -> float | None:
+    """Share of the 8 to 12-month averages that the last month-end close is above, 0 to 1."""
+    if len(month_closes) < max(STEP_MONTHS):
+        return None
+    last = month_closes.iloc[-1]
+    return sum(bool(last > month_closes.tail(n).mean()) for n in STEP_MONTHS) / len(STEP_MONTHS)
+
+
+def regime_mix(spy_month_closes: pd.Series, dbc_month_closes: pd.Series) -> dict[str, float] | None:
+    """{quadrant name: share} from the two dials; the shares add up to 1. None without enough history."""
+    g, i = dial(spy_month_closes), dial(dbc_month_closes)
+    if g is None or i is None:
+        return None
+    parts = {Quadrant.GROWTH: g * (1 - i), Quadrant.REFLATION: g * i, Quadrant.STAGFLATION: (1 - g) * i, Quadrant.DEFLATION: (1 - g) * (1 - i)}
+    return {q.name: round(x, 4) for q, x in parts.items() if x > 1e-9}
+
+
 def classify(spy_month_closes: pd.Series, dbc_month_closes: pd.Series) -> Quadrant | None:
     """Quadrant from month-end closes (last value = most recent month-end).
 

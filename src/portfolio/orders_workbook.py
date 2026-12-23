@@ -43,9 +43,9 @@ BOX = Border(*[Side(style="thin", color="BFBFBF")] * 4)
 CUR = "$#,##0"
 CUR_SIGNED = "$#,##0;($#,##0);-"
 
-BOOK_ROWS = 8      # output rows 12..19
-HOLD_ROWS = 10     # holdings rows 12..21
-BLOCK = 10         # Data-sheet rows per tier block
+BOOK_ROWS = 12     # output rows 12..23 (a mixed month can hold 11 funds)
+HOLD_ROWS = 14     # holdings rows 12..25
+BLOCK = 14         # Data-sheet rows per tier block
 
 
 def _font(size=10, bold=False, color="000000"):
@@ -184,19 +184,18 @@ def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
         from datetime import date as _date
         nxt = (_date.today().replace(day=1) + __import__("datetime").timedelta(days=32)).replace(day=1)
         month, quadrant, allocs, sig = provisional_allocations(nxt)
-        bond_trend = sig["tlt_trend_up"]
         version_label = f"{MATRIX_VERSION} — PROVISIONAL {provisional} (ledger row not yet logged)"
     else:
         month, quadrant, allocs, restated = current_allocations(ledger_path)
-        bond_trend = daily_guard.row_bond_trend(load_ledger(ledger_path).iloc[-1])
+        sig = daily_guard.row_signals(load_ledger(ledger_path).iloc[-1])
         version_label = MATRIX_VERSION + (" (restated from logged signals)" if restated else "")
 
     guard_note = None
-    guarded = [t for t in TIERS if daily_guard.applies(t, Quadrant[quadrant])]
+    guarded = [t for t in TIERS if daily_guard.applies(t, Quadrant[quadrant], sig)]
     if guarded:
         names = " and ".join(guarded)
         if isinstance(guard, daily_guard.Reading):
-            allocs = {**allocs, **{t: daily_guard.book(t, Quadrant[quadrant], allocs[t], guard.inside, bond_trend) for t in guarded}}
+            allocs = {**allocs, **{t: daily_guard.book(t, Quadrant[quadrant], allocs[t], guard.inside, sig) for t in guarded}}
             guard_note = f"{names} daily check: {guard}"
         else:
             guard_note = f"{names} daily check NOT RUN ({guard or 'no reading given'}): do not trade {names} from this sheet"
@@ -285,7 +284,7 @@ def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
             c.border = BOX
         v.number_format = CUR
         s = ws.cell(row=r, column=3)
-        s.value = (f'=IF($A{r}="","",IF(COUNTIF($D$12:$D$19,$A{r})>0,'
+        s.value = (f'=IF($A{r}="","",IF(COUNTIF($D$12:$D$23,$A{r})>0,'
                    f'"in book","SELL ALL"))')
         s.font = _font(9)
         s.border = BOX
@@ -309,12 +308,12 @@ def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
         ws.cell(row=r, column=6).value = f'=IF(OR($D{r}="",$C$6=""),"",ROUND(E{r}*$C$6,0))'
         ws.cell(row=r, column=6).number_format = CUR
         ws.cell(row=r, column=7).value = (
-            f'=IF($D{r}="","",SUMIF($A$12:$A$21,$D{r},$B$12:$B$21))')
+            f'=IF($D{r}="","",SUMIF($A$12:$A$25,$D{r},$B$12:$B$25))')
         ws.cell(row=r, column=7).number_format = CUR
         ws.cell(row=r, column=8).value = (
             f'=IF(OR($D{r}="",$C$6=""),"",IF(F{r}-G{r}>0,"BUY",'
-            f'IF(OR((G{r}-F{r})/$C$6>0.05,AND(G{r}>F{r},$M$20>0.01*$C$6)),"SELL","HOLD")))')
-        # overweight and underweight dollars; M20 is what the buys lack if the band holds sells back
+            f'IF(OR((G{r}-F{r})/$C$6>0.05,AND(G{r}>F{r},$M$24>0.01*$C$6)),"SELL","HOLD")))')
+        # overweight and underweight dollars; M24 is what the buys lack if the band holds sells back
         ws.cell(row=r, column=13).value = f'=IF(OR($D{r}="",$C$6=""),0,MAX(G{r}-F{r},0))'
         ws.cell(row=r, column=14).value = f'=IF(OR($D{r}="",$C$6=""),0,MAX(F{r}-G{r},0))'
         ws.cell(row=r, column=9).value = (
@@ -325,35 +324,35 @@ def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
             ws.cell(row=r, column=col).border = BOX
             ws.cell(row=r, column=col).font = _font(10)
 
-    ws["D20"] = "Totals"
-    ws["D20"].font = _font(10, bold=True)
-    ws["F20"] = "=SUM(F12:F19)"
-    ws["F20"].number_format = CUR
-    ws["I20"] = "=SUM(I12:I19)"
-    ws["I20"].number_format = CUR_SIGNED
-    ws["M20"] = '=IF($C$6="",0,SUM(N12:N19)-SUMIF(M12:M19,">"&0.05*$C$6)-$C$23-MAX($C$6-SUM($B$12:$B$21),0))'
+    ws["D24"] = "Totals"
+    ws["D24"].font = _font(10, bold=True)
+    ws["F24"] = "=SUM(F12:F23)"
+    ws["F24"].number_format = CUR
+    ws["I24"] = "=SUM(I12:I23)"
+    ws["I24"].number_format = CUR_SIGNED
+    ws["M24"] = '=IF($C$6="",0,SUM(N12:N23)-SUMIF(M12:M23,">"&0.05*$C$6)-$C$27-MAX($C$6-SUM($B$12:$B$25),0))'
     ws.column_dimensions["M"].hidden = ws.column_dimensions["N"].hidden = True
-    ws["A23"] = "Off-book positions to SELL entirely (left table, SELL ALL rows)"
-    ws["A23"].font = _font(10)
-    ws["C23"] = '=SUMPRODUCT(($C$12:$C$21="SELL ALL")*$B$12:$B$21)'
-    ws["C23"].number_format = CUR
-    ws["A24"] = "Cash remainder after all trades"
-    ws["A24"].font = _font(10)
-    ws["C24"] = '=IF($C$6="","",$C$6-SUM(F12:F19))'
-    ws["C24"].number_format = CUR
-    ws["A26"] = ("Execution: sells first (SELL ALL rows, then book SELLs), then buys. Limit "
+    ws["A27"] = "Off-book positions to SELL entirely (left table, SELL ALL rows)"
+    ws["A27"].font = _font(10)
+    ws["C27"] = '=SUMPRODUCT(($C$12:$C$25="SELL ALL")*$B$12:$B$25)'
+    ws["C27"].number_format = CUR
+    ws["A28"] = "Cash remainder after all trades"
+    ws["A28"].font = _font(10)
+    ws["C28"] = '=IF($C$6="","",$C$6-SUM(F12:F23))'
+    ws["C28"].number_format = CUR
+    ws["A30"] = ("Execution: sells first (SELL ALL rows, then book SELLs), then buys. Limit "
                  "orders near the midpoint; IBKR order entry accepts these dollar amounts "
                  "directly ('Amount in USD') with fractional shares on. Equity ETFs near the "
                  "close; never miss a rotation waiting for the right hour (DEPLOYMENT.md).")
-    ws["A26"].font = _font(8, color="595959")
-    ws["A27"] = ("The 5pp drift band is built in: overweights inside the band read HOLD, "
+    ws["A30"].font = _font(8, color="595959")
+    ws["A31"] = ("The 5pp drift band is built in: overweights inside the band read HOLD, "
                  "unless they are needed to pay for the buys. HOLD/BUY logic matches src/portfolio/order_calc.py, "
                  "which the automated executor also uses.")
-    ws["A27"].font = _font(8, color="595959")
+    ws["A31"].font = _font(8, color="595959")
 
     if guard_note:
-        ws["A28"] = guard_note
-        ws["A28"].font = _font(9, bold=True, color="C00000")
+        ws["A32"] = guard_note
+        ws["A32"].font = _font(9, bold=True, color="C00000")
 
     widths = {"A": 34, "B": 12, "C": 12, "D": 10, "E": 9, "F": 11, "G": 11, "H": 9, "I": 20,
               "K": 8, "L": 6}

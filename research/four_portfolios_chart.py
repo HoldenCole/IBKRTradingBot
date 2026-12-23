@@ -9,12 +9,14 @@ from research import half_guard as h
 from research.fast_crash import sim
 from research.portfolio_charts import AQUA, BLUE, INK, MUTE, OUT, RED, YELLOW, FixedLocator, FuncFormatter, NullLocator, bare, md, plt, usd
 from research.sell_triggers import stats
+from research import steps
 from src.portfolio.daily_guard import GUARDED
+from src.portfolio.matrix import STEPPED
 
 ROWS = (("VAGG", "Very Aggressive", RED), ("AGG", "Aggressive", BLUE), ("MOD", "Moderate", YELLOW), ("SPX", "S&P 500", "#8a8a8a"), ("CONS", "Conservative", AQUA))
 
 if __name__ == "__main__":
-    old = "--old" in sys.argv; m = "1987-2006" if old else "2007-2026"; h.ERA = h.load(); R = {t: sim(h.ERA[t, m], "A", half=s) for t, s in GUARDED.items()}; R["SPX"] = h.ERA["AGG", m]["rets"]["VFINX" if old else "SPY"].reindex(R["AGG"].index).fillna(0.0)
+    old = "--old" in sys.argv; m = "1987-2006" if old else "2007-2026"; h.ERA = h.load(); steps.prepare(h.ERA, (m,)); R = {t: steps.run((t, m, "P1", 0))[1] if t in STEPPED else sim(h.ERA[t, m], "A", half=s) for t, s in GUARDED.items()}; R["SPX"] = h.ERA["AGG", m]["rets"]["VFINX" if old else "SPY"].reindex(R["AGG"].index).fillna(0.0)
     if old: R = {t: x.loc[:"2006"] for t, x in R.items()}
     start = pd.Timestamp("1987-02-01" if old else "2007-01-01")
     fig, ax = plt.subplots(figsize=(14, 7.6)); fig.subplots_adjust(.062, .115, .60, .80)

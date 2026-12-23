@@ -20,4 +20,4 @@ def test_dollar_formulas_stay_blank_until_a_value_is_entered(tmp_path):
     for col in ("F", "H", "I"):
         assert '$C$6=""' in ws[f"{col}12"].value       # guarded: no #DIV/0! on an empty cell
     assert ws["E12"].value.startswith("=IF($D12")       # weights do not depend on the account value
-    assert '$C$6=""' in ws["C24"].value
+    assert '$C$6=""' in ws["C28"].value

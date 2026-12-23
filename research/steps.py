@@ -48,11 +48,19 @@ def run(a):
     return a, pd.Series((W * R.values[ok]).sum(1) - COST * np.abs(np.diff(W, axis=0, prepend=W[:1])).sum(1), index=R.index[ok])
 
 
-if __name__ == "__main__":
-    ERA = h.load(); Z = {}
+def prepare(ERA, eras=N):
+    """Fill Z, the inputs run() reads, for the eras asked for."""
+    global Z; Z = {}
     for n, mod, sp, inf in ((N[0], P, "VFINX", "GSCI"), (N[1], E, "SPY", "DBC")):
+        if n not in eras: continue
         px = mod.load_all(); e = ERA["AGG", n]; Z[n] = {"F": forced(mod, px), "R": e["rets"].fillna(0.0), "S": sorted(e["act"]), "c": e["c"], "growth": dials(px[sp]), "infl": dials(px[inf])}
-        want = {s: q for s, (q, _) in e["act"].items()}; got = {s: {(1, 0): "G", (1, 1): "R", (0, 1): "S", (0, 0): "D"}[tuple(int(Z[n][d]["now"].loc[:s + pd.offsets.MonthEnd(0)].iloc[-1]) for d in ("growth", "infl"))] for s in Z[n]["S"]}; print(n, "months whose regime differs from the engine:", [str(s.date()) for s in want if want[s] != got[s]])
+    return Z
+
+
+if __name__ == "__main__":
+    ERA = h.load(); prepare(ERA)
+    for n in N:
+        e = ERA["AGG", n]; want = {s: q for s, (q, _) in e["act"].items()}; got = {s: {(1, 0): "G", (1, 1): "R", (0, 1): "S", (0, 0): "D"}[tuple(int(Z[n][d]["now"].loc[:s + pd.offsets.MonthEnd(0)].iloc[-1]) for d in ("growth", "infl"))] for s in Z[n]["S"]}; print(n, "months whose regime differs from the engine:", [str(s.date()) for s in want if want[s] != got[s]])
     KS = ["now", *LAB] + [f"m{i}" for i in range(8, 13)]; jobs = [(t, n, k, l) for t in T for n in N for k in KS for l in (0, 1) if t == "AGG" or k in LAB or k == "now"]
     with get_context("fork").Pool(4) as p: X = dict(p.map(run, jobs, chunksize=4))
     print("check against the standard engine:", {(t, n): f"{stats(X[t, n, 'now', 0])['CAGR']:+.2%} here, {stats(sim(ERA[t, n], 'A', 0, half=GUARDED[t]))['CAGR']:+.2%} there" for t in ("AGG",) for n in N})

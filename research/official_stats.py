@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np, pandas as pd
 import research.engine as E
 from src.portfolio.daily_guard import GUARDED, blend
-from src.portfolio.matrix import MATRIX_VERSION, TIERS
+from src.portfolio.matrix import MATRIX_VERSION, STEPPED, TIERS
 
 def stats(r, spy):
     r = r.dropna(); yrs = len(r) / 252
@@ -25,7 +25,7 @@ def stats(r, spy):
 
 if __name__ == "__main__":
     px = E.load_all(); rets, q, td, months = E.build(px)
-    # the daily 200-day guard (all of CONS, half of AGG) is not in the monthly engine; same no-cost basis as the rest
+    # the daily 200-day guard and the five-step switch are not in the monthly engine; same no-cost basis as the rest
     from research.sell_triggers import books, run
     from research.swing.data import fetch_ohlc
     _, _, act, alt = books(E, px)
@@ -34,6 +34,10 @@ if __name__ == "__main__":
     for t in GUARDED:
         a = {k: {s: (l, blend(act[t][s][1], w, GUARDED[t]) if s in act[t] else w) for s, (l, w) in v[t].items()} for k, v in alt.items()}
         td[t] = run(rets.loc[:td[t].index[-1]], act[t], a, inside, "DEF", cost=0)[0]
+    from research import half_guard, steps
+    steps.prepare(half_guard.load(), (steps.N[1],)); steps.COST = 0
+    for t in STEPPED:
+        td[t] = steps.run((t, steps.N[1], "P1", 0))[1].loc[:td["CONS"].index[-1]]
     spy = rets["SPY"].loc[td["MOD"].index[0]:]
     ev = {t: stats(td[t], spy) for t in TIERS}
     ev["SPY"] = stats(spy, spy); ev["QQQ"] = stats(rets["QQQ"].loc[spy.index[0]:], spy)

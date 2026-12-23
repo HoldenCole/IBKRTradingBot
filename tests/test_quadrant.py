@@ -52,3 +52,15 @@ def test_regime_active_gating():
 def test_regime_active_empty_data_fails_closed():
     empty = pd.Series(dtype=float)
     assert regime_active("equity_reversion", empty, empty) is False
+
+
+def test_dials_count_the_averages_the_price_is_above():
+    from src.regime.quadrant import dial, regime_mix
+
+    flat = pd.Series([100.0] * 7 + [130.0, 120.0, 110.0, 100.0, 108.0], index=pd.date_range("2026-01-31", periods=12, freq="ME"))
+    want = sum(108.0 > flat.tail(n).mean() for n in (8, 9, 10, 11, 12)) / 5
+    assert dial(flat) == want and 0 < want < 1
+    assert dial(flat.iloc[1:]) is None and regime_mix(flat.iloc[1:], flat) is None
+    up = pd.Series(range(1, 13), index=flat.index, dtype=float); m = regime_mix(flat, up)
+    assert m == {"REFLATION": round(want, 4), "STAGFLATION": round(1 - want, 4)}
+    assert regime_mix(up, up[::-1].set_axis(up.index)) == {"GROWTH": 1.0}

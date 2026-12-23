@@ -31,14 +31,14 @@ from loguru import logger
 
 from src.data.weeks import week_return
 from src.data.yahoo import _ssl_context, fetch_yahoo_daily, fetch_yahoo_monthly
-from src.portfolio.matrix import R_TILT, TIERS, resolve_allocation
+from src.portfolio.matrix import R_TILT, TIERS, resolve_mix
 from src.portfolio.paper_logger import (
     BREADTH_TICKERS, FRAGILE_EXT_MAX, FRAGILE_RVOL_MIN, MIN_BALANCE_NAMES, SP500_MEMBERS_URL,
     WASHOUT_THRESHOLD, current_allocations, load_ledger, mark_to_market, member_phase,
     quadrant_balance,
 )
 from src.portfolio.watch import boundary, provisional_quadrant, run_watch
-from src.regime.quadrant import SMA_MONTHS, Quadrant
+from src.regime.quadrant import SMA_MONTHS, Quadrant, regime_mix
 
 WEEKLY_PATH = Path(__file__).resolve().parents[2] / "paper" / "weekly.csv"
 KEY_ASSETS = ["SPY", "QQQ", "XLE", "ERX", "DBC", "USO", "GLD", "GDX", "TLT", "SHY"]
@@ -131,7 +131,8 @@ def run_review(tier: str = "AGG", balance: bool = False, today: date | None = No
                 mom[a] = round(float(m.iloc[-1] / m.iloc[-7] - 1), 4)
     prov_q = Quadrant[w["provisional"]]
     washout = (br is not None and br < WASHOUT_THRESHOLD)
-    prov_books = {t: resolve_allocation(t, prov_q, tlt_up, mom, breadth_washout=washout) for t in TIERS}
+    mix = regime_mix(provisional_monthly(prices["SPY"]), provisional_monthly(prices["DBC"]))
+    prov_books = {t: resolve_mix(t, prov_q, {"mix": mix, "tlt_trend_up": tlt_up, "commodity_momentum": mom, "breadth_washout": washout}) for t in TIERS}
     logged_breadth = None
     if not ledger.empty:
         try:
@@ -140,6 +141,7 @@ def run_review(tier: str = "AGG", balance: bool = False, today: date | None = No
             pass
     print(f"3) Provisional monthly signals (if the month ended {asof}):")
     print(f"   breadth {br:.1%} of {n_br} sectors above their 10m line (logged at month start: {logged_breadth})  washout={'YES' if washout else 'no'}")
+    print(f"   regime mix for MOD, AGG and VAGG: {mix}")
     print(f"   TLT trend up: {tlt_up}   6m momentum: {mom}")
     for t in ("MOD", tier) if tier != "MOD" else ("MOD",):
         cur, nxt = allocs[t], prov_books[t]

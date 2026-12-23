@@ -466,3 +466,36 @@ def test_fragility_signal_and_delever_notch():
     assert delever_one_notch({"QLD": 1.0}) == {"QQQ": 1.0}
     assert delever_one_notch({"TQQQ": 0.3, "ERX": 0.315, "GDX": 0.1575, "DBC": 0.2275}) == \
         {"QLD": 0.3, "ERX": 0.315, "GDX": 0.1575, "DBC": 0.2275}
+
+
+def test_a_missing_month_end_stops_the_log():
+    from datetime import date
+
+    import pandas as pd
+    import pytest as _pytest
+
+    from src.portfolio.paper_logger import check_month_end
+
+    s = pd.Series(1.0, index=pd.bdate_range("2025-01-01", "2026-12-31")); ok = {t: s for t in ("SPY", "DBC", "TLT")}
+    check_month_end(ok, date(2027, 1, 1))
+    with _pytest.raises(RuntimeError, match="2026-12-31 close is missing"):
+        check_month_end({**ok, "SPY": s.iloc[:-1]}, date(2027, 1, 1))
+    m = s[s.index < "2026-05-30"].drop(pd.Timestamp("2026-05-25"))      # an ordinary month
+    check_month_end({t: m for t in ok}, date(2026, 6, 1))
+
+
+def test_an_empty_daily_close_is_filled_from_intraday(monkeypatch):
+    import pandas as pd
+    import pytest as _pytest
+
+    from src.data import yahoo as y
+
+    ts = [int(pd.Timestamp(d, tz="UTC").timestamp()) for d in ("2026-12-21 14:30", "2026-12-22 14:30", "2026-12-23 14:30")]
+    res = {"meta": {"dataGranularity": "1d"}, "timestamp": ts, "indicators": {"quote": [{"close": [1.0, None, 3.0]}]}}
+    bars = {"timestamp": [ts[1], ts[1] + 300], "indicators": {"quote": [{"close": [1.9, 2.0]}]}}
+    monkeypatch.setattr(y, "_get_json", lambda url: {"chart": {"result": [bars if "5m" in url else res]}})
+    assert list(y.fetch_yahoo_daily("X")) == [1.0, 2.0, 3.0]
+    end = {**res, "timestamp": [t + 9 * 86400 for t in ts]}     # 30 Dec, 31 Dec (empty), 1 Jan
+    monkeypatch.setattr(y, "_get_json", lambda url: {"chart": {"result": [bars if "5m" in url else end]}})
+    with _pytest.raises(ValueError, match="last close"):
+        y.fetch_yahoo_daily("X")

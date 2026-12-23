@@ -2928,3 +2928,12 @@ Older strategies, all or nothing then in steps:
 | Bitcoin, 10-month rule, then steps | +126% / -73%, +119% / -73% | +26.0% / -46%, +17.4% / -42% | |
 
 S1b is a lead: the deeper the dip, the better the trade, in all three periods. No rule was changed.
+
+### Adopted as matrix v20 (2026-12-23, entry 155)
+
+User decision: MOD, AGG and VAGG switch in fifths; CONS stays on the single 10-month line. First used for the book set by the 31 December 2026 close. December 2026 was logged without a mix, so it keeps its single-cell book.
+
+- `src/regime/quadrant.py`: `dial`, `regime_mix`. `src/portfolio/matrix.py`: `STEPPED`, `resolve_mix`. The mix is stored in the ledger's signals.
+- The daily guard moves its share of the Growth and Reflation part only, also in a month that the single line calls Stagflation or Deflation.
+- `research/check_live_steps.py` compares the live functions with the backtest for every month and tier since 2007: no difference.
+- Data: Yahoo left the 22 December 2026 close empty for every ticker. Daily prices are now filled from that day's last 5-minute bar, and the monthly log stops if the month's last close is missing.

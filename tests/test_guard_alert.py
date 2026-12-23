@@ -22,7 +22,7 @@ def market(last, day=23, end=(16, 0), price=(15, 39), missing=None):
 
 def check(m, now, last=None, quadrant="GROWTH", month="2026-12", up=False):
     allocs = {t: resolve_allocation(t, Quadrant[quadrant], up) for t in TIERS}
-    return a.check(m, now, month, quadrant, allocs, up, last or {})
+    return a.check(m, now, month, quadrant, allocs, {"tlt_trend_up": up}, last or {})
 
 
 def after(rows):

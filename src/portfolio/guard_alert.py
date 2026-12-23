@@ -46,12 +46,12 @@ class Market:
 
 
 def fetch_market() -> Market:
-    from src.data.yahoo import _CHART, _closes, _get_json, _result
+    from src.data.yahoo import _CHART, _closes, _get_json, _result, fill_missing_days
 
     sym = daily_guard.INDEX
     res = _result(_get_json(f"{_CHART.format(symbol=sym)}?range=2y&interval=1d"), sym)
     m = res["meta"]; t = lambda x: datetime.fromtimestamp(x, NY)
-    s = _closes(res, sym, "1d"); at = t(m["regularMarketTime"])
+    s = fill_missing_days(_closes(res, sym, "1d"), res, sym); at = t(m["regularMarketTime"])
     s.loc[pd.Timestamp(at.date())] = float(m["regularMarketPrice"])
     p = m["currentTradingPeriod"]["regular"]
     return Market(s.sort_index(), t(p["start"]), t(p["end"]), at)
@@ -68,7 +68,7 @@ def words(book: dict[str, float]) -> str:
     return ", ".join(f"{t} {w:.4g}%" for t, w in ((t, round(w * 100, 2)) for t, w in sorted(book.items(), key=lambda x: -x[1])))
 
 
-def check(market: Market, now: datetime, month: str, quadrant: str, allocs: dict, bond_trend: bool | None,
+def check(market: Market, now: datetime, month: str, quadrant: str, allocs: dict, sig: dict | None,
           last: dict[str, dict]) -> tuple[str, list[dict]]:
     """(message, rows to record)."""
     if market.opens.date() != now.date():
@@ -87,8 +87,8 @@ def check(market: Market, now: datetime, month: str, quadrant: str, allocs: dict
         return f"PROBLEM {exc}", []
     q = Quadrant[quadrant]; lines, rows = [], []
     for tier in daily_guard.GUARDED:
-        book = {t: round(w, 4) for t, w in daily_guard.book(tier, q, allocs[tier], r.inside, bond_trend).items()}
-        side = "MONTH BOOK" if r.inside or not daily_guard.applies(tier, q) else "DEFENSIVE"
+        book = {t: round(w, 4) for t, w in daily_guard.book(tier, q, allocs[tier], r.inside, sig).items()}
+        side = "MONTH BOOK" if r.inside or not daily_guard.applies(tier, q, sig) else "DEFENSIVE"
         old = last.get(tier)
         if old and json.loads(old["book"]) == book:
             continue
@@ -119,7 +119,7 @@ def main() -> None:
         market = fetch_market()
     except Exception as exc:  # noqa: BLE001 - any fetch fault must be reported, never read as "no change"
         print(f"PROBLEM S&P 500 fetch failed: {exc}"); return
-    msg, rows = check(market, datetime.now(NY), month, quadrant, allocs, daily_guard.row_bond_trend(load_ledger().iloc[-1]), last_books())
+    msg, rows = check(market, datetime.now(NY), month, quadrant, allocs, daily_guard.row_signals(load_ledger().iloc[-1]), last_books())
     if rows and "--dry-run" not in sys.argv:
         record(rows)
     print(msg)

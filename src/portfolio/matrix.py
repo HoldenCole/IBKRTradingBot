@@ -122,6 +122,13 @@ user decision): the same half guard as AGG. Every tier now has a daily rule.
 
 v19 change (PORTFOLIOS.md entry 148, user decision): the daily guard's share
 steps down with risk: CONS 100%, MOD 50%, AGG 25%, VAGG 15%.
+
+v20 change (MOD, AGG and VAGG, PORTFOLIOS.md entries 154-155, user decision):
+the regime switch moves in fifths. Growth is on by the share of SPY's 8, 9,
+10, 11 and 12-month averages it is above, inflation the same way with DBC, and
+the month's book is the matching mix of the four cells (resolve_mix). The
+daily guard acts on the Growth and Reflation part only. CONS keeps the single
+10-month line. No cell changes.
 """
 
 from __future__ import annotations
@@ -132,7 +139,8 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v19"
+MATRIX_VERSION = "v20"
+STEPPED = ("MOD", "AGG", "VAGG")     # tiers whose book is a mix of cells; CONS uses the single 10-month line
 
 # Global switch for the short book. OFF -> every short placeholder
 # resolves to its long fallback, restoring the v4 long-only cells.
@@ -275,6 +283,31 @@ def resolve_allocation(
             if base["TLT"] == 0:
                 del base["TLT"]
     return base
+
+
+def _resolve(tier: str, quadrant: Quadrant, sig: dict) -> dict[str, float]:
+    return resolve_allocation(tier, quadrant, sig.get("tlt_trend_up"), sig.get("commodity_momentum"),
+                              include_shorts=sig.get("include_shorts"), breadth_washout=sig.get("breadth_washout"))
+
+
+def mix_of(tier: str, quadrant: Quadrant, sig: dict | None) -> dict[Quadrant, float]:
+    """The cells the tier holds this month and their shares. A month logged without a mix is all one cell."""
+    mix = (sig or {}).get("mix") if tier in STEPPED else None
+    if not mix:
+        return {quadrant: 1.0}
+    if abs(sum(mix.values()) - 1) > 0.001:
+        raise ValueError(f"regime shares add up to {sum(mix.values())}, not 1")
+    return {Quadrant[q]: x for q, x in mix.items()}
+
+
+def resolve_mix(tier: str, quadrant: Quadrant, sig: dict | None, only: tuple[Quadrant, ...] | None = None) -> dict[str, float]:
+    """The month's book from the logged signals. `only` keeps just those cells' part of it."""
+    out: dict[str, float] = {}
+    for q, share in mix_of(tier, quadrant, sig).items():
+        if only is None or q in only:
+            for t, w in _resolve(tier, q, sig or {}).items():
+                out[t] = out.get(t, 0.0) + share * w
+    return {t: round(w, 6) for t, w in out.items() if w > 1e-9}
 
 
 def allocation(tier: str, quadrant: Quadrant) -> dict[str, float]:
