@@ -1,0 +1,11 @@
+Steady rise: 42% of the time {'AGG': np.float64(0.267), 'HALF': np.float64(0.207), 'MOD': np.float64(0.143), 'SPY': np.float64(0.215)}
+Rise with a 10% drop on the way: 22% of the time {'AGG': np.float64(0.366), 'HALF': np.float64(0.276), 'MOD': np.float64(0.18), 'SPY': np.float64(0.184)}
+Going nowhere: 22% of the time {'AGG': np.float64(0.014), 'HALF': np.float64(0.024), 'MOD': np.float64(0.032), 'SPY': np.float64(0.041)}
+Bear market: 14% of the time {'AGG': np.float64(0.057), 'HALF': np.float64(0.057), 'MOD': np.float64(0.056), 'SPY': np.float64(-0.163)}
+2000 bust right after a rally: rare {'AGG': np.float64(-0.582), 'HALF': np.float64(-0.393), 'MOD': np.float64(-0.203), 'SPY': np.float64(-0.236)}
+All 156 stretches together {'AGG': np.float64(0.196), 'HALF': np.float64(0.157), 'MOD': np.float64(0.113), 'SPY': np.float64(0.108)}
+Aggressive ends ahead of MOD 72% by scenario {'Steady rise': '80%', 'Rise with a 10% drop on the way': '94%', 'Going nowhere': '47%', 'Bear market': '55%'}
+Aggressive ends ahead of HALF 72% by scenario {'Steady rise': '80%', 'Rise with a 10% drop on the way': '94%', 'Going nowhere': '47%', 'Bear market': '55%'}
+average money {'AGG': 1.231, 'HALF': 1.175, 'MOD': 1.12, 'SPY': 1.12} Moderate is better than Aggressive once a 2000-after-a-rally year is likelier than 23%, than half and half 23%
+typical growth {'AGG': 0.179, 'HALF': 0.146, 'MOD': 0.107, 'SPY': 0.103} Moderate is better than Aggressive once a 2000-after-a-rally year is likelier than 10%, than half and half 13%
+from 100% QLD, share of stretches with a fall over 50% {'AGG': '3.8%', 'HALF': '0.6%', 'MOD': '0.0%', 'SPY': '0.6%'} ['2000-01', '2000-10', '2001-01', '2001-04', '2001-07', '2008-07']
