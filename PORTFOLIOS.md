@@ -2993,3 +2993,13 @@ Follow-up on 16 days: v20 beats v19 for AGG on 11 (average +0.6 points) in 1987-
 | SPY held | +11.0%, +10.1% | +10.6%, +9.6% | |
 
 Before-tax figures are lower than the official ones because this account lets holdings drift inside a month, as a real one does. The simulator matches the engine within 0.1 points when it trades daily, and hand-worked cases for a long hold, a wash sale and a short-term gain exactly. The $3,000 a year of losses allowed against income is left out.
+
+## Five crashes replayed on the January portfolio (2026-12-23, entry 159)
+
+User direction, descriptive. Code `research/crash_replay.py`, `research/crash_replay_chart.py`; output `research/crash_replay_output.txt`; charts `reports/charts/crash_replay_january.png` and `crash_replay_after_rally.png`; the plan and the table of falls are in `CRASH_PLAN.md`.
+
+Prices run to 23 December, stay flat to the month end, then follow the daily moves after each S&P 500 peak. The dials, the bond trend, breadth, momentum and the 200-day rule all read the joined series. January starts at 60% Growth and 40% Deflation with the S&P 500 just under its average: 45% QLD. The harsher case adds a 12% rise over 63 days first, which puts AGG in 100% QLD.
+
+- With the rules, AGG from January falls 20 to 26% on average, against 28 to 59% if the same portfolio is left alone and 29 to 83% for QQQ. From 100% QLD it falls 26 to 65%; in 1987 and 2000 that is more than its worst backtested fall of 39%, because the real portfolio was not in 100% QLD at those peaks.
+- After 2008 and 2000 it ends far ahead of QQQ, because it is out of stocks for most of the decline. After 1987 from 100% QLD it does not: it sells after the one-day crash and misses the recovery.
+- The rules watch the S&P 500, the holding is the Nasdaq-100. In spring 2000 the two parted.
