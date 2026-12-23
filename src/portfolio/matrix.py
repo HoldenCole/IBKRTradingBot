@@ -1,4 +1,4 @@
-"""Playbook matrix v14 — locked allocation per (risk tier, quadrant).
+"""Playbook matrix v15 — locked allocation per (risk tier, quadrant).
 
 Design rules (PORTFOLIOS.md): MOD defines WHAT each regime owns; CONS
 dilutes with cash; AGG/VAGG escalate octane only. v3 changes (validated
@@ -103,6 +103,10 @@ neither.
 v14 change (Aggressive tier only, PORTFOLIOS.md entry 137, user direction:
 13% in a year the tier made 26% is not an Aggressive return): AGG's daily
 guard is removed the same day, before it was traded. The 3x bonds stay.
+
+v15 change (Very Aggressive tier only, PORTFOLIOS.md entry 138, user
+decision): VAGG's daily guard is removed for the same reason, also before
+it was traded. The 3x bonds stay. CONS is the only tier with a guard.
 """
 
 from __future__ import annotations
@@ -113,7 +117,7 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v14"
+MATRIX_VERSION = "v15"
 
 # Global switch for the short book. OFF -> every short placeholder
 # resolves to its long fallback, restoring the v4 long-only cells.

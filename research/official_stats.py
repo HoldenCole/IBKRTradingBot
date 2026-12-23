@@ -25,7 +25,7 @@ def stats(r, spy):
 
 if __name__ == "__main__":
     px = E.load_all(); rets, q, td, months = E.build(px)
-    # CONS (v10) and VAGG (v12) carry a daily 200-day guard that the monthly engine does not model; same no-cost basis as the rest
+    # CONS (v10) carries a daily 200-day guard that the monthly engine does not model; same no-cost basis as the rest
     from research.sell_triggers import books, run
     from research.swing.data import fetch_ohlc
     _, _, act, alt = books(E, px)

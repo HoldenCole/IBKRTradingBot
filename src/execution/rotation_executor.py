@@ -20,8 +20,8 @@ Safety model:
     are ever traded. Anything else in the account is ignored and does
     not count toward rotation equity — the rotation manages its own
     sleeve only.
-  - CONS and VAGG run every trading day because of their 200-day guard.
-    They trade only when the book to hold has changed, a holding is 5 points
+  - CONS runs every trading day because of its 200-day guard. It
+    trades only when the book to hold has changed, a holding is 5 points
     off target, or 5% of the sleeve is idle cash. If the index cannot be
     read, nothing is traded.
   - A HALT file in the repo root (or EXECUTION_HALT=1) stops everything.

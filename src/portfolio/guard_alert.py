@@ -1,4 +1,4 @@
-"""The 3:40pm alert: speaks only when CONS or VAGG should switch books (TESTS.md entry 135).
+"""The 3:40pm alert: speaks only when the Conservative tier should switch books (TESTS.md entries 135, 138).
 
 Run on trading days shortly before the close. It works out the book each guarded tier
 should hold (month book, or defensive book below the 200-day average) and compares it with
@@ -34,7 +34,7 @@ NY = ZoneInfo("America/New_York")
 PATH = Path(__file__).resolve().parents[2] / "state" / "guard_alerts.csv"
 FIELDS = ["announced_at", "tier", "month", "quadrant", "matrix", "side", "spx", "average", "book"]
 MAX_PRICE_AGE = timedelta(minutes=20)
-NAMES = {"CONS": "Conservative", "VAGG": "Very Aggressive"}
+NAMES = {"CONS": "Conservative"}
 
 
 @dataclass(frozen=True)

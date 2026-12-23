@@ -1,7 +1,7 @@
 """Pre-2007 (1987-2006) replication engine — the out-of-sample era.
 Proxies: VFINX (SPY), ^NDX (QQQ; NDX2/NDX3 simulated), VUSTX (TLT; VUSTX3
 simulated), FKRCX (GLD), FSENX (XLE; FSENX2 simulated), FSAGX (GDX),
-FDFAX (XLP), ^SPGSCI (DBC), ^IRX cash. Cells mirror the live matrix at v14
+FDFAX (XLP), ^SPGSCI (DBC), ^IRX cash. Cells mirror the live matrix at v15
 (AGG R = 1x equity + 2x energy; bullion CEF in R, miners FSAGX in D for AGG/VAGG). Shorts synthetic. Same transform hook as
 research.engine so rules can be era-checked with identical code."""
 from __future__ import annotations

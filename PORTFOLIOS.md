@@ -2633,3 +2633,20 @@ User direction: 13% in a year when the tier made 26% is not an Aggressive return
 **What is given up.** The guard's value is in long declines: 1987, 2010-11, 2016, 2018 and 2022 since the start of the two eras. Without it AGG's worst fall since 2007 is 33%, not 27%.
 
 MOD and AGG have no daily rule. CONS and VAGG keep theirs.
+
+## Matrix v15: the guard comes off the Very Aggressive tier (2026-12-23, entry 138)
+
+User decision, for the reason in entry 137: the tier is only about gains. The guard adopted in entry 135 was removed the same day, before it was traded. The 3x bonds in Stagflation stay. After 5 bp a side, 3x bonds in both versions, CAGR / worst fall:
+
+| From | no guard (v15) | with the guard |
+|---|---|---|
+| 1987 to 2006 | +28.8% / -60% | +30.8% / -55% |
+| 2007 | +34.7% / -47% | +35.9% / -40% |
+| 2013 | +37.2% / -47% | +37.2% / -40% |
+| 2016 | +33.9% / -47% | +37.0% / -40% |
+| 2019 | +48.0% / -43% | +45.2% / -40% |
+| 2023 | +55.8% / -31% | +44.5% / -26% |
+
+Ahead in 5 calendar years since 2007 and behind in 10. **What is given up is real:** over both full eras the guard returned more and fell less when traded at the close, all of it from a few bad years (2010 +32% against -11%, 2016 +18% against -4%, 2018 -5% against -22%, 2022 -12% against -31%).
+
+CONS is the only tier with a daily rule, and the 3:40pm alert covers CONS only.
