@@ -313,7 +313,10 @@ def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
         ws.cell(row=r, column=7).number_format = CUR
         ws.cell(row=r, column=8).value = (
             f'=IF(OR($D{r}="",$C$6=""),"",IF(F{r}-G{r}>0,"BUY",'
-            f'IF((G{r}-F{r})/$C$6>0.05,"SELL","HOLD")))')
+            f'IF(OR((G{r}-F{r})/$C$6>0.05,AND(G{r}>F{r},$M$20>0.01*$C$6)),"SELL","HOLD")))')
+        # overweight and underweight dollars; M20 is what the buys lack if the band holds sells back
+        ws.cell(row=r, column=13).value = f'=IF(OR($D{r}="",$C$6=""),0,MAX(G{r}-F{r},0))'
+        ws.cell(row=r, column=14).value = f'=IF(OR($D{r}="",$C$6=""),0,MAX(F{r}-G{r},0))'
         ws.cell(row=r, column=9).value = (
             f'=IF(OR($D{r}="",$C$6=""),"",IF(H{r}="BUY",F{r}-G{r},'
             f'IF(H{r}="SELL",-(G{r}-F{r}),0)))')
@@ -328,6 +331,8 @@ def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
     ws["F20"].number_format = CUR
     ws["I20"] = "=SUM(I12:I19)"
     ws["I20"].number_format = CUR_SIGNED
+    ws["M20"] = '=IF($C$6="",0,SUM(N12:N19)-SUMIF(M12:M19,">"&0.05*$C$6)-$C$23-MAX($C$6-SUM($B$12:$B$21),0))'
+    ws.column_dimensions["M"].hidden = ws.column_dimensions["N"].hidden = True
     ws["A23"] = "Off-book positions to SELL entirely (left table, SELL ALL rows)"
     ws["A23"].font = _font(10)
     ws["C23"] = '=SUMPRODUCT(($C$12:$C$21="SELL ALL")*$B$12:$B$21)'
@@ -341,8 +346,8 @@ def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
                  "directly ('Amount in USD') with fractional shares on. Equity ETFs near the "
                  "close; never miss a rotation waiting for the right hour (DEPLOYMENT.md).")
     ws["A26"].font = _font(8, color="595959")
-    ws["A27"] = ("The 5pp drift band is built in: overweights inside the band read HOLD — "
-                 "do not sell them. HOLD/BUY logic matches src/portfolio/order_calc.py, "
+    ws["A27"] = ("The 5pp drift band is built in: overweights inside the band read HOLD, "
+                 "unless they are needed to pay for the buys. HOLD/BUY logic matches src/portfolio/order_calc.py, "
                  "which the automated executor also uses.")
     ws["A27"].font = _font(8, color="595959")
 

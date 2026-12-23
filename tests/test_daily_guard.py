@@ -1,4 +1,4 @@
-"""The daily 200-day guard, all of CONS and half of the other tiers: no network, no gateway."""
+"""The daily 200-day guard, all of CONS and a share of the other tiers: no network, no gateway."""
 import json
 from datetime import date
 
@@ -7,6 +7,7 @@ import pytest
 
 from src.execution.rotation_executor import ExecutionAborted, Position, run_rotation
 from src.portfolio import daily_guard as g
+from src.portfolio.order_calc import build_orders
 from src.portfolio.matrix import MATRIX, resolve_allocation
 from src.regime.quadrant import Quadrant
 from tests.test_rotation_executor import FakeBroker
@@ -102,23 +103,32 @@ def test_defensive_months_never_ask_for_the_guard(ledger, tmp_path):
     assert go(b, ledger("DEFLATION"), tmp_path, AssertionError("must not be read"), "MOD").results == []
 
 
-HALF = {"QLD": 0.5, "SHY": 0.4625, "ERY": 0.0375}
+PART = {"QLD": 0.75, "SHY": 0.23125, "ERY": 0.01875}
 
 
-def test_half_of_aggressive_moves_below_the_average():
-    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, False, False) == pytest.approx(HALF)
-    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, False, True) == pytest.approx({"QLD": 0.5, "SHY": 0.1625, "ERY": 0.0375, "TMF": 0.30})
+def test_a_share_of_each_tier_moves_below_the_average():
+    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, False, False) == pytest.approx(PART)
+    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, False, True) == pytest.approx({"QLD": 0.75, "SHY": 0.08125, "ERY": 0.01875, "TMF": 0.15})
     assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, True, False) == {"QLD": 1.0}
-    for tier in ("MOD", "AGG", "VAGG"):
+    for tier, kept in (("MOD", 0.5), ("AGG", 0.75), ("VAGG", 0.85)):
         month = resolve_allocation(tier, Quadrant.REFLATION); out = g.book(tier, Quadrant.REFLATION, month, False, None)
-        assert sum(out.values()) == pytest.approx(1.0) and all(out[t] == pytest.approx(w / 2) for t, w in month.items())
-    assert g.book("VAGG", Quadrant.GROWTH, {"TQQQ": 1.0}, False, False) == pytest.approx({"TQQQ": 0.5, "SHY": 0.4625, "ERY": 0.0375})
+        assert sum(out.values()) == pytest.approx(1.0) and all(out[t] == pytest.approx(w * kept) for t, w in month.items())
+    assert g.book("VAGG", Quadrant.GROWTH, {"TQQQ": 1.0}, False, False) == pytest.approx({"TQQQ": 0.85, "SHY": 0.13875, "ERY": 0.01125})
     assert g.book("MOD", Quadrant.GROWTH, {"QQQ": 0.7, "IEF": 0.3}, False, False) == pytest.approx({"QQQ": 0.35, "IEF": 0.15, "SHY": 0.475, "ERY": 0.025})
 
 
-def test_aggressive_sells_half_and_buys_it_back(ledger, tmp_path):
+def test_aggressive_sells_a_quarter_and_buys_it_back(ledger, tmp_path):
     b = FakeBroker(0.0, held({"QLD": 1.0})); r = go(b, ledger(), tmp_path, OUT, "AGG")
     assert [(x.ticker, x.action) for x in b.executed][0] == ("QLD", "SELL") and {(x.ticker, x.action) for x in b.executed} == {("QLD", "SELL"), ("SHY", "BUY"), ("ERY", "BUY")}
-    b = FakeBroker(0.0, held(HALF)); assert go(b, ledger(), tmp_path, OUT, "AGG").results == []
-    b = FakeBroker(0.0, held(HALF)); go(b, ledger(), tmp_path, IN, "AGG")
+    b = FakeBroker(0.0, held(PART)); assert go(b, ledger(), tmp_path, OUT, "AGG").results == []
+    b = FakeBroker(0.0, held(PART)); go(b, ledger(), tmp_path, IN, "AGG")
     assert {(x.ticker, x.action) for x in b.executed} == {("QLD", "BUY"), ("SHY", "SELL"), ("ERY", "SELL")}
+
+
+@pytest.mark.parametrize("tier", ["MOD", "AGG", "VAGG"])
+@pytest.mark.parametrize("quadrant", [Quadrant.GROWTH, Quadrant.REFLATION])
+def test_every_switch_pays_for_its_own_buys(tier, quadrant):
+    month = resolve_allocation(tier, quadrant); out = g.book(tier, quadrant, month, False, False)
+    for a, b in ((month, out), (out, month)):
+        o = build_orders(b, 10_000, {t: w * 10_000 for t, w in a.items()})
+        assert sum(x["delta"] for x in o) == pytest.approx(0, abs=1)

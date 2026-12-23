@@ -1,7 +1,7 @@
-"""The 3:40pm alert: speaks only when a portfolio should switch books (TESTS.md entries 135, 144, 146).
+"""The 3:40pm alert: speaks only when a portfolio should switch books (TESTS.md entries 135, 144, 146, 148).
 
 Run on trading days shortly before the close. It works out the book each guarded tier
-should hold (month book, or below the 200-day average the defensive book: all of CONS, half of the others) and compares it with
+should hold (month book, or below the 200-day average the defensive book: all of CONS, a share of the others) and compares it with
 the last book it announced, kept in state/guard_alerts.csv. A new month's book counts as a
 switch too. It places no orders.
 

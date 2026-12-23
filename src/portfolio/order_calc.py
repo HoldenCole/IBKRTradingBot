@@ -27,6 +27,7 @@ from src.portfolio.paper_logger import LEDGER_PATH, current_allocations, load_le
 from src.regime.quadrant import Quadrant
 
 DRIFT_BAND = 0.05  # sell-to-rebalance only beyond this (DEPLOYMENT.md)
+UNFUNDED = 0.01    # sells inside the band are made after all when the buys are short by more than this
 
 
 def latest_allocations(path: Path = LEDGER_PATH) -> tuple[str, str, dict]:
@@ -56,6 +57,13 @@ def build_orders(
             {"ticker": ticker, "weight": weights.get(ticker, 0.0),
              "target": target, "current": current, "delta": delta, "action": action}
         )
+    # A switch can take 3-4 points out of every holding (VAGG's daily guard in Reflation).
+    # Each sell is then inside the band, but without them the buys have no money behind them.
+    short = sum(o["delta"] for o in orders) - max(equity - sum(held.values()), 0.0)
+    if short > UNFUNDED * equity:
+        for o in orders:
+            if o["action"] == "HOLD" and o["current"] > o["target"]:
+                o["action"], o["delta"] = "SELL", round(o["target"] - o["current"], 2)
     return orders
 
 

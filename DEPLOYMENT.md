@@ -88,7 +88,7 @@ live account — it is the benchmark the live account is measured against.
   biotech deliverable is three avoidance rules, not a book).
 - No intraday monitoring exists or is needed: every intra-month
   mechanism tested (crash brake, rebound accelerator) failed honest
-  T+1 modeling. The one daily check (v18, every tier) is near the close,
+  T+1 modeling. The one daily check (v19, every tier) is near the close,
   against the S&P 500's 200-day average (src/portfolio/daily_guard.py).
 
 ## Measuring yourself honestly

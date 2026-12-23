@@ -85,7 +85,7 @@ MOD defines what each regime owns. CONS dilutes it with cash. AGG and VAGG add l
 MOD's one leveraged long holding is 3x bonds, 25% in Stagflation when bonds are in an uptrend (v16).
 The ladder is monotonic: more risk, more return, in almost every regime and era.
 
-### The matrix, version 18 (`src/portfolio/matrix.py`)
+### The matrix, version 19 (`src/portfolio/matrix.py`)
 
 Weights in percent. All holdings are ordinary ETFs.
 
@@ -97,7 +97,7 @@ Weights in percent. All holdings are ordinary ETFs.
 | **VAGG** | TQQQ 100 | TQQQ 30, ERX 25, GLD 25, DBC 20 | SHY 15, short energy 15, 3x duration 70 | TMF 35, TLT 5, short oil 15, GDX 30, QLD 15 |
 
 **Every tier has one extra rule, checked every day near the close.** In a Growth or Reflation month, when the
-S&P 500 is below its 200-day average, all of CONS and half of MOD, AGG and VAGG move to their own Stagflation books. Back above,
+S&P 500 is below its 200-day average, part of each tier moves to its own Stagflation book: 100% of CONS, 50% of MOD, 25% of AGG, 15% of VAGG. Back above,
 they return to the month's book. `python3 -m src.portfolio.guard_alert` says when to switch (AUTOMATION.md). `python3 -m src.portfolio.daily_guard` prints the reading and the book to hold now.
 
 Four signals resolve those cells into the month's actual book:
@@ -113,21 +113,21 @@ Four signals resolve those cells into the month's actual book:
 
 ### Official numbers
 
-Matrix v18, January 2007 to 21 December 2026, from `research/official_stats.py`
+Matrix v19, January 2007 to 21 December 2026, from `research/official_stats.py`
 (stored in `research/evidence_current.json`):
 
 | | CAGR | Sortino | Worst drawdown |
 |---|---|---|---|
 | CONS | +8.5% | 1.59 | −9.3% |
 | MOD | +15.4% | 1.77 | −14.2% |
-| AGG | +28.3% | 1.57 | −28.6% |
-| VAGG | +36.7% | 1.38 | −41.2% |
+| AGG | +27.9% | 1.50 | −29.3% |
+| VAGG | +35.7% | 1.27 | −43.0% |
 | SPY | +10.6% | 0.66 | −55.2% |
 
 After 5 bp a side, 2007-2026 and 1987-2006: CONS +7.9% / −9.3% and +10.3% / −9.4% (entry 133); MOD +14.8% / −14.4%
-and +15.1% / −19.4%, VAGG +36.1% / −41.2% and +30.2% / −52.9% (entry 145). AGG +27.6% / −28.7% and
-+25.0% / −36.6% (entry 143). All assume the daily rule is traded at the close; one session late
-MOD, AGG and VAGG make +14.3%, +26.5% and +34.5% in 2007-2026, against +14.9%, +27.0% and +34.7% with no rule.
+and +15.1% / −19.4%, VAGG +35.2% / −43.2% and +29.3% / −56.6%, AGG +27.4% / −29.4% and
++24.3% / −37.9% (entry 148). All assume the daily rule is traded at the close; one session late
+MOD, AGG and VAGG make +14.3%, +26.8% and +34.8% in 2007-2026, against +14.9%, +27.0% and +34.7% with no rule.
 
 **Read these honestly.** The cell contents were designed after seeing the modern sample, so tier-level numbers
 are upward-biased. What has been validated out of sample, on 1987-2006, is the framework: the switch and the
@@ -155,6 +155,7 @@ Leveraged ETFs decay in choppy markets.
 | v16 | MOD: half of the Stagflation bonds in 3x bonds, no daily guard (entry 139) |
 | v17 | AGG: half of the daily 200-day guard (entries 143, 144) |
 | v18 | MOD and VAGG: half of the daily 200-day guard (entries 145, 146) |
+| v19 | The daily guard's share steps down with risk: CONS 100%, MOD 50%, AGG 25%, VAGG 15% (entry 148) |
 
 ---
 

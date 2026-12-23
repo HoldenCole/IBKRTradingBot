@@ -2793,3 +2793,16 @@ User direction. Pre-registered in `research/PREREGISTRATION_147.md`; code `resea
 | CONS 100% (live) | +10.3% / -9.4% | +7.9% / -9.3% | +7.6% | -3.1% | -3.5 |
 
 **No share beats the live one on any tier.** Results change smoothly: each extra 10% sold takes about 2 points off AGG's average fast fall and adds about 2 points to its worst lagging year, with the yearly return almost flat. A larger share also depends more on trading at the close. Most of the reduction in the worst fall since 2007 arrives by 20-30%. The live shares stay: CONS 100%, the others 50%.
+
+## The daily guard's share steps down with risk, matrix v19 (2026-12-23, entry 148)
+
+User decision, after entry 147: the safer tiers protect more, the riskier ones stay invested. CONS 100%, MOD 50%, AGG 25%, VAGG 15%. After 5 bp a side, at the close:
+
+| Tier, share | 1987-2006 | 2007-2026 | 2007-2026, one session late | fast falls 1987, 1998, 2018, 2020 | worst year behind no guard |
+|---|---|---|---|---|---|
+| AGG 25% | +24.3% / -37.9% | +27.4% / -29.4% | +26.8% | -19, -36, -25, -21% | -5.1 (2012) |
+| VAGG 15% | +29.3% / -56.6% | +35.2% / -43.2% | +34.8% | -35, -53, -41, -33% | -4.4 (2012) |
+
+Entry 147 found no best share, so this is a choice between lag in good years and loss in fast crashes, not a tested optimum. With the index below its average the starting positions are AGG QLD 75, SHY 23.1, ERY 1.9; VAGG TQQQ 85, SHY 13.9, ERY 1.1.
+
+**A fault found while setting it.** The order code never sells a holding that is less than 5 points over target. VAGG's switch in a Reflation month takes 3 to 4.5 points out of each holding, so it would have bought SHY and sold nothing. Sells inside the band are now made when the buys are short by more than 1% of the account; ordinary drift still does not trigger a sale. The order sheet follows the same rule and was checked against the code in both Growth and Reflation. No live order was affected.
