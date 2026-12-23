@@ -20,8 +20,8 @@ Safety model:
     are ever traded. Anything else in the account is ignored and does
     not count toward rotation equity — the rotation manages its own
     sleeve only.
-  - CONS runs every trading day because of its 200-day guard. It trades
-    only when the book it should hold has changed, a holding is 5 points
+  - CONS and VAGG run every trading day because of their 200-day guard.
+    They trade only when the book to hold has changed, a holding is 5 points
     off target, or 5% of the sleeve is idle cash. If the index cannot be
     read, nothing is traded.
   - A HALT file in the repo root (or EXECUTION_HALT=1) stops everything.
@@ -40,7 +40,7 @@ from typing import Callable, Protocol
 
 from loguru import logger
 
-from src.portfolio import cons_guard, matrix
+from src.portfolio import daily_guard, matrix
 from src.portfolio.order_calc import DRIFT_BAND, build_orders
 from src.portfolio.paper_logger import LEDGER_PATH, load_ledger, run_paper_log
 from src.regime.quadrant import Quadrant
@@ -166,7 +166,7 @@ def run_rotation(
     today: date | None = None,
     ledger_path: Path = LEDGER_PATH,
     executions_path: Path = EXECUTIONS_PATH,
-    read_guard: Callable[[date], cons_guard.Reading] = cons_guard.fetch,
+    read_guard: Callable[[date], daily_guard.Reading] = daily_guard.fetch,
 ) -> RunReport:
     today = today or date.today()
     mode = "execute" if execute else "dry_run"
@@ -175,16 +175,16 @@ def run_rotation(
     row = current_month_row(today, ledger_path)
     month = str(row["month"])
     weights: dict[str, float] = json.loads(row["allocations"])[tier]
-    if cons_guard.applies(tier, Quadrant[str(row["quadrant"])]):
+    if daily_guard.applies(tier, Quadrant[str(row["quadrant"])]):
         try:
             reading = read_guard(today)
-        except cons_guard.GuardUnavailable as exc:
+        except daily_guard.GuardUnavailable as exc:
             raise ExecutionAborted(f"{tier} 200-day guard has no reading: {exc}") from exc
         logger.info(f"{tier} guard: {reading}")
         if reading.day != today:
             logger.warning(f"{tier} guard is using the price of {reading.day}, not today's")
-        weights = cons_guard.book(tier, Quadrant[str(row["quadrant"])], weights, reading.inside,
-                                  cons_guard.row_bond_trend(row))
+        weights = daily_guard.book(tier, Quadrant[str(row["quadrant"])], weights, reading.inside,
+                                  daily_guard.row_bond_trend(row))
     universe = rotation_universe(ledger_path)
 
     pending = broker.open_order_tickers() & universe
@@ -206,7 +206,7 @@ def run_rotation(
         raise ExecutionAborted(f"{tier} weights sum to {weight_sum:.4f}, not 1.0 — bad ledger row?")
 
     report = RunReport(month=month, tier=tier, mode=mode, equity=equity)
-    if tier in cons_guard.GUARDED and on_target(weights, equity, held):
+    if tier in daily_guard.GUARDED and on_target(weights, equity, held):
         logger.info(f"{month} {tier} [{mode}]: already on target, nothing to trade")
         return report
     orders = build_orders(weights, equity, held)

@@ -1,4 +1,4 @@
-"""Playbook matrix v11 — locked allocation per (risk tier, quadrant).
+"""Playbook matrix v12 — locked allocation per (risk tier, quadrant).
 
 Design rules (PORTFOLIOS.md): MOD defines WHAT each regime owns; CONS
 dilutes with cash; AGG/VAGG escalate octane only. v3 changes (validated
@@ -78,7 +78,7 @@ v9 change (gold instrument by regime, PORTFOLIOS.md entry 72):
 v10 change (Conservative tier only, PORTFOLIOS.md entry 133, user decision):
 - CONS targets a worst fall under 10% and 8-10% a year. Every CONS cell is
   the v9 cell at 90% plus 10% SHY, and CONS alone gets a daily guard
-  (src/portfolio/cons_guard.py): in Growth or Reflation, hold the CONS
+  (src/portfolio/daily_guard.py): in Growth or Reflation, hold the CONS
   Stagflation cell while the S&P 500 is below its 200-day average.
   MOD, AGG and VAGG are unchanged and have no guard.
 
@@ -88,6 +88,12 @@ direction: maximise VAGG's return):
   is above its 10-month average, SHY otherwise as before. +2.2pp / +1.0pp
   CAGR in the two eras with no deeper maximum drawdown. Same asset, more
   octane; the bond-trend condition is unchanged.
+
+v12 change (Very Aggressive tier only, PORTFOLIOS.md entry 135, user
+decision): VAGG gets the same daily 200-day guard as CONS
+(src/portfolio/daily_guard.py), into its own Stagflation cell. No weight
+changes. It depends on trading near the close: a day late it earned less
+than no guard in 2007-2026.
 """
 
 from __future__ import annotations
@@ -98,7 +104,7 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v11"
+MATRIX_VERSION = "v12"
 
 # Global switch for the short book. OFF -> every short placeholder
 # resolves to its long fallback, restoring the v4 long-only cells.
@@ -128,7 +134,7 @@ WASHOUT_REBOUND: dict[str, str] = {"MOD": "SPY", "AGG": "QQQ", "VAGG": "QLD"}
 WASHOUT_SHIFT = 0.10
 
 MATRIX: dict[str, dict[Quadrant, dict[str, float]]] = {
-    "CONS": {  # v10: the v9 cells at 90%, the rest in SHY; plus the daily guard in cons_guard.py
+    "CONS": {  # v10: the v9 cells at 90%, the rest in SHY; plus the daily guard in daily_guard.py
         G: {"SPY": 0.36, "IEF": 0.36, "GLD": 0.18, "SHY": 0.10},
         R: {"SPY": 0.189, "XLE": 0.1575, "GLD": 0.1575, "DBC": 0.126, "SHY": 0.37},
         Q_S: {"SHY": 0.64, COND_DURATION: 0.36},

@@ -2574,3 +2574,21 @@ User direction: the opposite of CONS; maximise VAGG's return. Pre-registered in 
 **Candidate, not adopted: the 200-day guard on top.** Below the average in Growth or Reflation, hold VAGG's Stagflation book. At the close it adds return and cuts the worst fall in both eras. The price-only index gives about +36% since 2007 where the dividend-adjusted fund gives +39%, so the size is uncertain. One session late the 2007-2026 return is +31.9%, below the model; with real funds since 2010, +40.7% at the close becomes +32.9%. 11 of 15 nearby settings beat VAGG in both eras, at the close and one session late alike. Without the 3x bonds the guard is weak: 4 of 15 at the close, none late.
 
 **Risks.** The worst model day is -30% (31 August 1998). VAGG lost 60% in the older era and 47% in the newer one. Cells were designed on the modern sample. GrowthProjection.xlsx has not been refreshed.
+
+## Matrix v12: the daily guard on the Very Aggressive tier, and the switch alert (2026-12-23, entry 135)
+
+User decision: add the 200-day sell rule to VAGG and set up a 3:40pm alert for VAGG and CONS. The rule had failed entry 134's one-session-late test, so it is adopted on the condition that trades go in near the close.
+
+In a Growth or Reflation month VAGG holds its Stagflation book while the S&P 500 is below its 200-day average: 70% TMF, 22.5% SHY and 7.5% ERY when bonds are in an uptrend, otherwise 92.5% SHY and 7.5% ERY. No weights changed. After 5 bp a side, using the price-only index the live check reads, CAGR / worst fall:
+
+| | 1987-2006 | 2007-2026 |
+|---|---|---|
+| v11, no guard | +28.8% / -59.5% | +34.7% / -46.9% |
+| **v12, at the close** | **+30.8% / -55.1%** | **+35.9% / -39.9%** |
+| v12, one session late | +29.5% / -49.3% | +32.9% / -44.3% |
+
+**What it costs.** It loses in choppy years: before costs +4.0% against +19.2% in 2026 to 21 December, and +41.5% against +49.7% in 2025. Its best years are bear markets: -11.0% against -31.1% in 2022.
+
+**The alert.** `src/portfolio/guard_alert.py`, run at 15:40 New York on weekdays, compares the book each tier should hold with the last one announced (`state/guard_alerts.csv`) and speaks only on a change, a new month's book, or a data problem. It places no orders. A 3:40pm reading can differ from the close when the index is near the line; no intraday history was available to measure that.
+
+`src/portfolio/cons_guard.py` is now `src/portfolio/daily_guard.py`.

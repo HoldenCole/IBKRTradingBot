@@ -22,7 +22,7 @@ import json
 from pathlib import Path
 
 from src.data.yahoo import fetch_yahoo_daily
-from src.portfolio import cons_guard
+from src.portfolio import daily_guard
 from src.portfolio.paper_logger import LEDGER_PATH, current_allocations, load_ledger
 from src.regime.quadrant import Quadrant
 
@@ -77,14 +77,14 @@ def main() -> None:
 
     month, quadrant, allocs = latest_allocations()
     weights = allocs[args.tier]
-    if cons_guard.applies(args.tier, Quadrant[quadrant]):
+    if daily_guard.applies(args.tier, Quadrant[quadrant]):
         try:
-            reading = cons_guard.fetch()
-        except cons_guard.GuardUnavailable as exc:
+            reading = daily_guard.fetch()
+        except daily_guard.GuardUnavailable as exc:
             raise SystemExit(f"{args.tier} needs the 200-day check and it is unavailable: {exc}")
         print(reading)
-        weights = cons_guard.book(args.tier, Quadrant[quadrant], weights, reading.inside,
-                                  cons_guard.row_bond_trend(load_ledger().iloc[-1]))
+        weights = daily_guard.book(args.tier, Quadrant[quadrant], weights, reading.inside,
+                                  daily_guard.row_bond_trend(load_ledger().iloc[-1]))
     orders = build_orders(weights, args.equity, held)
 
     print(f"{month} · {quadrant} · {args.tier} · equity ${args.equity:,.2f}")

@@ -84,7 +84,7 @@ months hide violent equity rebounds, because the classifier lags the low.
 MOD defines what each regime owns. CONS dilutes it with cash. AGG and VAGG add leverage, nothing else.
 The ladder is monotonic: more risk, more return, in almost every regime and era.
 
-### The matrix, version 11 (`src/portfolio/matrix.py`)
+### The matrix, version 12 (`src/portfolio/matrix.py`)
 
 Weights in percent. All holdings are ordinary ETFs.
 
@@ -95,9 +95,9 @@ Weights in percent. All holdings are ordinary ETFs.
 | **AGG** | QLD 100 | QQQ 30, ERX 25, GLD 25, DBC 20 | SHY 25, short energy 15, duration 60 | TLT 25, short oil 15, TMF 15, GDX 30, QQQ 15 |
 | **VAGG** | TQQQ 100 | TQQQ 30, ERX 25, GLD 25, DBC 20 | SHY 15, short energy 15, 3x duration 70 | TMF 35, TLT 5, short oil 15, GDX 30, QLD 15 |
 
-**The Conservative tier has one extra rule, checked every day.** In a Growth or Reflation month, when the S&P 500
-is below its 200-day average, CONS holds its Stagflation book. Back above, it returns to the month's book. The other
-three tiers have no daily rule. `python3 -m src.portfolio.cons_guard` prints the reading and the book to hold now.
+**CONS and VAGG have one extra rule, checked every day near the close.** In a Growth or Reflation month, when the
+S&P 500 is below its 200-day average, each holds its own Stagflation book. Back above, it returns to the month's
+book. MOD and AGG have no daily rule. `python3 -m src.portfolio.guard_alert` says when to switch (AUTOMATION.md). `python3 -m src.portfolio.daily_guard` prints the reading and the book to hold now.
 
 Four signals resolve those cells into the month's actual book:
 
@@ -112,7 +112,7 @@ Four signals resolve those cells into the month's actual book:
 
 ### Official numbers
 
-Matrix v11, January 2007 to 21 December 2026, from `research/official_stats.py`
+Matrix v12, January 2007 to 21 December 2026, from `research/official_stats.py`
 (stored in `research/evidence_current.json`):
 
 | | CAGR | Sortino | Worst drawdown |
@@ -120,10 +120,11 @@ Matrix v11, January 2007 to 21 December 2026, from `research/official_stats.py`
 | CONS | +8.5% | 1.59 | −9.3% |
 | MOD | +14.9% | 1.67 | −14.3% |
 | AGG | +26.6% | 1.37 | −33.1% |
-| VAGG | +35.0% | 1.19 | −46.8% |
+| VAGG | +36.9% | 1.38 | −39.8% |
 | SPY | +10.6% | 0.66 | −55.2% |
 
-CONS after 5 bp a side: +7.9% / −9.3% on 2007-2026 and +10.3% / −9.4% on 1987-2006 (entry 133).
+After 5 bp a side, 2007-2026 and 1987-2006: CONS +7.9% / −9.3% and +10.3% / −9.4% (entry 133); VAGG +35.9% / −39.9%
+and +30.8% / −55.1% (entry 135). Both assume the daily rule is traded at the close.
 
 **Read these honestly.** The cell contents were designed after seeing the modern sample, so tier-level numbers
 are upward-biased. What has been validated out of sample, on 1987-2006, is the framework: the switch and the
@@ -144,6 +145,7 @@ Leveraged ETFs decay in choppy markets.
 | v9 | Gold instrument by regime for AGG and VAGG: bullion in reflation, miners in deflation |
 | v10 | CONS: 10% more in short Treasuries and a daily 200-day guard, for a worst fall under 10% (entry 133) |
 | v11 | VAGG: 3x bonds in Stagflation when bonds are in an uptrend (entry 134) |
+| v12 | VAGG: the same daily 200-day guard as CONS (entry 135) |
 
 ---
 
@@ -292,7 +294,7 @@ Asked for as a separate account, judged on its own. Code: `research/swing/`, log
 | Intra-month crash brake and rebound accelerator | Rejected. The brake's benefit was a one-day look-ahead error, found and retracted |
 | Daily 200-day sell trigger on the main portfolio (entry 131) | Candidate, not adopted. Smaller worst fall in both eras for 19 of 21 settings; the extra return disappears in 2007-2026 when trades are made a day late |
 | Sell triggers on the Conservative tier (entries 132, 133) | **Adopted for CONS only in v10**, with 10% more in short Treasuries, to hold the worst fall under 10%. Other triggers and trend rules on each holding rejected |
-| More risk in the Very Aggressive tier (entry 134) | **3x bonds in Stagflation adopted in v11.** SOXL in Growth, 50% to 100% TQQQ or 2x gold in Reflation, and more TQQQ in Deflation rejected: none raised the return in both eras by the written bar. The 200-day guard is a candidate that needs trades at the close |
+| More risk in the Very Aggressive tier (entry 134) | **3x bonds in Stagflation adopted in v11.** SOXL in Growth, 50% to 100% TQQQ or 2x gold in Reflation, and more TQQQ in Deflation rejected: none raised the return in both eras by the written bar. The 200-day guard was then added in v12 by user decision, with the 3:40pm alert (entry 135) |
 | Volatility targeting, leverage timing, dynamic tiers, fragile-month de-levering | Rejected. The pattern flips between eras |
 | Early-warning signals: high-yield and CCC credit, VIX term structure, yen, BOJ balance sheet, financials, valuation | Rejected. Each one either flips sign between eras or points the wrong way |
 | Bottom signals | One adopted (breadth washout, v7). Breadth thrust, vol crest, Fed easing, credit turns rejected |

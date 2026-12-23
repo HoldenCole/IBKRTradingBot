@@ -26,7 +26,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from src.portfolio import cons_guard
+from src.portfolio import daily_guard
 from src.portfolio.matrix import MATRIX_VERSION, TIERS
 from src.portfolio.paper_logger import LEDGER_PATH, current_allocations, load_ledger, provisional_allocations
 from src.regime.quadrant import Quadrant
@@ -178,8 +178,8 @@ def _write_watch_sheet(wb, include_mtm: bool) -> None:
 def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
           default_tier: str = "VAGG", include_mtm: bool = True,
           provisional: "str | None" = None, equity: "float | None" = None,
-          guard: "cons_guard.Reading | str | None" = None) -> Path:
-    """guard: today's 200-day reading, applied to CONS; a string says why there is none."""
+          guard: "daily_guard.Reading | str | None" = None) -> Path:
+    """guard: today's 200-day reading, applied to the guarded tiers; a string says why there is none."""
     if provisional:
         from datetime import date as _date
         nxt = (_date.today().replace(day=1) + __import__("datetime").timedelta(days=32)).replace(day=1)
@@ -188,16 +188,18 @@ def build(ledger_path: Path = LEDGER_PATH, out_path: Path = OUT_PATH,
         version_label = f"{MATRIX_VERSION} — PROVISIONAL {provisional} (ledger row not yet logged)"
     else:
         month, quadrant, allocs, restated = current_allocations(ledger_path)
-        bond_trend = cons_guard.row_bond_trend(load_ledger(ledger_path).iloc[-1])
+        bond_trend = daily_guard.row_bond_trend(load_ledger(ledger_path).iloc[-1])
         version_label = MATRIX_VERSION + (" (restated from logged signals)" if restated else "")
 
     guard_note = None
-    if cons_guard.applies("CONS", Quadrant[quadrant]):
-        if isinstance(guard, cons_guard.Reading):
-            allocs = {**allocs, "CONS": cons_guard.book("CONS", Quadrant[quadrant], allocs["CONS"], guard.inside, bond_trend)}
-            guard_note = f"CONS daily check: {guard}"
+    guarded = [t for t in TIERS if daily_guard.applies(t, Quadrant[quadrant])]
+    if guarded:
+        names = " and ".join(guarded)
+        if isinstance(guard, daily_guard.Reading):
+            allocs = {**allocs, **{t: daily_guard.book(t, Quadrant[quadrant], allocs[t], guard.inside, bond_trend) for t in guarded}}
+            guard_note = f"{names} daily check: {guard}"
         else:
-            guard_note = f"CONS daily check NOT RUN ({guard or 'no reading given'}): do not trade CONS from this sheet"
+            guard_note = f"{names} daily check NOT RUN ({guard or 'no reading given'}): do not trade {names} from this sheet"
 
     wb = Workbook()
     # no recalc pass is available in the build environment — make Excel
@@ -375,8 +377,8 @@ if __name__ == "__main__":
                     help="preview NEXT month's book from current prices (e.g. 'intraday 9/30'); ledger untouched")
     args = ap.parse_args()
     try:
-        guard = cons_guard.fetch()
-    except cons_guard.GuardUnavailable as exc:
+        guard = daily_guard.fetch()
+    except daily_guard.GuardUnavailable as exc:
         guard = str(exc)
     path = build(guard=guard, default_tier=args.tier, include_mtm=not args.no_mtm, provisional=args.provisional, equity=args.equity)
     print(f"wrote {path}")

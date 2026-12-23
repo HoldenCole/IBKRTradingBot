@@ -15,6 +15,7 @@ from src.execution.rotation_executor import (
     Position,
     run_rotation,
 )
+from src.portfolio.daily_guard import Reading
 
 TODAY = date(2026, 9, 1)
 
@@ -70,7 +71,8 @@ class FakeBroker:
 def run(broker, ledger, tmp_path, tier="VAGG", execute=False):
     return run_rotation(broker, tier, execute=execute, today=TODAY,
                         ledger_path=ledger,
-                        executions_path=tmp_path / "executions.csv")
+                        executions_path=tmp_path / "executions.csv",
+                        read_guard=lambda day: Reading(day, 101.0, 100.0))
 
 
 def test_fresh_account_dry_run_places_nothing(ledger, tmp_path):
@@ -128,9 +130,9 @@ def test_dust_deltas_skipped(ledger, tmp_path):
     # positions within a few dollars of target — nothing worth trading
     equity = 11000.0
     positions = {t: Position(quantity=1.0, market_value=w * equity - 10)
-                 for t, w in ALLOCS["VAGG"].items()}
+                 for t, w in ALLOCS["AGG"].items()}
     broker = FakeBroker(cash=40.0, positions=positions)
-    report = run(broker, ledger, tmp_path, execute=True)
+    report = run(broker, ledger, tmp_path, tier="AGG", execute=True)
     assert report.results == []
     assert len(report.skipped) == 4
 

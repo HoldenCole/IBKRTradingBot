@@ -88,9 +88,9 @@ live account — it is the benchmark the live account is measured against.
   biotech deliverable is three avoidance rules, not a book).
 - No intraday monitoring exists or is needed: every intra-month
   mechanism tested (crash brake, rebound accelerator) failed honest
-  T+1 modeling. MOD, AGG and VAGG are monthly, complete, and quiet by
-  design. CONS is the exception from v10: one check a day near the close
-  against the S&P 500's 200-day average (src/portfolio/cons_guard.py).
+  T+1 modeling. MOD and AGG are monthly, complete, and quiet by design.
+  CONS (v10) and VAGG (v12) are the exceptions: one check a day near the close
+  against the S&P 500's 200-day average (src/portfolio/daily_guard.py).
 
 ## Measuring yourself honestly
 

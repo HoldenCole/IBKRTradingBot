@@ -1,4 +1,4 @@
-"""The Conservative tier's daily 200-day guard: no network, no gateway."""
+"""The daily 200-day guard on CONS and VAGG: no network, no gateway."""
 import json
 from datetime import date
 
@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from src.execution.rotation_executor import ExecutionAborted, Position, run_rotation
-from src.portfolio import cons_guard as g
+from src.portfolio import daily_guard as g
 from src.portfolio.matrix import MATRIX, resolve_allocation
 from src.regime.quadrant import Quadrant
 from tests.test_rotation_executor import FakeBroker
@@ -64,11 +64,13 @@ def test_no_reading_from_stale_or_short_data():
         g.read(closes(101, n=150), TODAY)
 
 
-def test_only_cons_and_only_in_growth_or_reflation():
+def test_only_guarded_tiers_and_only_in_growth_or_reflation():
+    assert g.book("VAGG", Quadrant.GROWTH, {"TQQQ": 1.0}, False, True) == {"SHY": 0.225, "TMF": 0.70, "ERY": 0.075}
+    assert g.book("VAGG", Quadrant.GROWTH, {"TQQQ": 1.0}, False, None) == {"SHY": 0.925, "ERY": 0.075}
     assert g.book("CONS", Quadrant.GROWTH, MONTH, False, None) == SAFE
     assert g.book("CONS", Quadrant.REFLATION, MONTH, False, True) == {"SHY": 0.64, "TLT": 0.36}
     assert g.book("CONS", Quadrant.GROWTH, MONTH, True, None) == MONTH
-    for t, q in (("CONS", Quadrant.DEFLATION), ("CONS", Quadrant.STAGFLATION), ("AGG", Quadrant.GROWTH), ("VAGG", Quadrant.GROWTH), ("MOD", Quadrant.GROWTH)):
+    for t, q in (("CONS", Quadrant.DEFLATION), ("CONS", Quadrant.STAGFLATION), ("AGG", Quadrant.GROWTH), ("VAGG", Quadrant.DEFLATION), ("MOD", Quadrant.GROWTH)):
         assert g.book(t, q, MONTH, False, None) == MONTH
 
 
