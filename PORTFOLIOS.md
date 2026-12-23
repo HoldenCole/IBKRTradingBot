@@ -2937,3 +2937,28 @@ User decision: MOD, AGG and VAGG switch in fifths; CONS stays on the single 10-m
 - The daily guard moves its share of the Growth and Reflation part only, also in a month that the single line calls Stagflation or Deflation.
 - `research/check_live_steps.py` compares the live functions with the backtest for every month and tier since 2007: no difference.
 - Data: Yahoo left the 22 December 2026 close empty for every ticker. Daily prices are now filled from that day's last 5-minute bar, and the monthly log stops if the month's last close is missing.
+
+## Older strategies in steps, second round (2026-12-23, entry 156)
+
+User direction. Pre-registered in `research/PREREGISTRATION_156.md`; code `research/swing/study_steps2.py`, output `research/swing/steps2_output.txt`. CAGR / maximum drawdown:
+
+| | 1999-2006 (chips from 2000-07) | 2007-16 | 2017-26 |
+|---|---|---|---|
+| Swing plan at 3x, now | +14.5% / -31% | +9.0% / -38% | +14.5% / -39% |
+| Sized 25 / 37.5 / 50% by depth | +13.4% / -25% | +6.6% / -36% | +11.6% / -30% |
+| Sized 33 / 50 / 67% by depth | +15.8% / -28% | +7.6% / -38% | +12.8% / -38% |
+| Same signals in 3x chips, now | +11.2% / -31% | +15.3% / -39% | +30.4% / -46% |
+| Chips, 25 / 37.5 / 50% by depth | +8.8% / -28% | +10.9% / -35% | +24.3% / -35% |
+| Nine sectors at 2x, 10-month | +6.1% / -33% | +12.2% / -32% | +9.9% / -32% |
+| Nine sectors at 2x, 8 to 12 months in steps | +6.1% / -32% | +11.9% / -31% | +9.5% / -32% |
+
+| | 1950-86 | 1987-2006 | 2007-26 |
+|---|---|---|---|
+| 3x S&P 500, 200-day | +23.4% / -41% | +15.5% / -69% | +13.7% / -52% |
+| 3x S&P 500, five daily averages in steps | +25.0% / -40% | +11.8% / -76% | +11.8% / -52% |
+| 3x S&P 500, 10-month | +20.5% / -60% | +12.0% / -78% | +16.2% / -62% |
+| 3x S&P 500, 8 to 12 months in steps | +20.4% / -57% | +12.6% / -78% | +17.2% / -57% |
+| 2x monthly bet, 25% trailing stop | +10.5% / -47% | +16.5% / -42% | +12.5% / -38% |
+| 2x monthly bet, a third at 20, 25 and 30% | +11.1% / -42% | +15.0% / -46% | +11.6% / -35% |
+
+**Nothing passes.** The swing lead of entry 154 was measured without the live regime gate. With the gate on, sizing by depth loses to the same plan simply traded smaller in 2007-16, and on other ETFs the deepest dips beat the shallowest in 13 of 20 funds, one short of the mark, with 2007-16 the wrong way round (-0.33% a trade against +0.47%). Steps help where the choice of one slow line is arbitrary (the monthly rules), not where each trade already has its own entry and exit. The live swing plan and the SOXL paper strategy stay as they are.
