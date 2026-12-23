@@ -2678,3 +2678,23 @@ User direction: look at what to do for MOD. Pre-registered in `research/PREREGIS
 **Adopted by user decision the same day, as matrix v16: the bond change, without the guard.** In Stagflation with bonds in an
 uptrend MOD holds SHY 45, TLT 25, TMF 25, ERY 5; otherwise SHY 95, ERY 5. December 2026 is a Growth month, so MOD's
 holdings do not change (QQQ 70, IEF 30). GrowthProjection.xlsx still carries v9 numbers.
+
+## Dip or deep fall (2026-12-23, entry 140)
+
+User question: is this a dip or a deep AI and economic problem? Descriptive; no rule tested or changed. Code: `research/dip_or_deep.py`, `research/dip_or_deep_portfolios.py`.
+
+Since 1968 the S&P 500 fell 10% from a high 19 times before the current one. Eight reached 25% or more (1969, 1973, 1981, 1987, 2000, 2007, 2020, 2022). When the index first reached 10%, credit spreads, claims and unemployment were calm in all eight. They did not separate deep from shallow.
+
+What did matter to the portfolios was speed. From the S&P 500's high to its low, matrix v16:
+
+| | S&P 500 | MOD | AGG | VAGG |
+|---|---|---|---|---|
+| 1987 | -34% | -19% | -24% | -40% |
+| 1998 | -19% | -14% | -41% | -57% |
+| 2000-02 | -49% | +47% | +60% | +16% |
+| 2007-09 | -57% | +10% | +28% | +21% |
+| late 2018 | -20% | -12% | -31% | -45% |
+| 2020 | -34% | -9% | -22% | -33% |
+| 2022 | -25% | 0% | -2% | -19% |
+
+**Open for the 2027 review.** The provisional regime is Deflation (SPY 0.5% below its line on 23 December). AGG's Deflation book is 40% long Treasuries and 30% gold miners whatever their trend, while the Fed is raising rates and TLT is below its 10-month average.
