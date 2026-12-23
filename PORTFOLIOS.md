@@ -2740,3 +2740,5 @@ User direction, after the full 200-day guard was removed for its cost in good ye
 **Puts.** Real SPY quotes, 2008-2025, against AGG +26.8% / -33%. 10% below every month +25.7% / -34%; 15% below +26.0% / -34%; 5/15% spread +25.2% / -34%; 10% below only under the 200-day +26.5% / -34%. None reduced the worst fall. The 2018 fall spread over three months, so each new put started from a lower price. About a fifth of months had no usable quote.
 
 Nothing is adopted. The matrix stays at v16; half out is a user decision.
+
+Charts for the user (`research/sell_half_charts.py`): every year the S&P 500 fell 15% or more, and 2001 to now. In those 14 years half out finished ahead in 7 by more than a point (1987, 1998, 2002, 2010, 2011, 2018, 2022), behind in 4 (2000, 2009, 2020, 2025), level in 3 (1990, 2001, 2008). The 1998 gap comes from two days, 28 and 31 August. From 2001: AGG +27.1% / -33%, half out +27.5% / -29%, S&P 500 +8.7% / -55%.
