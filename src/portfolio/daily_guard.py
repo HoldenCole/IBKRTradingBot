@@ -1,11 +1,12 @@
-"""Daily 200-day guard for the Conservative tier (TESTS.md entries 133-138).
+"""Daily 200-day guard for the Conservative and Aggressive tiers (TESTS.md entries 133-144).
 
-In a Growth or Reflation month CONS holds the month's book only while the S&P 500 is at
-or above its 200-day average. Below it, CONS holds its own Stagflation book. Back above,
-it returns to the month's book. Stagflation and Deflation books are never touched, nor is
-any other tier: the guard was tried on AGG and VAGG and removed the same day.
+In a Growth or Reflation month a guarded tier holds the month's book only while the S&P 500
+is at or above its 200-day average. Below it, a fixed share of the tier moves to its own
+Stagflation book: all of CONS, half of AGG. Back above, it returns to the month's book.
+Stagflation and Deflation books are never touched, nor is any other tier.
 
-The trade belongs near the close. A day late, CONS falls 13.8% instead of 9.4% in 1987.
+The trade belongs near the close. A day late, CONS falls 13.8% instead of 9.4% in 1987, and
+AGG earns less than it would with no guard in 2007-2026.
 
     python3 -m src.portfolio.daily_guard      # the reading and the books to hold now
 """
@@ -21,7 +22,7 @@ import pandas as pd
 from src.portfolio.matrix import resolve_allocation
 from src.regime.quadrant import Quadrant
 
-GUARDED = ("CONS",)
+GUARDED = {"CONS": 1.0, "AGG": 0.5}     # share that moves to the Stagflation book below the average
 RISK_ON = (Quadrant.GROWTH, Quadrant.REFLATION)
 INDEX = "^GSPC"
 WINDOW = 200
@@ -48,7 +49,7 @@ class Reading:
 
     def __str__(self) -> str:
         return (f"S&P 500 {self.close:,.2f} on {self.day}, {self.gap:+.2%} from its 200-day average "
-                f"({self.average:,.2f}): {'IN, hold the month book' if self.inside else 'OUT, hold the defensive book'}")
+                f"({self.average:,.2f}): {'IN, hold the month book' if self.inside else 'OUT, the guarded share is defensive'}")
 
 
 def read(px: pd.Series, today: date) -> Reading:
@@ -80,7 +81,13 @@ def book(tier: str, quadrant: Quadrant, month_book: dict[str, float], inside: bo
     """What the tier should hold now. Unknown bond trend fails closed to short Treasuries."""
     if inside or not applies(tier, quadrant):
         return month_book
-    return resolve_allocation(tier, Quadrant.STAGFLATION, tlt_trend_up)
+    return blend(month_book, resolve_allocation(tier, Quadrant.STAGFLATION, tlt_trend_up), GUARDED[tier])
+
+
+def blend(month_book: dict[str, float], safe: dict[str, float], share: float) -> dict[str, float]:
+    """`share` of the defensive book, the rest in the month's book."""
+    both = {t: (1 - share) * month_book.get(t, 0.0) + share * safe.get(t, 0.0) for t in [*month_book, *safe]}
+    return {t: w for t, w in both.items() if w > 0}
 
 
 def row_bond_trend(row) -> bool | None:

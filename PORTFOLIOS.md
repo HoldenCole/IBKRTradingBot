@@ -2742,3 +2742,7 @@ User direction, after the full 200-day guard was removed for its cost in good ye
 Nothing is adopted. The matrix stays at v16; half out is a user decision.
 
 Charts for the user (`research/sell_half_charts.py`): every year the S&P 500 fell 15% or more, and 2001 to now. In those 14 years half out finished ahead in 7 by more than a point (1987, 1998, 2002, 2010, 2011, 2018, 2022), behind in 4 (2000, 2009, 2020, 2025), level in 3 (1990, 2001, 2008). The 1998 gap comes from two days, 28 and 31 August. From 2001: AGG +27.1% / -33%, half out +27.5% / -29%, S&P 500 +8.7% / -55%.
+
+## Half of the daily guard added to AGG, matrix v17 (2026-12-23, entry 144)
+
+User decision, after seeing the charts of entry 143. In a Growth or Reflation month with the S&P 500 below its 200-day average, half of AGG moves to its Stagflation book; it returns once the index closes back above. No cell changes. The rule missed one of the four marks set before the test (10 points behind in 2012 against a limit of 8), and one session late it earned less than no rule since 2007 (+26.5% against +27.0%); both were stated before the decision. What it buys is smaller falls: -29% against -33%, and -37% against -42% in 1987-2006. The 3:40pm alert and the executor now cover AGG. With the index below its average on the day of adoption, the starting position is QLD 50, SHY 46.25, ERY 3.75.

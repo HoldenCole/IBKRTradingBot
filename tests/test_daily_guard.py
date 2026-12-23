@@ -1,4 +1,4 @@
-"""The daily 200-day guard on CONS: no network, no gateway."""
+"""The daily 200-day guard on CONS and half of AGG: no network, no gateway."""
 import json
 from datetime import date
 
@@ -68,7 +68,7 @@ def test_only_guarded_tiers_and_only_in_growth_or_reflation():
     assert g.book("CONS", Quadrant.GROWTH, MONTH, False, None) == SAFE
     assert g.book("CONS", Quadrant.REFLATION, MONTH, False, True) == {"SHY": 0.64, "TLT": 0.36}
     assert g.book("CONS", Quadrant.GROWTH, MONTH, True, None) == MONTH
-    for t, q in (("CONS", Quadrant.DEFLATION), ("CONS", Quadrant.STAGFLATION), ("AGG", Quadrant.GROWTH), ("AGG", Quadrant.REFLATION), ("VAGG", Quadrant.GROWTH), ("VAGG", Quadrant.REFLATION), ("MOD", Quadrant.GROWTH)):
+    for t, q in (("CONS", Quadrant.DEFLATION), ("CONS", Quadrant.STAGFLATION), ("AGG", Quadrant.DEFLATION), ("AGG", Quadrant.STAGFLATION), ("VAGG", Quadrant.GROWTH), ("VAGG", Quadrant.REFLATION), ("MOD", Quadrant.GROWTH)):
         assert g.book(t, q, MONTH, False, None) == MONTH
 
 
@@ -100,5 +100,22 @@ def test_no_reading_means_no_trades(ledger, tmp_path):
 def test_other_tiers_never_ask_for_the_guard(ledger, tmp_path):
     b = FakeBroker(0.0, held({"QQQ": 0.7, "IEF": 0.3}))
     assert go(b, ledger(), tmp_path, AssertionError("must not be read"), "MOD").results == []
-    b = FakeBroker(0.0, held({"QLD": 1.0}))
-    assert go(b, ledger(), tmp_path, AssertionError("must not be read"), "AGG").results == []
+
+
+HALF = {"QLD": 0.5, "SHY": 0.4625, "ERY": 0.0375}
+
+
+def test_half_of_aggressive_moves_below_the_average():
+    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, False, False) == pytest.approx(HALF)
+    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, False, True) == pytest.approx({"QLD": 0.5, "SHY": 0.1625, "ERY": 0.0375, "TMF": 0.30})
+    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, True, False) == {"QLD": 1.0}
+    month = resolve_allocation("AGG", Quadrant.REFLATION); out = g.book("AGG", Quadrant.REFLATION, month, False, None)
+    assert sum(out.values()) == pytest.approx(1.0) and all(out[t] == pytest.approx(w / 2) for t, w in month.items())
+
+
+def test_aggressive_sells_half_and_buys_it_back(ledger, tmp_path):
+    b = FakeBroker(0.0, held({"QLD": 1.0})); r = go(b, ledger(), tmp_path, OUT, "AGG")
+    assert [(x.ticker, x.action) for x in b.executed][0] == ("QLD", "SELL") and {(x.ticker, x.action) for x in b.executed} == {("QLD", "SELL"), ("SHY", "BUY"), ("ERY", "BUY")}
+    b = FakeBroker(0.0, held(HALF)); assert go(b, ledger(), tmp_path, OUT, "AGG").results == []
+    b = FakeBroker(0.0, held(HALF)); go(b, ledger(), tmp_path, IN, "AGG")
+    assert {(x.ticker, x.action) for x in b.executed} == {("QLD", "BUY"), ("SHY", "SELL"), ("ERY", "SELL")}

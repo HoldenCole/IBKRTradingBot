@@ -1,4 +1,4 @@
-"""Playbook matrix v16 — locked allocation per (risk tier, quadrant).
+"""Playbook matrix v17 — locked allocation per (risk tier, quadrant).
 
 Design rules (PORTFOLIOS.md): MOD defines WHAT each regime owns; CONS
 dilutes with cash; AGG/VAGG escalate octane only. v3 changes (validated
@@ -111,6 +111,11 @@ it was traded. The 3x bonds stay. CONS is the only tier with a guard.
 v16 change (Moderate tier only, PORTFOLIOS.md entry 139, user decision):
 half of MOD's Stagflation bond sleeve is held in TMF instead of TLT, in a
 bond uptrend only (SHY otherwise, as before). MOD gets no daily guard.
+
+v17 change (Aggressive tier only, PORTFOLIOS.md entries 143-144, user
+decision): AGG gets half of the daily guard. In a Growth or Reflation month
+with the S&P 500 below its 200-day average, half of AGG moves to its
+Stagflation book. No cell changes. src/portfolio/daily_guard.py holds it.
 """
 
 from __future__ import annotations
@@ -121,7 +126,7 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v16"
+MATRIX_VERSION = "v17"
 
 # Global switch for the short book. OFF -> every short placeholder
 # resolves to its long fallback, restoring the v4 long-only cells.
