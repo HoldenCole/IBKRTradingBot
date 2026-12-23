@@ -2717,3 +2717,26 @@ User direction, expecting more Fed hikes. Pre-registered in `research/PREREGISTR
 | Both, only when bill rates are also rising | +23.6% / -41.9% | +26.7% / -33.6% |
 
 **Not adopted: none passes.** Since 2007 the rule changed nine months, and the book did better without it on average (+3.35% against +2.97%). With rates rising there are five past months in all: the rule helped in April 1994 (-3.2% against -4.4%) and October 2022 (-0.3% against -4.0%) and cost in November 2018, November 2022 (+7.7% against +11.9%) and January 2023 (+5.5% against +10.6%). Five months cannot settle it; they give no reason to change the book. This answers the bond half of the point left open in entry 140. The matrix stays at v16.
+
+## Cheaper fast-crash protection for AGG (2026-12-23, entry 143)
+
+User direction, after the full 200-day guard was removed for its cost in good years. Pre-registered in `research/PREREGISTRATION_143.md`; code `research/fast_crash.py` and `research/fast_crash_near.py`, outputs beside them. After 5 bp a side, traded at the close. Falls are AGG over the S&P 500's high to low in 1987, 1998, late 2018 and 2020.
+
+| | 1987-2006 | 2007-2026 | fast falls | worst year against AGG since 2007 |
+|---|---|---|---|---|
+| AGG now | +23.5% / -42% | +27.0% / -33% | -24, -41, -31, -22% | |
+| Full guard (removed) | +26.2% / -39% | +27.5% / -27% | -3, -18, -6, -19% | -20 points |
+| **Half out below the 200-day** | **+25.0% / -37%** | **+27.6% / -29%** | **-14, -30, -19, -21%** | **-10** |
+| 2x to 1x below the 200-day | +24.7% / -39% | +26.9% / -30% | -19, -32, -20, -22% | -7 |
+| Out if below and volatile | +27.2% / -36% | +27.4% / -38% | -3, -18, -9, -19% | -18 |
+| 10% month stop | +24.2% / -35% | +22.0% / -37% | -9, -18, -13, -19% | -47 |
+| 2x to 1x when volatile | +24.4% / -38% | +25.3% / -34% | -20, -34, -32, -22% | -22 |
+| Volatility target 30% | +17.6% / -42% | +23.1% / -26% | -25, -16, -16, -13% | -44 |
+
+**None passes all four marks.** Half out misses only the yearly mark (8 points), by 2 points at the close and 3 a session late. It still trails AGG in 10 of 20 modern years, by half as much as the full guard: 2023 -4, 2025 -4, 2026 -6 points. One session late it earns +26.5% since 2007, half a point under AGG.
+
+**2020 is not fixed by anything here.** It fell too fast: every rule still lost 13% to 22%.
+
+**Puts.** Real SPY quotes, 2008-2025, against AGG +26.8% / -33%. 10% below every month +25.7% / -34%; 15% below +26.0% / -34%; 5/15% spread +25.2% / -34%; 10% below only under the 200-day +26.5% / -34%. None reduced the worst fall. The 2018 fall spread over three months, so each new put started from a lower price. About a fifth of months had no usable quote.
+
+Nothing is adopted. The matrix stays at v16; half out is a user decision.

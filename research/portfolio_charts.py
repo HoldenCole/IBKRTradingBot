@@ -143,8 +143,30 @@ def old_chart(path):
               ("Past prices replayed, after trading costs, before tax. Most of these ETFs did not exist yet, so index and mutual fund", "prices stand in, and the 2x and 3x funds are calculated from them. S&P 500 is an index fund with dividends."))
 
 
+def half_chart(path):
+    """Entry 143: AGG now, with half sold below the 200-day average, and with the full sell rule."""
+    from research.fast_crash import FALLS, fall, load, sim
+    e = load(); m = "2007-2026"; opt = [("Full rule", "G", ORANGE), ("Sell half", "A", AQUA), ("Now", "", BLUE)]
+    R = {k: {n: sim(e[n], k) for n in e} for _, k, _ in opt}
+    fig, ax = plt.subplots(3, 1, figsize=(9, 12), height_ratios=[1.3, 1.1, 1]); fig.subplots_adjust(.075, .06, .80, .855, hspace=.36)
+    head(fig, "Aggressive: selling half when the S&P 500 is below its line", "Since 2007. " + "   ".join(f"{l}: {stats(R[k][m])['CAGR']:.1%} a year, worst fall {stats(R[k][m])['maxDD']:.0%}." for l, k, _ in opt[::-1][:2]))
+    S = lambda d: [(l, R[k][m].loc[d:], c, 2) for l, k, c in opt]
+    ends = [panel(ax[0], "$1 invested in January 2007", S("2007"), "log", [1, 3, 10, 30, 100]), panel(ax[1], "$1 invested in January 2023", S("2023"), "lin")]
+    bare(ax[2], "Aggressive in four fast falls of the S&P 500", "y"); ax[2].grid(False); ax[2].set_yticks([]); ax[2].spines["bottom"].set_visible(False); ax[2].set_ylim(-50, 0); ax[2].xaxis.tick_top()
+    for g, (a, b) in enumerate(FALLS):
+        for i, (l, k, c) in enumerate(opt[::-1]):
+            v = fall(R[k]["1987-2006" if a < "2007" else m], a, b) * 100; x = g + (i - 1) * .25; ax[2].bar(x, v, .22, color=c); ax[2].text(x, v - 1.5, f"{v:.0f}%", ha="center", va="top", fontsize=10.5)
+    ax[2].set_xticks(range(4), ["1987", "1998", "Late 2018", "2020"], color=INK); ax[2].tick_params(length=0)
+    h, l = ax[0].get_legend_handles_labels(); fig.legend(h[::-1], l[::-1], loc="upper left", bbox_to_anchor=(.066, .925), ncol=3, frameon=False, fontsize=11, handlelength=1.6)
+    fig.canvas.draw()
+    for a, q in zip(ax, ends): end_labels(a, q, lambda lab, y: f"{lab}  {usd(y.iloc[-1])}", .09)
+    fig.text(.075, .018, "To 21 December 2026. Past prices replayed, after trading costs, before tax. Every switch made at the close.", fontsize=9.5, color=MUTE); fig.savefig(path, dpi=200, facecolor="white"); plt.close(fig)
+    for lab, k, _ in opt: print(lab, " ".join(f"since {d} {(1 + R[k][m].loc[d:]).prod():.2f}" for d in ("2007", "2023")), "years", {y: round(v * 100) for y, v in ((1 + R[k][m]).groupby(R[k][m].index.year).prod() - 1).items()})
+
+
 if __name__ == "__main__":
     import sys
+    if "--half" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); half_chart(OUT / "aggressive_sell_half.png"); sys.exit()
     if "--old" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); old_chart(OUT / "four_portfolios_1987_2006.png"); sys.exit()
     if "--mod" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); mod_chart(OUT / "moderate_options.png"); sys.exit()
     off, on, spy = data(); OUT.mkdir(parents=True, exist_ok=True)
