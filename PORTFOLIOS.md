@@ -2499,3 +2499,26 @@ No trial met the written bar of a worst fall 5 points smaller in both eras. The 
 **Getting back in.** The best re-entry is the simple one: when the trigger clears, hold whatever book the month's regime calls for. Going back early, before the monthly regime turns, made the worst fall in 2007-2026 deeper for five of the six triggers (-34% to -55%).
 
 **On 21 December 2026** the trigger is out: SPY is just below its 200-day average. AGG's December book is QLD. Informational; the matrix is unchanged and any change is the user's decision.
+
+## A Conservative portfolio that avoids losses (2026-12-23, entry 132)
+
+User direction: use the sell trigger in the Conservative portfolio, which should avoid losses and make 7% to 10% a year. Aggressive and Very Aggressive care about gains and can take the drawdowns, so the entry 131 trigger is not taken further there. Pre-registered in `research/PREREGISTRATION_132.md`. Code: `research/cons_guard.py` and `cons_guard_followup.py`; output in `research/cons_guard_output.txt`.
+
+After 5 bp a side; worst year is a calendar year:
+
+| | 1987-2006 | worst year | 2007-2026 | worst year |
+|---|---|---|---|---|
+| CONS today | +10.0% / -17.3% | -7.8% | +9.2% / -10.2% | -2.1% |
+| with the 200-day trigger, to the defensive book | +10.9% / -10.8% | -5.5% | +8.9% / -10.2% | -2.9% |
+| with the indices rule, to the defensive book | +9.2% / -8.7% | -2.6% | +5.4% / -13.3% | -10.9% |
+| each holding on its own 200-day, monthly | +8.9% / -17.3% | -4.0% | +8.4% / -10.6% | -3.4% |
+| 80% CONS, 20% bills | +8.9% / -13.8% | -5.4% | +7.7% / -8.2% | -1.7% |
+| 60/40 | +10.3% / -25.2% | -7.3% | +8.2% / -31.4% | -16.7% |
+
+**CONS already meets the goal**: 7% to 10% a year in both eras, with two losing calendar years in each twenty. No trial passed the bar, because none cut the worst fall since 2007.
+
+**The 200-day trigger is crash cover for CONS.** It turned October 1987 from -17% to -4% and late 2018 from -9% to -4%, and did nothing for the eight-day fall of March 2020. It costs about 0.3 points a year since 2007 and roughly 3 more switches a year. Traded one session late it costs 1.2 points a year since 2007. It is a candidate, not adopted.
+
+**No daily rule removes losses.** Holding part of the account in bills is the only change that shrank the worst fall in both eras at a known price.
+
+Limits: the CONS playbook was designed on 2007-2026 data, 1987-2006 uses proxy funds, taxes are left out, and neither era contains a long rise in inflation like the 1970s.

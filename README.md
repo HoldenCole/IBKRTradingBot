@@ -283,6 +283,7 @@ Asked for as a separate account, judged on its own. Code: `research/swing/`, log
 | Smoothing, hysteresis, confirmation delays, slower cadences, faster checkpoints | Rejected. Every delay destroys the crash exit that pays for the system |
 | Intra-month crash brake and rebound accelerator | Rejected. The brake's benefit was a one-day look-ahead error, found and retracted |
 | Daily 200-day sell trigger on the main portfolio (entry 131) | Candidate, not adopted. Smaller worst fall in both eras for 19 of 21 settings; the extra return disappears in 2007-2026 when trades are made a day late |
+| Sell triggers on the Conservative tier (entry 132) | Not adopted. CONS already earns 9-10% a year with two losing years in twenty; the 200-day trigger adds crash cover for about 0.3 points a year but did not cut the worst fall since 2007 |
 | Volatility targeting, leverage timing, dynamic tiers, fragile-month de-levering | Rejected. The pattern flips between eras |
 | Early-warning signals: high-yield and CCC credit, VIX term structure, yen, BOJ balance sheet, financials, valuation | Rejected. Each one either flips sign between eras or points the wrong way |
 | Bottom signals | One adopted (breadth washout, v7). Breadth thrust, vol crest, Fed easing, credit turns rejected |

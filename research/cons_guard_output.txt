@@ -1,0 +1,62 @@
+=== 1987-2006 ===
+   CONS today                          +10.0% fall -17.3% worst 12m -14.7% worst yr  -7.8% (1994) losing yrs  14% mths  32% worst mth -14.1%  3.5/yr
+   60/40, reset daily                  +10.3% fall -25.2% worst 12m -17.9% worst yr  -7.3% (2002) losing yrs  19% mths  32% worst mth -10.7%
+   S&P 500 fund                        +11.0% fall -47.5% worst 12m -33.4% worst yr -22.2% (2002) losing yrs  24% mths  35% worst mth -21.7%
+   bills                                +4.6%
+   T1 below 200-day, to bills          +10.9% fall -10.8% worst 12m -10.4% worst yr  -5.5% (1994) losing yrs  14% mths  31% worst mth -5.8%  7.8/yr | control fall -17.3%
+   T2 below 200-day, to defensive      +10.9% fall -10.8% worst 12m -10.4% worst yr  -5.5% (1994) losing yrs  14% mths  31% worst mth -5.6%  7.7/yr | control fall -17.3%
+   T3 indices rule, to bills            +8.4% fall -9.3% worst 12m  -6.0% worst yr  -1.6% (1994) losing yrs  19% mths  30% worst mth -4.4% 17.1/yr | control fall -12.0%
+   T4 indices rule, to defensive        +9.2% fall -8.7% worst 12m  -6.4% worst yr  -2.6% (2004) losing yrs  19% mths  30% worst mth -4.9% 17.3/yr | control fall -14.7%
+   T5 50 below 200, to bills            +9.7% fall -17.3% worst 12m -14.7% worst yr  -7.7% (1994) losing yrs  14% mths  30% worst mth -14.1%  3.7/yr | control fall -16.5%
+   T6 50 below 200, to defensive        +9.9% fall -17.3% worst 12m -14.7% worst yr  -7.7% (1994) losing yrs  14% mths  30% worst mth -14.1%  3.6/yr | control fall -17.0%
+   A1 each on its own 200-day, daily    +8.9% fall -11.8% worst 12m  -6.5% worst yr  -4.2% (1992) losing yrs  19% mths  35% worst mth -6.9% 24.3/yr | control fall -13.8%
+   A2 each on its own 200-day, monthly  +8.9% fall -17.3% worst 12m -12.1% worst yr  -4.0% (1994) losing yrs  14% mths  31% worst mth -14.1%  5.7/yr | control fall -13.7%
+=== 2007-2026 ===
+   CONS today                           +9.2% fall -10.2% worst 12m  -6.3% worst yr  -2.1% (2015) losing yrs  10% mths  34% worst mth -6.1%  5.3/yr
+   60/40, reset daily                   +8.2% fall -31.4% worst 12m -27.1% worst yr -16.7% (2008) losing yrs  15% mths  33% worst mth -9.8%
+   S&P 500 fund                        +10.6% fall -55.2% worst 12m -47.4% worst yr -36.8% (2008) losing yrs  15% mths  34% worst mth -16.5%
+   bills                                +1.6%
+   T1 below 200-day, to bills           +8.3% fall -10.9% worst 12m  -5.8% worst yr  -2.8% (2015) losing yrs  10% mths  36% worst mth -6.6%  8.6/yr | control fall -9.0%
+   T2 below 200-day, to defensive       +8.9% fall -10.2% worst 12m  -5.5% worst yr  -2.9% (2015) losing yrs   5% mths  34% worst mth -6.5%  8.3/yr | control fall -9.9%
+   T3 indices rule, to bills            +4.3% fall -14.8% worst 12m -12.0% worst yr -11.1% (2015) losing yrs  20% mths  42% worst mth -6.0% 18.3/yr | control fall -3.7%
+   T4 indices rule, to defensive        +5.4% fall -13.3% worst 12m -11.7% worst yr -10.9% (2015) losing yrs  20% mths  39% worst mth -6.0% 18.6/yr | control fall -5.3%
+   T5 50 below 200, to bills            +8.7% fall -10.2% worst 12m  -5.2% worst yr  -1.4% (2018) losing yrs  10% mths  37% worst mth -6.1%  5.8/yr | control fall -9.6%
+   T6 50 below 200, to defensive        +9.0% fall -10.2% worst 12m  -5.5% worst yr  -0.8% (2018) losing yrs  10% mths  35% worst mth -6.1%  5.6/yr | control fall -10.0%
+   A1 each on its own 200-day, daily    +7.3% fall -10.0% worst 12m  -9.0% worst yr  -7.9% (2015) losing yrs  15% mths  36% worst mth -5.5% 27.5/yr | control fall -7.8%
+   A2 each on its own 200-day, monthly  +8.4% fall -10.6% worst 12m  -8.1% worst yr  -3.4% (2018) losing yrs  20% mths  34% worst mth -5.5%  6.7/yr | control fall -9.2%
+
+=== Verdicts ===
+   T1 below 200-day, to bills: no (2007-2026: fall not a quarter smaller, no better than holding less)
+   T2 below 200-day, to defensive: no (2007-2026: fall not a quarter smaller, no better than holding less)
+   T3 indices rule, to bills: no (2007-2026: return under 7%, fall not a quarter smaller, worse 12 months, no better than holding less)
+   T4 indices rule, to defensive: no (2007-2026: return under 7%, fall not a quarter smaller, worse 12 months, no better than holding less)
+   T5 50 below 200, to bills: no (1987-2006: fall not a quarter smaller, no better than holding less; 2007-2026: fall not a quarter smaller, no better than holding less)
+   T6 50 below 200, to defensive: no (1987-2006: fall not a quarter smaller, no better than holding less; 2007-2026: fall not a quarter smaller, no better than holding less)
+   A1 each on its own 200-day, daily: no (2007-2026: fall not a quarter smaller, worse 12 months, no better than holding less)
+   A2 each on its own 200-day, monthly: no (1987-2006: fall not a quarter smaller, no better than holding less; 2007-2026: fall not a quarter smaller, worse 12 months, no better than holding less)
+
+CONS books: G {'SPY': 0.4, 'IEF': 0.4, 'GLD': 0.2}; R {'SPY': 0.21, 'XLE': 0.2205, 'GLD': 0.1103, 'DBC': 0.1593, 'SHY': 0.3}; S {'SHY': 1.0}; D {'TLT': 0.4, 'SHY': 0.25, 'GLD': 0.25, 'SPY': 0.1}
+
+=== Added after the results: follow-up ===
+1. CONS's five worst falls, and the same dates with T2
+   1987-2006: 1987-08-04 to 1987-10-26 -17.3% / -3.5%; 1994-02-03 to 1995-01-31 -13.0% / -10.8%; 1998-04-23 to 1998-08-31 -12.4% / -8.5%; 2006-05-11 to 2006-06-13 -11.4% / -6.7%; 1997-10-13 to 1997-12-11 -10.2% / -10.2%
+      T2's own five worst: 1994-02-03 -10.8%; 1997-10-13 -10.2%; 1998-04-23 -9.1%; 2006-05-11 -9.1%; 2005-03-09 -9.0%
+   2007-2026: 2020-03-10 to 2020-03-18 -10.2% / -10.2%; 2018-10-04 to 2018-12-24 -9.0% / -3.9%; 2022-04-19 to 2022-10-24 -8.9% / -5.5%; 2012-02-29 to 2012-06-04 -8.7% / -8.7%; 2008-12-31 to 2009-06-10 -8.6% / -8.6%
+      T2's own five worst: 2020-03-10 -10.2%; 2010-04-26 -9.4%; 2012-02-29 -8.7%; 2008-12-31 -8.6%; 2026-03-03 -8.2%
+   1988-2006 only: CONS +10.3% fall -13.0% worst 12m -12.6% worst yr  -7.8% (1994) losing yrs  15% mths  32% worst mth -8.3%
+                   T2   +10.5% fall -10.8% worst 12m -10.4% worst yr  -5.5% (1994) losing yrs  15% mths  31% worst mth -5.6%
+2. T2 one session later, and other lengths: CAGR / worst fall
+   one session later +9.9% / -15.3% | +8.0% / -10.2%
+   150-day           +10.5% / -11.8% | +8.3% / -11.7%
+   175-day           +10.4% / -12.9% | +8.7% / -10.3%
+   225-day           +10.7% / -11.5% | +8.6% / -10.2%
+   250-day           +10.3% / -12.2% | +8.7% / -10.2%
+3. CONS with part of the money in bills
+   100% CONS: +10.0% fall -17.3% worst 12m -14.7% worst yr  -7.8% (1994) losing yrs  14% mths  32% worst mth -14.1% |  +9.2% fall -10.2% worst 12m  -6.3% worst yr  -2.1% (2015) losing yrs  10% mths  34% worst mth -6.1%
+   90% CONS:  +9.5% fall -15.5% worst 12m -12.7% worst yr  -6.6% (1994) losing yrs  14% mths  32% worst mth -12.7% |  +8.4% fall -9.2% worst 12m  -5.6% worst yr  -1.9% (2015) losing yrs  10% mths  34% worst mth -5.5%
+   80% CONS:  +8.9% fall -13.8% worst 12m -10.8% worst yr  -5.4% (1994) losing yrs  10% mths  30% worst mth -11.3% |  +7.7% fall -8.2% worst 12m  -5.0% worst yr  -1.7% (2015) losing yrs  10% mths  34% worst mth -4.9%
+   70% CONS:  +8.4% fall -12.1% worst 12m  -8.7% worst yr  -4.3% (1994) losing yrs  10% mths  29% worst mth -9.8% |  +6.9% fall -7.2% worst 12m  -4.4% worst yr  -1.4% (2015) losing yrs  10% mths  33% worst mth -4.3%
+4. Losing calendar years, CONS then T2
+   1987-2006: 1992 -2.1% / -4.1%, 1994 -7.8% / -5.5%, 2007 -0.1% / -0.1%
+   2007-2026: 2015 -2.1% / -2.9%, 2018 -2.1% / +0.5%
+5. Three-month bill yield now: 4.3 %
