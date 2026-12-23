@@ -2330,3 +2330,26 @@ Added after the results, fills:
 | close / next open | +2.61% | +23.5% |
 
 **Reading.** The broad market's dip is a better signal for SOXL than SOXL's own chart, because chip dips on their own often keep going. Nothing tried improves on it. What matters most in practice is buying at the close on the signal day; waiting for the next open gives up about half the return. The sale can wait. No rule change. The next step is execution: trigger prices before the close.
+
+## One-day options on the mean-reversion setups (2026-12-23, entry 126)
+
+User direction: zero-day or one-day options, only on the big mean-reversion setups, not a flat selling program. Pre-registered in `research/swing/PREREGISTRATION_126.md`. Code: `research/swing/study_1dte.py` and `one_day_options_lead.py`; output in `research/swing/one_day_options_output.txt`. Prices are real closing bids and asks from a free archive (SPY 2008-2025, QQQ 2011-2025; research use, original source undocumented, checksums verified). The archive sits in `research/cache/options_eod/`, which is not committed.
+
+Mean return on money at risk, after spread and fees:
+
+| setup | next-day ATM call | next-day 1% OTM call | next-day put credit spread | 2-5 session ATM call | 3x ETF, 2-5 sessions |
+|---|---|---|---|---|---|
+| swing dip (live rule) | -6.9% | -22.4% | +3.6% | +2.4% | +0.4% |
+| close 1%+ below the band | +19.8% (28 dates) | +19.1% (28) | +6.2% (28) | **+40.6%, t 2.3** | +5.1% |
+| 3-day drop of 5%+ | +5.4% | +6.9% | +7.8% | +13.6% | +3.6% |
+| 5-day drop of 2+ sigma | -1.0% | -12.0% | +6.0% | +11.5% | +1.5% |
+
+**0 of 32 pass.** One lead, which fails the correction for 32 tries (p 0.32).
+
+**Why.** Option sellers see the same setup. A next-day at-the-money call costs 1.13 times what normal volatility implies on an average day, and 1.62 to 1.87 times at these setups.
+
+**The lead.** 56 dates in 18 years. 23% of the trades lost 90% or more. Without the best five trades the mean falls to +14% (t 1.0). At 25% of the account a trade it turned $30,850 of deposits into $113,268 through a 97% fall. The 3x ETF on the same dates made $86,037 with a 23% fall: +5.1% a trade, 75% won, worst -18%, t 3.4.
+
+**Single stocks.** With no price history to test, the check was how much a next-day call could cost and still break even: 1.43 to 1.53 times normal volatility, below the 1.62 to 1.87 charged on SPY and QQQ at the same setups. NVDA (1.66 to 2.01) and AAPL (1.49 to 1.73) were highest, chosen with hindsight.
+
+**Reading.** The bounce is real, but one-day options charge for it in advance. A 3x fund is the better vehicle. The deep band break is the strongest setup here and is worth its own test at larger size in the 3x funds. Same-day trades remain untested, because they need paid intraday quotes.
