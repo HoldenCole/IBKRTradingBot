@@ -82,7 +82,7 @@ months hide violent equity rebounds, because the classifier lags the low.
 ### The four risk tiers
 
 MOD defines what each regime owns. CONS dilutes it with cash. AGG and VAGG add leverage, nothing else.
-MOD's one leveraged holding is 3x bonds, 25% in Stagflation when bonds are in an uptrend (v16).
+MOD's one leveraged long holding is 3x bonds, 25% in Stagflation when bonds are in an uptrend (v16).
 The ladder is monotonic: more risk, more return, in almost every regime and era.
 
 ### The matrix, version 16 (`src/portfolio/matrix.py`)
