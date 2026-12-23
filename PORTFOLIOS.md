@@ -2853,3 +2853,24 @@ User question. Descriptive; Fidelity sector funds with dividends (the Nasdaq-100
 - Reflation: energy +15% and +17%, the Nasdaq-100 +12% and +8%. Stagflation: almost everything fell after 2007. Deflation: gold miners +55% and +69%, the Nasdaq-100 -7% and +48%.
 - Held all the time, 2000-2012: gold miners +12.8%, energy +9.8%, S&P 500 +1.6%, Nasdaq-100 -2.5% a year. The case for the Nasdaq rests on the regime switch.
 - Chips beat the Nasdaq-100 in Growth by 2 and 5 points with deeper worst months (-20% and -18% against -17% and -9%); rejected in August for concentration and because both eras contain a tech boom.
+
+## Splitting tech from the rest of the market (2026-12-23, entry 152)
+
+User direction: tell AI breaking apart from growth holding. Pre-registered in `research/PREREGISTRATION_152.md`; code `research/french.py` (data), `research/tech_split.py`, `research/tech_split_cases.py`, outputs beside them. Tech (business equipment) is 43% of the US market in October 2026, against 21% in 2016 and 16% in 2006.
+
+AGG, at the close, CAGR / maximum drawdown:
+
+| | 1987-2006 | 2007-2026 |
+|---|---|---|
+| Now | +24.3% / -38% | +27.4% / -29% |
+| T1 tech broken: ex-tech at 2x | +22.8% / -36% | +27.5% / -29% |
+| T2 tech lagging: ex-tech at 2x | +20.1% / -36% | +24.5% / -29% |
+| T3 ex-tech can keep growth on | +22.2% / -39% | +27.1% / -29% |
+| T4 T1 checked daily | +22.8% / -37% | +27.6% / -29% |
+| T5 tech broken: safety | +23.5% / -36% | +29.7% / -29% |
+
+- **None passes in AGG, MOD or VAGG.** T1's cost before 2007 is mostly 1998 (-38 points), when tech looked broken in August and then led the rebound. The Nasdaq-100 there excludes dividends, which favours the swap, and it still lost.
+- **Tech is rarely broken while the S&P 500 is not:** 22 of 184 Growth or Reflation months, then 8 of 191.
+- **T5 is a lead only.** Its gain comes from December 2018 and 2022. It lost before 2007 and in 1927-1986 (+9.2% against +9.8% for the market switch).
+- **When tech drags the S&P 500 under its line and the rest is still up,** the present switch did best: 16 months, AGG +2.7% on average, ex-tech 1x +0.8%, ex-tech 2x +1.1%, Nasdaq 2x -3.4%. AGG beat ex-tech at 2x in 10. Ten of the 16 fall in 2000-2002, and the last, April 2026, went the other way (AGG +0.5%, Nasdaq 2x +33%).
+- **23 December 2026, against the 10-month average:** ex-tech +1.4%, RSP +2.8%, SPY -0.2%, QQQ -1.4%, SMH -11.7%.
