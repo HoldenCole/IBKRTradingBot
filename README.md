@@ -136,6 +136,14 @@ and +15.8% / −19.2%, VAGG +38.0% / −42.5% and +30.7% / −56.9%, AGG +28.9% 
 (v19) AGG made +27.4% and +24.3%; that gap is not statistically significant, so expect about the same return with
 less riding on one line, not 1.5 points more.
 
+**The month end was a lucky day (entry 158).** Deciding the month on any of 18 other trading days, AGG made +21.5% to +27.0%
+a year in 2007-2026, +24.6% on average, with a worst fall of 30% to 47%, mostly around 45% in March 2020. The month end gave +29.0% / −29%, the best of
+all 19. A fair expectation for AGG before tax is about +24% to +25% a year with a fall of about 45%, and less again for the bias described below.
+
+**Tax (entry 157).** At 24% income and 15% long-term rates AGG gives up about 5 points a year, MOD about 3 and VAGG 5 to 6.
+On an average decision day AGG kept +18.7% (2007-2026) and +19.4% (1987-2006), against +14.8% and +11.8% for QQQ held throughout.
+In a tax-free account nothing is lost.
+
 **Read these honestly.** The cell contents were designed after seeing the modern sample, so tier-level numbers
 are upward-biased. What has been validated out of sample, on 1987-2006, is the framework: the switch and the
 cell structure deliver index-like returns at roughly a third of the drawdown. Backtests ignore taxes and costs.

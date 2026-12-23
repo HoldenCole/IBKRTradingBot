@@ -2962,3 +2962,34 @@ User direction. Pre-registered in `research/PREREGISTRATION_156.md`; code `resea
 | 2x monthly bet, a third at 20, 25 and 30% | +11.1% / -42% | +15.0% / -46% | +11.6% / -35% |
 
 **Nothing passes.** The swing lead of entry 154 was measured without the live regime gate. With the gate on, sizing by depth loses to the same plan simply traded smaller in 2007-16, and on other ETFs the deepest dips beat the shallowest in 13 of 20 funds, one short of the mark, with 2007-16 the wrong way round (-0.33% a trade against +0.47%). Steps help where the choice of one slow line is arbitrary (the monthly rules), not where each trade already has its own entry and exit. The live swing plan and the SOXL paper strategy stay as they are.
+
+## Taxes, and the day the month is decided (2026-12-23, entries 157 and 158)
+
+User direction. Pre-registered in `research/PREREGISTRATION_157.md`; code `research/taxes.py`, `research/timing.py`, `research/timing_followup.py`, `research/tax_days.py`, outputs beside them. Matrix v20 with its daily rule.
+
+**158, decision day.** AGG, CAGR / maximum drawdown:
+
+| Month decided | 1987-2006 | 2007-2026 |
+|---|---|---|
+| At the month end (now) | +25.4% / -39% | +29.0% / -29% |
+| Average of all 19 days tested | +24.3% | +24.8% |
+| Range of the 19 days | +21.2% to +26.1%, -46% to -36% | +21.5% to +29.0%, -47% to -29% |
+| Four quarters, 0 / 5 / 10 / 15 days after | +24.2% / -36% | +26.4% / -35% |
+| A fifth on each of the last five days | +25.2% / -42% | +25.4% / -37% |
+| Two halves, 0 and 10 days after | +23.5% / -40% | +27.9% / -34% |
+
+None passes against the month end, but the month end is itself the best of 19 dates since 2007, and first for MOD and VAGG too. Most of its lead is 2020 (+74% against +27% on the average other day, because the 28 February close had already turned the dials down) and 2011 (+53% against +26%). Splits earn 0.0 to 0.5 points more than the average of their own days, with falls between the extremes. They do not add return; they remove the luck of one date, good or bad.
+
+Follow-up on 16 days: v20 beats v19 for AGG on 11 (average +0.6 points) in 1987-2006 and 7 (average -0.2) in 2007-2026. The gain shown when v20 was adopted was mostly the month-end date. The daily 200-day rule made the worst fall shallower on 16 and 14 of 16 days, by 4.1 and 4.7 points, with return 0.4 and 0.2 points higher: it does not depend on the date.
+
+**157, tax.** Kept a year after selling everything at the end, main case (24% income, 15% long-term, no state tax), decided at the month end:
+
+| | 1987-2006 before, after | 2007-2026 before, after | Average other day 2007-2026, after |
+|---|---|---|---|
+| AGG | +25.0%, +20.1% | +27.9%, +22.8% | +18.7% |
+| MOD | +15.8%, +12.5% | +15.0%, +12.0% | +10.1% |
+| VAGG | +29.7%, +25.1% | +36.3%, +30.5% | +25.0% |
+| QQQ held | +12.6%, +11.8% | +15.7%, +14.8% | |
+| SPY held | +11.0%, +10.1% | +10.6%, +9.6% | |
+
+Before-tax figures are lower than the official ones because this account lets holdings drift inside a month, as a real one does. The simulator matches the engine within 0.1 points when it trades daily, and hand-worked cases for a long hold, a wash sale and a short-term gain exactly. The $3,000 a year of losses allowed against income is left out.
