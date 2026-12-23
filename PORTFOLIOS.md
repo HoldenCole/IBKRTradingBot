@@ -3003,3 +3003,29 @@ Prices run to 23 December, stay flat to the month end, then follow the daily mov
 - With the rules, AGG from January falls 20 to 26% on average, against 28 to 59% if the same portfolio is left alone and 29 to 83% for QQQ. From 100% QLD it falls 26 to 65%; in 1987 and 2000 that is more than its worst backtested fall of 39%, because the real portfolio was not in 100% QLD at those peaks.
 - After 2008 and 2000 it ends far ahead of QQQ, because it is out of stocks for most of the decline. After 1987 from 100% QLD it does not: it sells after the one-day crash and misses the recovery.
 - The rules watch the S&P 500, the holding is the Nasdaq-100. In spring 2000 the two parted.
+
+## The daily rule on the Nasdaq (2026-12-23, entry 160)
+
+User direction, after entry 159 showed the S&P 500 rule reacting late in the 2000 replay. Pre-registered in `research/PREREGISTRATION_160.md`. Code `research/nasdaq_guard.py`, output `research/nasdaq_guard_output.txt`. AGG, average of eight decision days, CAGR / worst fall / Sortino:
+
+| What sets it off | 1987-2006 | 2007-2026 | Same amount moved, S&P 500 only |
+|---|---|---|---|
+| S&P 500 (now) | +24.2% / -40% / 1.16 | +25.2% / -40% / 1.37 | |
+| Either index | +24.3% / -39% / 1.18 | +24.9% / -39% / 1.35 | 1.18, 1.38 |
+| Nasdaq-100 only | +24.0% / -41% / 1.14 | +24.6% / -42% / 1.30 | 1.17, 1.36 |
+| Half for each | +24.1% / -40% / 1.15 | +25.0% / -41% / 1.34 | 1.17, 1.36 |
+| A full share for each | +24.3% / -36% / 1.19 | +24.8% / -39% / 1.39 | 1.21, 1.43 |
+
+None passes. The two indexes agree on most days, and since 2007 the Nasdaq's extra signals were mostly false. It would have helped in 2000 (replay from 100% QLD -65% to -55%), the crash the idea came from.
+
+**Follow-up, not pre-registered.** The controls moved more on the S&P 500 signal and did better, so the share was varied. AGG, same eight days:
+
+| Share moved | 1987-2006 | 2007-2026 | Replays, January / from 100% QLD |
+|---|---|---|---|
+| 0% | +23.8% / -44% / 1.10 | +24.9% / -44% / 1.24 | -26% / -45% |
+| 25% (now) | +24.2% / -40% / 1.16 | +25.2% / -40% / 1.37 | -23% / -43% |
+| 50% | +24.5% / -37% / 1.21 | +25.3% / -37% / 1.44 | -22% / -41% |
+| 75% | +24.7% / -37% / 1.23 | +25.2% / -36% / 1.43 | -20% / -39% |
+| 100% | +24.9% / -38% / 1.23 | +24.8% / -37% / 1.36 | -19% / -37% |
+
+50% has a shallower average fall in all four decades, and 38 to 75% is flat, so the exact number is not doing the work. Traded one session late the falls still improve but the return does not. From 100% QLD the 2000 replay gets 2 points worse, because of false starts. It was found by looking at a control and 25% was chosen by the user to limit lag, so it is offered, not adopted. VAGG shows the same shape.

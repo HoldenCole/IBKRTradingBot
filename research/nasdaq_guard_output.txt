@@ -90,3 +90,86 @@ MOD, after a rally: average worst fall over four start dates, then value at the 
   Nasdaq-100 only         1987 -16%  2000 -20%  2008 -14%  2020 -11%  2022 -16%   average -15.3%   ends -10% +37% +25% +28% +7%   average +17%
   half for each           1987 -16%  2000 -26%  2008 -13%  2020 -11%  2022 -17%   average -16.7%   ends -9% +29% +24% +27% +6%   average +15%
   a full share for each   1987 -10%  2000 -26%  2008 -12%  2020 -11%  2022 -18%   average -15.2%   ends -2% +28% +25% +36% +6%   average +19%
+
+FOLLOW-UP: a bigger share for the present rule (MOD above 2 times is over its whole part; ignore)
+1987-2006 AGG fast method against the usual one: largest gap 0e+00, blank days 0
+1987-2006 MOD fast method against the usual one: largest gap 0e+00, blank days 0
+1987-2006 VAGG fast method against the usual one: largest gap 0e+00, blank days 0
+2007-2026 AGG fast method against the usual one: largest gap 0e+00, blank days 20
+2007-2026 MOD fast method against the usual one: largest gap 0e+00, blank days 20
+2007-2026 VAGG fast method against the usual one: largest gap 0e+00, blank days 20
+
+AGG: share moved out below the S&P 500's 200-day average; average of eight decision days, 1987-2006 | 2007-2026
+    0%  +23.8% / -44% / 1.10 | +24.9% / -44% / 1.24   late +23.8% / -44% / 1.10 | +24.9% / -44% / 1.24   month end +24.6% / -43% / 1.13 | +29.0% / -31% / 1.57   better than now on, return [0, 3], fall [0, 1]
+   25%  +24.2% / -40% / 1.16 | +25.2% / -40% / 1.37   late +23.9% / -41% / 1.15 | +24.9% / -38% / 1.35   month end +25.4% / -39% / 1.22 | +29.0% / -29% / 1.63   better than now on, return [0, 0], fall [0, 0]
+   38%  +24.3% / -38% / 1.19 | +25.3% / -38% / 1.41   late +23.9% / -39% / 1.16 | +24.8% / -36% / 1.38   month end +25.7% / -38% / 1.25 | +29.0% / -29% / 1.65   better than now on, return [8, 4], fall [8, 6]
+   50%  +24.5% / -37% / 1.21 | +25.3% / -37% / 1.44   late +23.9% / -37% / 1.17 | +24.7% / -35% / 1.40   month end +26.1% / -36% / 1.28 | +28.9% / -29% / 1.66   better than now on, return [7, 4], fall [8, 6]
+   75%  +24.7% / -37% / 1.23 | +25.2% / -36% / 1.43   late +23.8% / -36% / 1.18 | +24.3% / -33% / 1.37   month end +26.6% / -36% / 1.32 | +28.7% / -28% / 1.64   better than now on, return [6, 4], fall [6, 6]
+  100%  +24.9% / -38% / 1.23 | +24.8% / -37% / 1.36   late +23.7% / -35% / 1.17 | +23.6% / -34% / 1.29   month end +27.2% / -37% / 1.35 | +28.4% / -27% / 1.60   better than now on, return [6, 4], fall [5, 6]
+
+MOD: share moved out below the S&P 500's 200-day average; average of eight decision days, 1987-2006 | 2007-2026
+    0%  +14.5% / -26% / 1.50 | +13.7% / -18% / 1.48   late +14.5% / -26% / 1.50 | +13.7% / -18% / 1.48   month end +15.0% / -24% / 1.53 | +15.6% / -12% / 1.76   better than now on, return [0, 4], fall [0, 2]
+   50%  +15.0% / -19% / 1.73 | +13.6% / -15% / 1.59   late +14.4% / -20% / 1.65 | +13.3% / -14% / 1.54   month end +15.8% / -19% / 1.82 | +15.2% / -13% / 1.77   better than now on, return [0, 0], fall [0, 0]
+   75%  +15.3% / -19% / 1.78 | +13.5% / -15% / 1.55   late +14.4% / -20% / 1.66 | +13.0% / -14% / 1.49   month end +16.2% / -19% / 1.88 | +15.0% / -14% / 1.73   better than now on, return [8, 3], fall [4, 4]
+  100%  +15.5% / -18% / 1.80 | +13.4% / -16% / 1.47   late +14.3% / -21% / 1.65 | +12.7% / -15% / 1.39   month end +16.6% / -19% / 1.92 | +14.8% / -15% / 1.67   better than now on, return [8, 3], fall [4, 0]
+
+VAGG: share moved out below the S&P 500's 200-day average; average of eight decision days, 1987-2006 | 2007-2026
+    0%  +28.3% / -63% / 0.86 | +32.0% / -60% / 1.07   late +28.3% / -63% / 0.86 | +32.0% / -60% / 1.07   month end +30.1% / -60% / 0.91 | +37.9% / -46% / 1.38   better than now on, return [0, 2], fall [0, 1]
+   15%  +28.6% / -60% / 0.89 | +32.7% / -56% / 1.15   late +28.5% / -60% / 0.89 | +32.4% / -56% / 1.14   month end +30.6% / -57% / 0.95 | +38.1% / -43% / 1.43   better than now on, return [0, 0], fall [0, 0]
+   22%  +28.7% / -58% / 0.90 | +32.9% / -55% / 1.19   late +28.6% / -59% / 0.90 | +32.5% / -54% / 1.17   month end +30.8% / -55% / 0.96 | +38.1% / -42% / 1.45   better than now on, return [7, 6], fall [8, 7]
+   30%  +28.8% / -56% / 0.91 | +33.1% / -53% / 1.22   late +28.7% / -57% / 0.91 | +32.6% / -52% / 1.20   month end +31.0% / -54% / 0.98 | +38.1% / -42% / 1.46   better than now on, return [7, 6], fall [8, 7]
+   45%  +29.0% / -54% / 0.93 | +33.3% / -52% / 1.27   late +28.7% / -55% / 0.92 | +32.6% / -49% / 1.24   month end +31.3% / -51% / 1.01 | +38.1% / -41% / 1.48   better than now on, return [7, 6], fall [8, 7]
+   60%  +29.0% / -52% / 0.94 | +33.4% / -50% / 1.29   late +28.7% / -52% / 0.93 | +32.4% / -46% / 1.25   month end +31.5% / -51% / 1.02 | +38.0% / -41% / 1.49   better than now on, return [6, 4], fall [8, 7]
+  AGG 1987-1996: 0% +13.2% / -44%  25% +13.7% / -40%  38% +13.9% / -38%  50% +14.1% / -37%  75% +14.5% / -37%  100% +14.7% / -37%
+  AGG 1997-2006: 0% +35.0% / -38%  25% +35.4% / -35%  38% +35.5% / -34%  50% +35.6% / -33%  75% +35.7% / -33%  100% +35.7% / -33%
+  AGG 2007-2016: 0% +23.5% / -33%  25% +23.6% / -29%  38% +23.7% / -28%  50% +23.6% / -28%  75% +23.4% / -27%  100% +23.0% / -29%
+  AGG 2017-2026: 0% +26.3% / -44%  25% +26.9% / -40%  38% +27.0% / -38%  50% +27.1% / -37%  75% +27.1% / -36%  100% +26.7% / -37%
+prices to 2026-12-23 SPY 734.44 S&P 500 7378.44
+
+AGG, January portfolio: average worst fall over four start dates, then value at the end
+  1 times the share       1987 -26%  2000 -26%  2008 -20%  2020 -22%  2022 -24%   average -23.4%   ends -19% +84% +82% +61% +25%   average +47%
+  0 times the share       1987 -27%  2000 -31%  2008 -20%  2020 -27%  2022 -26%   average -26.2%   ends -19% +70% +85% +50% +24%   average +42%
+  1.5 times the share     1987 -26%  2000 -22%  2008 -20%  2020 -21%  2022 -23%   average -22.4%   ends -19% +91% +80% +67% +26%   average +49%
+  2 times the share       1987 -26%  2000 -19%  2008 -20%  2020 -21%  2022 -22%   average -21.5%   ends -18% +99% +78% +73% +26%   average +52%
+  3 times the share       1987 -25%  2000 -13%  2008 -20%  2020 -21%  2022 -20%   average -19.9%   ends -18% +114% +75% +86% +28%   average +57%
+  4 times the share       1987 -25%  2000 -13%  2008 -20%  2020 -21%  2022 -18%   average -19.3%   ends -17% +129% +71% +99% +29%   average +62%
+
+AGG, after a rally: average worst fall over four start dates, then value at the end
+  1 times the share       1987 -48%  2000 -65%  2008 -26%  2020 -38%  2022 -36%   average -42.6%   ends -42% -4% +49% +29% +16%   average +10%
+  0 times the share       1987 -55%  2000 -62%  2008 -27%  2020 -44%  2022 -37%   average -45.2%   ends -49% +4% +49% +17% +18%   average +8%
+  1.5 times the share     1987 -45%  2000 -66%  2008 -26%  2020 -35%  2022 -37%   average -41.6%   ends -38% -7% +48% +34% +15%   average +10%
+  2 times the share       1987 -41%  2000 -67%  2008 -25%  2020 -32%  2022 -37%   average -40.6%   ends -35% -11% +48% +40% +14%   average +11%
+  3 times the share       1987 -34%  2000 -70%  2008 -25%  2020 -27%  2022 -37%   average -38.7%   ends -27% -18% +47% +51% +12%   average +13%
+  4 times the share       1987 -28%  2000 -73%  2008 -24%  2020 -23%  2022 -38%   average -37.4%   ends -19% -26% +46% +61% +10%   average +14%
+
+VAGG, January portfolio: average worst fall over four start dates, then value at the end
+  1 times the share       1987 -39%  2000 -40%  2008 -24%  2020 -35%  2022 -34%   average -34.4%   ends -29% +64% +107% +69% +35%   average +49%
+  0 times the share       1987 -39%  2000 -45%  2008 -24%  2020 -39%  2022 -37%   average -36.6%   ends -29% +50% +111% +58% +33%   average +45%
+  1.5 times the share     1987 -38%  2000 -38%  2008 -24%  2020 -33%  2022 -33%   average -33.3%   ends -29% +70% +106% +75% +35%   average +51%
+  2 times the share       1987 -38%  2000 -36%  2008 -24%  2020 -31%  2022 -32%   average -32.3%   ends -28% +78% +104% +80% +36%   average +54%
+  3 times the share       1987 -38%  2000 -31%  2008 -24%  2020 -31%  2022 -30%   average -30.6%   ends -28% +92% +101% +92% +37%   average +59%
+  4 times the share       1987 -37%  2000 -25%  2008 -24%  2020 -31%  2022 -28%   average -29.1%   ends -28% +108% +97% +104% +38%   average +64%
+
+VAGG, after a rally: average worst fall over four start dates, then value at the end
+  1 times the share       1987 -69%  2000 -81%  2008 -38%  2020 -55%  2022 -55%   average -59.4%   ends -63% -40% +48% +21% +5%   average -6%
+  0 times the share       1987 -73%  2000 -80%  2008 -39%  2020 -60%  2022 -55%   average -61.3%   ends -67% -37% +48% +11% +6%   average -8%
+  1.5 times the share     1987 -67%  2000 -81%  2008 -38%  2020 -53%  2022 -55%   average -58.5%   ends -60% -42% +48% +25% +5%   average -5%
+  2 times the share       1987 -64%  2000 -82%  2008 -37%  2020 -51%  2022 -54%   average -57.7%   ends -58% -43% +47% +30% +5%   average -4%
+  3 times the share       1987 -60%  2000 -83%  2008 -36%  2020 -47%  2022 -54%   average -56.0%   ends -53% -47% +47% +41% +4%   average -2%
+  4 times the share       1987 -55%  2000 -84%  2008 -35%  2020 -43%  2022 -54%   average -54.3%   ends -48% -50% +47% +51% +3%   average +0%
+
+MOD, January portfolio: average worst fall over four start dates, then value at the end
+  1 times the share       1987 -14%  2000  -7%  2008 -10%  2020  -9%  2022 -13%   average -10.6%   ends -7% +61% +36% +35% +6%   average +26%
+  0 times the share       1987 -14%  2000 -11%  2008 -10%  2020 -10%  2022 -15%   average -12.0%   ends -7% +53% +38% +28% +5%   average +23%
+  1.5 times the share     1987 -13%  2000  -7%  2008 -10%  2020  -9%  2022 -12%   average -10.4%   ends -7% +65% +34% +39% +7%   average +28%
+  2 times the share       1987 -13%  2000  -7%  2008 -10%  2020  -9%  2022 -12%   average -10.2%   ends -7% +69% +33% +43% +7%   average +29%
+  3 times the share       1987 -13%  2000  -7%  2008 -10%  2020  -9%  2022 -11%   average -10.1%   ends -6% +76% +31% +51% +8%   average +32%
+  4 times the share       1987 -14%  2000  -7%  2008 -11%  2020  -9%  2022 -11%   average -10.4%   ends -6% +83% +28% +58% +9%   average +35%
+
+MOD, after a rally: average worst fall over four start dates, then value at the end
+  1 times the share       1987 -16%  2000 -32%  2008 -13%  2020 -12%  2022 -18%   average -18.1%   ends -9% +21% +23% +26% +4%   average +13%
+  0 times the share       1987 -25%  2000 -27%  2008 -15%  2020 -17%  2022 -17%   average -20.1%   ends -16% +29% +23% +18% +6%   average +12%
+  1.5 times the share     1987 -12%  2000 -34%  2008 -13%  2020 -11%  2022 -19%   average -17.6%   ends -5% +17% +23% +30% +4%   average +14%
+  2 times the share       1987 -11%  2000 -37%  2008 -12%  2020 -11%  2022 -20%   average -18.0%   ends -2% +14% +23% +33% +3%   average +14%
+  3 times the share       1987 -11%  2000 -43%  2008 -13%  2020 -12%  2022 -21%   average -20.0%   ends +6% +6% +23% +40% +1%   average +15%
+  4 times the share       1987 -13%  2000 -48%  2008 -15%  2020 -14%  2022 -23%   average -22.5%   ends +13% -2% +22% +46% -1%   average +16%
