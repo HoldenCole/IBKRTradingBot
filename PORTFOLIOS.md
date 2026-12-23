@@ -2874,3 +2874,20 @@ AGG, at the close, CAGR / maximum drawdown:
 - **T5 is a lead only.** Its gain comes from December 2018 and 2022. It lost before 2007 and in 1927-1986 (+9.2% against +9.8% for the market switch).
 - **When tech drags the S&P 500 under its line and the rest is still up,** the present switch did best: 16 months, AGG +2.7% on average, ex-tech 1x +0.8%, ex-tech 2x +1.1%, Nasdaq 2x -3.4%. AGG beat ex-tech at 2x in 10. Ten of the 16 fall in 2000-2002, and the last, April 2026, went the other way (AGG +0.5%, Nasdaq 2x +33%).
 - **23 December 2026, against the 10-month average:** ex-tech +1.4%, RSP +2.8%, SPY -0.2%, QQQ -1.4%, SMH -11.7%.
+
+## Part of the Nasdaq into equal weight on a trigger (2026-12-23, entry 153)
+
+User direction. Pre-registered in `research/PREREGISTRATION_153.md`; code `research/equal_weight_switch.py`, output beside it. AGG on matrix v19, 50% of the Nasdaq slice moved at the same leverage, at the close, CAGR / maximum drawdown:
+
+| | 1987-2006 | 2007-2026 | beats random timings | on 23 Dec 2026 |
+|---|---|---|---|---|
+| Now | +24.3% / -38% | +27.4% / -29% | | |
+| A chips 20% down, S&P 500 holding | +23.1% / -37% | +27.3% / -29% | 18%, 64% | on since 17 Dec |
+| B Nasdaq under its 200-day, equal weight over | +23.6% / -37% | +27.4% / -29% | 34%, 89% | on since 17 Dec |
+| C equal weight ahead by 5 points in 3 months | +23.6% / -36% | +27.0% / -29% | 55%, 83% | on since 2 Nov |
+| D Nasdaq down 10%, equal weight near its high | +23.5% / -37% | +26.4% / -29% | 40%, 6% | on since 2 Nov |
+| E Nasdaq ahead by 20 points in 12 months | +22.6% / -38% | +27.0% / -29% | 16%, 56% | off |
+| Fixed 25%, no trigger | +23.4% / -36% | +25.5% / -29% | | |
+| Fixed 50%, no trigger | +22.3% / -36% | +23.5% / -29% | | |
+
+**None passes.** Smaller moves only shrink the cost. They miss the rebounds: 1998 (-12 to -58 points in the year), 2020 (-16 for E), 2023 (-16 for D). They do not soften the worst falls, because equal weight falls with everything else. The stand-in before 2003 returned 0.8 points a year more than RSP in the years both exist, which favours the switch. With entry 152, ten ideas for splitting tech from the rest have now failed.
