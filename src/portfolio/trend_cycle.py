@@ -174,11 +174,13 @@ def quadrant_balances(member_closes: dict[str, pd.Series], min_names: int = 50) 
 
 # ---------- data (network) ----------
 def fetch_close(symbol: str, rng: str = "5y") -> pd.Series:
-    """UNADJUSTED (split-adjusted only) daily closes, as a price chart shows them."""
-    from src.data.yahoo import _CHART, _closes, _get_json, _result
+    """UNADJUSTED (split-adjusted only) daily closes, as a price chart shows them. A day Yahoo lists
+    without a close in the last four weeks is filled from intraday bars, or every count is a bar short."""
+    from src.data.yahoo import _CHART, _closes, _get_json, _result, fill_missing_days
 
     url = f"{_CHART.format(symbol=symbol)}?range={rng}&interval=1d"
-    return _closes(_result(_get_json(url), symbol), symbol, "1d", adjusted=False)
+    res = _result(_get_json(url), symbol)
+    return fill_missing_days(_closes(res, symbol, "1d", adjusted=False), res, symbol, window=28)
 
 
 def fetch_bars(symbol: str, interval: str = "1mo", start: str = "1984-01-01") -> pd.Series:
@@ -210,15 +212,25 @@ def fetch_sp500_members() -> list[str]:
 
 
 def fetch_member_closes(members: list[str], pause: float = 0.15) -> dict[str, pd.Series]:
+    from loguru import logger
+
     out = {}
-    for sym in members:
-        try:
-            s = fetch_close(sym)
-            if len(s) >= 300:
-                out[sym] = s
-        except Exception:  # noqa: BLE001 - individual members are expendable
-            pass
-        time.sleep(pause)
+    logger.disable("src.data.yahoo")      # one warning per member would bury the reading
+    try:
+        for sym in members:
+            try:
+                s = fetch_close(sym)
+                if len(s) >= 300:
+                    out[sym] = s
+            except Exception:  # noqa: BLE001 - individual members are expendable
+                pass
+            time.sleep(pause)
+    finally:
+        logger.enable("src.data.yahoo")
+    if out:
+        days = max(out.values(), key=len).index[-20:]; short = sum(not days.isin(s.index).all() for s in out.values())
+        if short:
+            logger.warning(f"{short} of {len(out)} members still miss a close in the last 20 sessions")
     return out
 
 

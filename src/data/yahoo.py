@@ -82,17 +82,19 @@ def fetch_yahoo_daily(symbol: str, rng: str = "2y") -> pd.Series:
     return fill_missing_days(_closes(res, symbol, "1d"), res, symbol)
 
 
-def fill_missing_days(s: pd.Series, result: dict, symbol: str) -> pd.Series:
+def fill_missing_days(s: pd.Series, result: dict, symbol: str, window: int = 7) -> pd.Series:
     """Yahoo sometimes lists a recent session with an empty close (22 Dec 2026). Fill it from
     the last 5-minute bar of that day. A month's last session that cannot be filled raises:
-    the monthly signals would otherwise read the day before."""
+    the monthly signals would otherwise read the day before. `window`: how many calendar days back to
+    look, up to 28; past a week the last half-hour bar is used, the finest that reaches back a month."""
     days = pd.to_datetime(result.get("timestamp") or [], unit="s", utc=True).tz_convert(None).normalize()
-    recent = days[days > days.max() - pd.Timedelta(days=7)] if len(days) else days
+    recent = days[days > days.max() - pd.Timedelta(days=window)] if len(days) else days
     gaps = [d for d in recent.unique() if d not in s.index]
     if not gaps:
         return s
+    span = "range=5d&interval=5m" if (days.max() - min(gaps)).days < 5 else "range=1mo&interval=30m"
     try:
-        r = _result(_get_json(f"{_CHART.format(symbol=symbol)}?range=5d&interval=5m"), symbol)
+        r = _result(_get_json(f"{_CHART.format(symbol=symbol)}?{span}"), symbol)
         bars = pd.Series(r["indicators"]["quote"][0]["close"], index=pd.to_datetime(r["timestamp"], unit="s", utc=True).tz_convert("America/New_York"), dtype="float64").dropna()
         last = bars.groupby(bars.index.tz_localize(None).normalize()).last()
     except Exception as exc:  # noqa: BLE001 - handled below, day by day

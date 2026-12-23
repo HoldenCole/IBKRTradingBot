@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
+from src.portfolio import trend_cycle as tc
 from src.portfolio.trend_cycle import State, cycle, market_flag, quadrant_balances, quadrants, state, state_history, to_bars, trend
 
 
@@ -81,3 +83,29 @@ def test_market_flag_states():
     assert market_flag(_spx(4, 1, S(4, 2), S(4, 2)), None)["flag"] == "BROKEN"
     # half the members in a monthly cycle decline -> washout, whatever the index says
     assert market_flag(_spx(4, 4, S(4, 6), S(4, 6)), {"M": {"cycle": {"q4": 53.0}}})["flag"] == "WASHOUT"
+
+
+def _chart(days, closes, granularity="1d", hour=14):
+    stamps = [int((pd.Timestamp(d) + pd.Timedelta(hours=hour)).timestamp()) for d in days]
+    return {"chart": {"result": [{"meta": {"dataGranularity": granularity}, "timestamp": stamps, "indicators": {"quote": [{"close": closes}]}}]}}
+
+
+@pytest.mark.parametrize("age, span", [(1, "5m"), (12, "30m")])
+def test_a_day_without_a_close_is_filled_so_no_count_is_a_bar_short(monkeypatch, age, span):
+    from src.data import yahoo
+
+    days = list(pd.bdate_range(end="2026-12-23", periods=60)); full = [100.0 + i for i in range(60)]; gap = 59 - age; holed = [None if i == gap else c for i, c in enumerate(full)]; asked = []
+
+    def get(url, *a, **k):
+        asked.append(url)
+        return _chart(days, holed) if "interval=1d" in url else _chart([days[gap]] * 2, [1.0, full[gap]], span, hour=20)
+    monkeypatch.setattr(yahoo, "_get_json", get)
+    s = tc.fetch_close("X"); assert list(s) == full and list(s.index) == days and f"interval={span}" in asked[-1]
+
+
+def test_no_extra_request_when_nothing_is_missing(monkeypatch):
+    from src.data import yahoo
+
+    days = list(pd.bdate_range(end="2026-12-23", periods=60)); asked = []
+    monkeypatch.setattr(yahoo, "_get_json", lambda url, *a, **k: asked.append(url) or _chart(days, [100.0] * 60))
+    assert len(tc.fetch_close("X")) == 60 and len(asked) == 1
