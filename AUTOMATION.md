@@ -67,8 +67,8 @@ Requirements: Linux, Java 17+, Python 3.11+, ~2GB RAM.
 ## Schedule (crontab, box set to America/New_York)
 
 ```cron
-# EVERY trading day at 15:40 ET, whatever the tier (matrix v20), because of the daily
-# 200-day guard (CONS 100%, MOD 50%, AGG 25%, VAGG 15% of the growth part). Trades only when the book
+# EVERY trading day at 15:40 ET, whatever the tier (matrix v21), because of the daily
+# 200-day guard (CONS 100%, MOD 50%, AGG 50%, VAGG 15% of the growth part). Trades only when the book
 # changes, a holding is 5 points off target, or 5% of the sleeve is idle cash; so it
 # also covers rotations and contributions.
 40 15 * * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier AGG --execute >> logs/rotation.log 2>&1

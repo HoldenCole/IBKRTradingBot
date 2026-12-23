@@ -140,8 +140,8 @@ MIXED = {"mix": {"GROWTH": 0.4, "DEFLATION": 0.6}, "tlt_trend_up": False, "bread
 def test_a_mixed_month_guards_only_its_growth_part():
     month = resolve_mix("AGG", Quadrant.DEFLATION, MIXED); assert month["QLD"] == pytest.approx(0.4) and sum(month.values()) == pytest.approx(1.0)
     out = g.book("AGG", Quadrant.DEFLATION, month, False, MIXED)
-    assert out["QLD"] == pytest.approx(0.3) and out["GDX"] == pytest.approx(month["GDX"]) and sum(out.values()) == pytest.approx(1.0)
-    assert out["SHY"] == pytest.approx(month["SHY"] + 0.1 * 0.925) and out["ERY"] == pytest.approx(0.1 * 0.075)
+    assert out["QLD"] == pytest.approx(0.2) and out["GDX"] == pytest.approx(month["GDX"]) and sum(out.values()) == pytest.approx(1.0)
+    assert out["SHY"] == pytest.approx(month["SHY"] + 0.2 * 0.925) and out["ERY"] == pytest.approx(0.2 * 0.075)
     assert g.applies("AGG", Quadrant.DEFLATION, MIXED) and not g.applies("CONS", Quadrant.DEFLATION, MIXED)
     assert g.book("AGG", Quadrant.DEFLATION, month, True, MIXED) == month
 
@@ -153,6 +153,13 @@ def test_all_four_cells_at_once_add_up_and_never_go_short(tier):
     for b in (month, out):
         assert sum(b.values()) == pytest.approx(1.0, abs=1e-4) and min(b.values()) > 0 and len(b) <= 12
     o = build_orders(out, 10_000, {t: w * 10_000 for t, w in month.items()}); assert sum(x["delta"] for x in o) <= 101
+
+
+def test_aggressive_moves_half_from_january_and_a_quarter_in_december():
+    all_growth = {"mix": {"GROWTH": 1.0}, "tlt_trend_up": False}
+    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, False, all_growth) == pytest.approx({"QLD": 0.5, "SHY": 0.4625, "ERY": 0.0375})
+    assert g.book("AGG", Quadrant.GROWTH, {"QLD": 1.0}, False, {"tlt_trend_up": False}) == pytest.approx(PART)
+    assert [g.share_of(t, all_growth) for t in ("CONS", "MOD", "VAGG")] == [g.share_of(t, {}) for t in ("CONS", "MOD", "VAGG")] == [1.0, 0.5, 0.15]
 
 
 def test_a_month_logged_before_the_steps_is_one_cell():

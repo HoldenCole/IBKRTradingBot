@@ -10,6 +10,7 @@ from research import half_guard as h, steps
 from research.sell_triggers import COST, E, P, stats
 from src.portfolio.daily_guard import GUARDED
 
+GUARDED = {**GUARDED, "AGG": 0.25}      # entries 157-160 were run on matrix v20
 N, T = steps.N, ("AGG", "MOD", "VAGG"); KS = (-10, -8, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15)
 MIX = {"M1 four quarters, 0/5/10/15 days after": (0, 5, 10, 15), "M2 a fifth on each of the last 5 days": (-4, -3, -2, -1, 0), "M3 two halves, 0 and 10 days after": (0, 10)}
 ERA = None; LEVEL = {}      # LEVEL: other versions of the daily rule, {name: share of the usual move at each close} (entry 160)

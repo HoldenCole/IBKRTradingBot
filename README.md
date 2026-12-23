@@ -103,7 +103,7 @@ switches all at once on the 10-month average. The regime named in the ledger is 
 before v20 (December 2026 and earlier) keeps the book it was given.
 
 **Every tier has one extra rule, checked every day near the close.** On the Growth and Reflation part of the book, when the
-S&P 500 is below its 200-day average, a share of that part moves to the tier's own Stagflation book: 100% in CONS, 50% in MOD, 25% in AGG, 15% in VAGG. Back above,
+S&P 500 is below its 200-day average, a share of that part moves to the tier's own Stagflation book: 100% in CONS, 50% in MOD, 50% in AGG (25% up to the December 2026 book), 15% in VAGG. Back above,
 they return to the month's book. `python3 -m src.portfolio.guard_alert` says when to switch (AUTOMATION.md). `python3 -m src.portfolio.daily_guard` prints the reading and the book to hold now.
 
 Four signals resolve those cells into the month's actual book:
@@ -119,21 +119,21 @@ Four signals resolve those cells into the month's actual book:
 
 ### Official numbers
 
-Matrix v20, January 2007 to 21 December 2026, from `research/official_stats.py`
+Matrix v21, January 2007 to 21 December 2026, from `research/official_stats.py`
 (stored in `research/evidence_current.json`):
 
 | | CAGR | Sortino | Worst drawdown |
 |---|---|---|---|
 | CONS | +8.5% | 1.59 | −9.3% |
 | MOD | +15.9% | 1.84 | −12.6% |
-| AGG | +29.6% | 1.66 | −29.3% |
+| AGG | +29.6% | 1.69 | −28.6% |
 | VAGG | +38.6% | 1.45 | −42.3% |
 | SPY | +10.6% | 0.66 | −55.2% |
 
 After 5 bp a side, 2007-2026 and 1987-2006: CONS +7.9% / −9.3% and +10.3% / −9.4% (entry 133); MOD +15.2% / −12.7%
-and +15.8% / −19.2%, VAGG +38.0% / −42.5% and +30.7% / −56.9%, AGG +28.9% / −29.4% and
-+25.3% / −39.5% (entries 154, 155). All assume the daily rule is traded at the close. With the single 10-month line
-(v19) AGG made +27.4% and +24.3%; that gap is not statistically significant, so expect about the same return with
+and +15.8% / −19.2%, VAGG +38.0% / −42.5% and +30.7% / −56.9%, AGG +28.9% / −29% and
++26.1% / −36% (entries 154, 155, 160). All assume the daily rule is traded at the close. With the single 10-month line
+(v19) AGG made +27.4% and +24.3%, against +28.9% and +25.3% for v20; that gap is not statistically significant, so expect about the same return with
 less riding on one line, not 1.5 points more.
 
 **The month end was a lucky day (entry 158).** Deciding the month on any of 18 other trading days, AGG made +21.5% to +27.0%
@@ -172,6 +172,7 @@ Leveraged ETFs decay in choppy markets.
 | v18 | MOD and VAGG: half of the daily 200-day guard (entries 145, 146) |
 | v19 | The daily guard's share steps down with risk: CONS 100%, MOD 50%, AGG 25%, VAGG 15% (entry 148) |
 | v20 | MOD, AGG and VAGG switch regime in fifths, on the 8 to 12-month averages; the guard acts on the growth part only (entries 154, 155) |
+| v21 | AGG: the daily guard moves 50% of the growth part instead of 25%, from the January 2027 book (entry 160) |
 
 ---
 

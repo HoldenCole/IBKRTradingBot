@@ -1,8 +1,9 @@
-"""Daily 200-day guard for all four tiers (TESTS.md entries 133-148).
+"""Daily 200-day guard for all four tiers (TESTS.md entries 133-160).
 
 In a Growth or Reflation month a tier holds the month's book only while the S&P 500
 is at or above its 200-day average. Below it, a fixed share of the tier moves to its own
-Stagflation book: all of CONS, 50% of MOD, 25% of AGG, 15% of VAGG. Back above, it returns
+Stagflation book: all of CONS, 50% of MOD, 50% of AGG, 15% of VAGG
+(AGG was 25% up to the December 2026 book). Back above, it returns
 to the month's book. Stagflation and Deflation books are never touched. Since matrix v20 a month
 can be a mix of cells; the guard then moves the share of its Growth and Reflation part only.
 
@@ -23,7 +24,8 @@ import pandas as pd
 from src.portfolio.matrix import mix_of, resolve_allocation, resolve_mix
 from src.regime.quadrant import Quadrant
 
-GUARDED = {"CONS": 1.0, "MOD": 0.5, "AGG": 0.25, "VAGG": 0.15}     # share that moves to the Stagflation book below the average
+GUARDED = {"CONS": 1.0, "MOD": 0.5, "AGG": 0.5, "VAGG": 0.15}     # share that moves to the Stagflation book below the average
+BEFORE_2027 = {"AGG": 0.25}     # matrix v21 starts with the January 2027 book; months logged before it have no "mix"
 RISK_ON = (Quadrant.GROWTH, Quadrant.REFLATION)
 INDEX = "^GSPC"
 WINDOW = 200
@@ -77,6 +79,10 @@ def applies(tier: str, quadrant: Quadrant, sig: dict | None = None) -> bool:
     return tier in GUARDED and any(q in RISK_ON for q in mix_of(tier, quadrant, sig))
 
 
+def share_of(tier: str, sig: dict | None) -> float:
+    return GUARDED[tier] if (sig or {}).get("mix") else BEFORE_2027.get(tier, GUARDED[tier])
+
+
 def book(tier: str, quadrant: Quadrant, month_book: dict[str, float], inside: bool,
          sig: dict | None) -> dict[str, float]:
     """What the tier should hold now. sig: the month's logged signals. Unknown bond trend fails closed to short Treasuries."""
@@ -84,8 +90,8 @@ def book(tier: str, quadrant: Quadrant, month_book: dict[str, float], inside: bo
         return month_book
     safe = resolve_allocation(tier, Quadrant.STAGFLATION, (sig or {}).get("tlt_trend_up")); mix = mix_of(tier, quadrant, sig); on = sum(x for q, x in mix.items() if q in RISK_ON)
     if on > 0.999:
-        return blend(month_book, safe, GUARDED[tier])
-    part, share = resolve_mix(tier, quadrant, sig, RISK_ON), GUARDED[tier]
+        return blend(month_book, safe, share_of(tier, sig))
+    part, share = resolve_mix(tier, quadrant, sig, RISK_ON), share_of(tier, sig)
     out = {t: month_book.get(t, 0.0) + share * (on * safe.get(t, 0.0) - part.get(t, 0.0)) for t in [*month_book, *(t for t in safe if t not in month_book)]}
     if min(out.values()) < -0.001:
         raise ValueError(f"{tier}: the month's book does not match its logged signals")

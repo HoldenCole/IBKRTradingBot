@@ -123,6 +123,9 @@ user decision): the same half guard as AGG. Every tier now has a daily rule.
 v19 change (PORTFOLIOS.md entry 148, user decision): the daily guard's share
 steps down with risk: CONS 100%, MOD 50%, AGG 25%, VAGG 15%.
 
+v21 change (AGG, entry 160, user decision): the daily guard moves 50% of its growth part, not 25%.
+The share lives in daily_guard.py and starts with the January 2027 book.
+
 v20 change (MOD, AGG and VAGG, PORTFOLIOS.md entries 154-155, user decision):
 the regime switch moves in fifths. Growth is on by the share of SPY's 8, 9,
 10, 11 and 12-month averages it is above, inflation the same way with DBC, and
@@ -139,7 +142,7 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v20"
+MATRIX_VERSION = "v21"
 STEPPED = ("MOD", "AGG", "VAGG")     # tiers whose book is a mix of cells; CONS uses the single 10-month line
 
 # Global switch for the short book. OFF -> every short placeholder

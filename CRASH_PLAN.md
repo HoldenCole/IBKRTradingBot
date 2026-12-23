@@ -7,8 +7,8 @@ portfolio, with every rule running. Decide now, so that nothing has to be decide
 
 | When | What the rules do | What you do |
 |---|---|---|
-| Any day near 3:40pm: S&P 500 crosses below its 200-day average | A quarter of the QLD part moves to short Treasuries, with long ones if they are rising | Place the alert's orders before the close, sells first |
-| It crosses back above | That quarter returns | The same. Expect a few false starts |
+| Any day near 3:40pm: S&P 500 crosses below its 200-day average | Half of the QLD part (a quarter in December 2026) moves to short Treasuries, with long ones if they are rising | Place the alert's orders before the close, sells first |
+| It crosses back above | That half returns | The same. Expect a few false starts |
 | Last trading day of each month | Growth and inflation are read again, a fifth at a time | Trade to the new list the alert shows |
 | Every other day | Nothing | Nothing. No extra selling, no buying the dip |
 
@@ -17,6 +17,9 @@ the damage is done, and no rule prevents it. After that the account mostly moved
 QLD came back to half or more only 4 to 14 months later in 1987, 2020 and 2022, and 1.5 to 3 years later after 2000.
 
 ## What to expect
+
+The table was made when the daily rule moved a quarter. With half, the average falls for Aggressive are about 2 points smaller, from
+January and from 100% QLD: 1987 -41% instead of -48%, 2020 -32% instead of -38%, 2000 -67% instead of -65%.
 
 Worst fall, average of four start dates in the month (range in brackets), before tax:
 
