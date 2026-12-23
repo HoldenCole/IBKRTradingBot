@@ -1,7 +1,7 @@
 """Pre-2007 (1987-2006) replication engine — the out-of-sample era.
 Proxies: VFINX (SPY), ^NDX (QQQ; NDX2/NDX3 simulated), VUSTX (TLT; VUSTX3
 simulated), FKRCX (GLD), FSENX (XLE; FSENX2 simulated), FSAGX (GDX),
-FDFAX (XLP), ^SPGSCI (DBC), ^IRX cash. Cells mirror the live matrix at v9
+FDFAX (XLP), ^SPGSCI (DBC), ^IRX cash. Cells mirror the live matrix at v10
 (AGG R = 1x equity + 2x energy; bullion CEF in R, miners FSAGX in D for AGG/VAGG). Shorts synthetic. Same transform hook as
 research.engine so rules can be era-checked with identical code."""
 from __future__ import annotations
@@ -19,8 +19,8 @@ SECTORS = ["FSPTX", "FSELX", "FBIOX", "FSRPX", "FIDSX", "FSPHX", "FSUTX", "FSDPX
            "FSRFX", "FSCHX", "FDLSX", "FSHOX", "FSTCX", "FSAVX", "FSENX"]
 
 CELLS = {
- "CONS": {G: {"VFINX":.40,"VUSTX":.40,"FKRCX":.20}, R: {"VFINX":.21,"FSENX":.175,"FKRCX":.175,"GSCI":.14,"CASH":.30},
-          S: {"CASH":.60,"COND":.40}, D: {"VUSTX":.40,"CASH":.25,"FKRCX":.25,"VFINX":.10}},
+ "CONS": {G: {"VFINX":.36,"VUSTX":.36,"FKRCX":.18,"CASH":.10}, R: {"VFINX":.189,"FSENX":.1575,"FKRCX":.1575,"GSCI":.126,"CASH":.37},  # v10; its daily guard is not in this engine
+          S: {"CASH":.64,"COND":.36}, D: {"VUSTX":.36,"CASH":.325,"FKRCX":.225,"VFINX":.09}},
  "MOD":  {G: {"NDX":.70,"VUSTX":.30}, R: {"VFINX":.30,"FSENX":.25,"FKRCX":.25,"GSCI":.20},
           S: {"CASH":.40,"SH_EN":.10,"COND":.50}, D: {"VUSTX":.35,"SH_CO":.10,"FKRCX":.30,"FDFAX":.15,"VFINX":.10}},
  "AGG":  {G: {"NDX2":1.0}, R: {"NDX":.30,"FSENX2":.25,"CEF":.25,"GSCI":.20},  # v9: bullion in R

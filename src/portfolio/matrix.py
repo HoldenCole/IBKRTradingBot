@@ -1,4 +1,4 @@
-"""Playbook matrix v9 — locked allocation per (risk tier, quadrant).
+"""Playbook matrix v10 — locked allocation per (risk tier, quadrant).
 
 Design rules (PORTFOLIOS.md): MOD defines WHAT each regime owns; CONS
 dilutes with cash; AGG/VAGG escalate octane only. v3 changes (validated
@@ -74,6 +74,13 @@ v9 change (gold instrument by regime, PORTFOLIOS.md entry 72):
   (tilt trio ERX/GLD/DBC); AGG/VAGG Deflation gold slot GLD -> GDX.
   Improves CAGR, Sortino and maxDD in both eras. CONS/MOD keep GLD
   everywhere (miners in D cost them 8-9pp of drawdown).
+
+v10 change (Conservative tier only, PORTFOLIOS.md entry 133, user decision):
+- CONS targets a worst fall under 10% and 8-10% a year. Every CONS cell is
+  the v9 cell at 90% plus 10% SHY, and CONS alone gets a daily guard
+  (src/portfolio/cons_guard.py): in Growth or Reflation, hold the CONS
+  Stagflation cell while the S&P 500 is below its 200-day average.
+  MOD, AGG and VAGG are unchanged and have no guard.
 """
 
 from __future__ import annotations
@@ -84,7 +91,7 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v9"
+MATRIX_VERSION = "v10"
 
 # Global switch for the short book. OFF -> every short placeholder
 # resolves to its long fallback, restoring the v4 long-only cells.
@@ -112,11 +119,11 @@ WASHOUT_REBOUND: dict[str, str] = {"MOD": "SPY", "AGG": "QQQ", "VAGG": "QLD"}
 WASHOUT_SHIFT = 0.10
 
 MATRIX: dict[str, dict[Quadrant, dict[str, float]]] = {
-    "CONS": {
-        G: {"SPY": 0.40, "IEF": 0.40, "GLD": 0.20},
-        R: {**{k: round(v * 0.7, 3) for k, v in _MOD_R.items()}, "SHY": 0.30},
-        Q_S: {"SHY": 0.60, COND_DURATION: 0.40},
-        D: {"TLT": 0.40, "SHY": 0.25, "GLD": 0.25, "SPY": 0.10},
+    "CONS": {  # v10: the v9 cells at 90%, the rest in SHY; plus the daily guard in cons_guard.py
+        G: {"SPY": 0.36, "IEF": 0.36, "GLD": 0.18, "SHY": 0.10},
+        R: {"SPY": 0.189, "XLE": 0.1575, "GLD": 0.1575, "DBC": 0.126, "SHY": 0.37},
+        Q_S: {"SHY": 0.64, COND_DURATION: 0.36},
+        D: {"TLT": 0.36, "SHY": 0.325, "GLD": 0.225, "SPY": 0.09},
     },
     "MOD": {
         G: {"QQQ": 0.70, "IEF": 0.30},

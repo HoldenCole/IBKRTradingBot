@@ -2522,3 +2522,28 @@ After 5 bp a side; worst year is a calendar year:
 **No daily rule removes losses.** Holding part of the account in bills is the only change that shrank the worst fall in both eras at a known price.
 
 Limits: the CONS playbook was designed on 2007-2026 data, 1987-2006 uses proxy funds, taxes are left out, and neither era contains a long rise in inflation like the 1970s.
+
+## Matrix v10: the Conservative tier under a 10% limit (2026-12-23, entry 133)
+
+User decision: implement what keeps the Conservative worst fall within 10% and earns 8% to 10% a year. No paper trial first. MOD, AGG and VAGG are unchanged.
+
+**What changed.** Every CONS cell is the v9 cell at 90% plus 10% SHY. In a Growth or Reflation month CONS holds its Stagflation book while the S&P 500 is below its 200-day average, and the month's book when it is at or above. Checked once a day near the close (`src/portfolio/cons_guard.py`).
+
+After 5 bp a side, CAGR / worst fall:
+
+| | 1987-2006 | 2007-2026 |
+|---|---|---|
+| v9 | +10.0% / -17.3% | +9.2% / -10.2% |
+| guard, no extra SHY | +10.9% / -10.8% | +8.6% / -10.3% |
+| guard, 5% SHY | +10.6% / -10.1% | +8.2% / -9.8% |
+| **guard, 10% SHY (v10)** | **+10.3% / -9.4%** | **+7.9% / -9.3%** |
+| guard, 20% SHY | +9.6% / -8.1% | +7.2% / -8.4% |
+| v10, one session late | +9.3% / -13.8% | +7.6% / -9.3% |
+| v10, two sessions late | +9.4% / -12.2% | +7.1% / -9.3% |
+| v10 at 10 bp a side | +9.8% / -10.5% | +7.3% / -9.6% |
+
+**How firm the limit is.** It is a result, not a guarantee. The slice was picked from this table, so the 10% line is fitted. With other averages the worst fall is -10.6% / -12.7% (150-day), -11.5% / -9.5% (175), -10.0% / -9.5% (225) and -10.9% / -9.3% (250). October 1987 is the case that needs the trade made at the close. Since 2007 the guard and the slice together cost about 1.3 points a year against v9 for a worst fall one point smaller; the large gain is in 1987-2006. Taxes are left out and neither era has a 1970s inflation.
+
+**The code.** `rotation_executor --tier CONS` applies the guard and can run daily: it trades only when the book changes, a holding is 5 points off target, or 5% of the sleeve is idle cash. With no index reading it trades nothing. `order_calc` and the order workbook apply it too. The monthly ledger still logs the month's book, so its CONS mark-to-market leaves the guard out. The December 2026 ledger row is v9; the executor uses the 90% books from the January row. `research/cons_target.py` and entry 132's scripts ran on the v9 cells. GrowthProjection.xlsx has not been refreshed.
+
+**On 21 December 2026** the S&P 500 was 0.45% below its 200-day average, so CONS holds 100% SHY.

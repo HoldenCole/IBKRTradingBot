@@ -63,6 +63,11 @@ Requirements: Linux, Java 17+, Python 3.11+, ~2GB RAM.
 # state-based design makes the extra runs no-ops once positions match.
 40 15 1-3 * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier VAGG --execute >> logs/rotation.log 2>&1
 
+# Conservative tier only (matrix v10): runs EVERY trading day at 15:40 ET, in place
+# of the two rotation lines, because of its 200-day guard. Trades only when the book
+# changes, a holding is 5 points off target, or 5% of the sleeve is idle cash.
+# 40 15 * * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier CONS --execute >> logs/rotation.log 2>&1
+
 # Contribution deploy: mid-month, after the ACH lands and settles.
 40 15 15-17 * 1-5  cd /home/bot/IBKRTradingBot && python -m src.execution.rotation_executor --tier VAGG --execute >> logs/rotation.log 2>&1
 
@@ -108,7 +113,8 @@ which is the failure mode silent automation actually has.
   anything. Remove the file to resume.
 - **Shorts off**: `INCLUDE_SHORTS=False` in `src/portfolio/matrix.py`
   — next ledger row resolves long-only, executor follows.
-- **Abort conditions** (no orders placed): HALT present, no ledger row
+- **Abort conditions** (no orders placed): HALT present, no S&P 500
+  reading for the CONS daily guard, no ledger row
   for the month, open orders already working, weights don't sum to 1,
   buys exceed equity, bad quotes.
 - **Audit trail**: `paper/ledger.csv` = what the model decided;

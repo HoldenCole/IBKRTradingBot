@@ -1,0 +1,102 @@
+"""The Conservative tier's daily 200-day guard: no network, no gateway."""
+import json
+from datetime import date
+
+import pandas as pd
+import pytest
+
+from src.execution.rotation_executor import ExecutionAborted, Position, run_rotation
+from src.portfolio import cons_guard as g
+from src.portfolio.matrix import MATRIX, resolve_allocation
+from src.regime.quadrant import Quadrant
+from tests.test_rotation_executor import FakeBroker
+
+TODAY = date(2026, 12, 22)
+MONTH = resolve_allocation("CONS", Quadrant.GROWTH)
+SAFE = {"SHY": 1.0}
+IN, OUT = g.Reading(TODAY, 101, 100), g.Reading(TODAY, 99, 100)
+
+
+def closes(last, n=250, end="2026-12-22"):
+    s = pd.Series(100.0, index=pd.bdate_range(end=end, periods=n)); s.iloc[-1] = last
+    return s
+
+
+@pytest.fixture
+def ledger(tmp_path):
+    def make(quadrant="GROWTH", tier_book=None, up=False):
+        p = tmp_path / "ledger.csv"
+        pd.DataFrame([{"month": "2026-12", "logged_at": "2026-12-01", "quadrant": quadrant, "matrix_version": "v10",
+                       "allocations": json.dumps({"CONS": tier_book or MONTH, "AGG": {"QLD": 1.0}}), "signals": json.dumps({"tlt_trend_up": up})}]).to_csv(p, index=False)
+        return p
+    return make
+
+
+def go(broker, path, tmp_path, reading, tier="CONS"):
+    def read(_):
+        if isinstance(reading, Exception):
+            raise reading
+        return reading
+    return run_rotation(broker, tier, execute=True, today=TODAY, ledger_path=path, executions_path=tmp_path / "x.csv", read_guard=read)
+
+
+def held(book, equity=10_000.0):
+    return {t: Position(equity * w / 100, equity * w) for t, w in book.items()}
+
+
+def test_cells_sum_to_one_with_ten_percent_more_in_short_treasuries():
+    for cell in MATRIX["CONS"].values():
+        assert sum(cell.values()) == pytest.approx(1.0)
+        assert cell["SHY"] >= 0.10
+
+
+def test_reading_uses_the_200_day_average_and_the_line_itself_counts_as_in():
+    assert g.read(closes(99), TODAY).inside is False
+    assert g.read(closes(101), TODAY).inside is True
+    assert g.read(closes(100), TODAY).inside is True
+    assert g.read(closes(99), TODAY).average == pytest.approx((199 * 100 + 99) / 200)
+
+
+def test_no_reading_from_stale_or_short_data():
+    with pytest.raises(g.GuardUnavailable):
+        g.read(closes(101, end="2026-12-10"), TODAY)
+    with pytest.raises(g.GuardUnavailable):
+        g.read(closes(101, n=150), TODAY)
+
+
+def test_only_cons_and_only_in_growth_or_reflation():
+    assert g.book("CONS", Quadrant.GROWTH, MONTH, False, None) == SAFE
+    assert g.book("CONS", Quadrant.REFLATION, MONTH, False, True) == {"SHY": 0.64, "TLT": 0.36}
+    assert g.book("CONS", Quadrant.GROWTH, MONTH, True, None) == MONTH
+    for t, q in (("CONS", Quadrant.DEFLATION), ("CONS", Quadrant.STAGFLATION), ("AGG", Quadrant.GROWTH), ("VAGG", Quadrant.GROWTH), ("MOD", Quadrant.GROWTH)):
+        assert g.book(t, q, MONTH, False, None) == MONTH
+
+
+def test_sells_to_the_defensive_book_and_comes_back(ledger, tmp_path):
+    b = FakeBroker(0.0, held(MONTH)); go(b, ledger(), tmp_path, OUT)
+    assert {(r.ticker, r.action) for r in b.executed} == {("SPY", "SELL"), ("IEF", "SELL"), ("GLD", "SELL"), ("SHY", "BUY")}
+    assert b.executed[-1].action == "BUY"
+    b = FakeBroker(0.0, held(SAFE)); go(b, ledger(), tmp_path, IN)
+    assert {(r.ticker, r.action) for r in b.executed} == {("SHY", "SELL"), ("SPY", "BUY"), ("IEF", "BUY"), ("GLD", "BUY")}
+
+
+def test_daily_runs_do_not_trade_small_drift(ledger, tmp_path):
+    p = held({"SPY": 0.33, "IEF": 0.38, "GLD": 0.18, "SHY": 0.11}); b = FakeBroker(0.0, p)
+    assert go(b, ledger(), tmp_path, IN).results == [] and b.executed == []
+
+
+def test_idle_cash_is_put_to_work(ledger, tmp_path):
+    b = FakeBroker(2_000.0, held(MONTH, 8_000)); go(b, ledger(), tmp_path, IN)
+    assert b.executed and all(r.action == "BUY" for r in b.executed)
+
+
+def test_no_reading_means_no_trades(ledger, tmp_path):
+    b = FakeBroker(0.0, held(MONTH))
+    with pytest.raises(ExecutionAborted, match="no reading"):
+        go(b, ledger(), tmp_path, g.GuardUnavailable("down"))
+    assert b.executed == []
+
+
+def test_other_tiers_never_ask_for_the_guard(ledger, tmp_path):
+    b = FakeBroker(0.0, {"QLD": Position(100, 10_000)})
+    assert go(b, ledger(), tmp_path, AssertionError("must not be read"), "AGG").results == []

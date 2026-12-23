@@ -24,6 +24,13 @@ def stats(r, spy):
 
 if __name__ == "__main__":
     px = E.load_all(); rets, q, td, months = E.build(px)
+    # v10: CONS carries a daily 200-day guard that the monthly engine does not model; same no-cost basis as the rest
+    from research.sell_triggers import books, run
+    from research.swing.data import fetch_ohlc
+    _, _, act, alt = books(E, px)
+    c = fetch_ohlc("^GSPC", "2005-01-01")["close"]; m = c.rolling(200).mean()
+    inside = (c >= m).where(m.notna()).ffill()
+    td["CONS"] = run(rets.loc[:td["CONS"].index[-1]], act["CONS"], {k: v["CONS"] for k, v in alt.items()}, inside, "DEF", cost=0)[0]
     spy = rets["SPY"].loc[td["MOD"].index[0]:]
     ev = {t: stats(td[t], spy) for t in TIERS}
     ev["SPY"] = stats(spy, spy); ev["QQQ"] = stats(rets["QQQ"].loc[spy.index[0]:], spy)

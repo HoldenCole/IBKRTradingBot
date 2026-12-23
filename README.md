@@ -84,16 +84,20 @@ months hide violent equity rebounds, because the classifier lags the low.
 MOD defines what each regime owns. CONS dilutes it with cash. AGG and VAGG add leverage, nothing else.
 The ladder is monotonic: more risk, more return, in almost every regime and era.
 
-### The matrix, version 9 (`src/portfolio/matrix.py`)
+### The matrix, version 10 (`src/portfolio/matrix.py`)
 
 Weights in percent. All holdings are ordinary ETFs.
 
 | Tier | Growth | Reflation | Stagflation | Deflation |
 |---|---|---|---|---|
-| **CONS** | SPY 40, IEF 40, GLD 20 | SPY 21, XLE 17.5, GLD 17.5, DBC 14, SHY 30 | SHY 60, duration 40 | TLT 40, SHY 25, GLD 25, SPY 10 |
+| **CONS** | SPY 36, IEF 36, GLD 18, SHY 10 | SPY 18.9, XLE 15.75, GLD 15.75, DBC 12.6, SHY 37 | SHY 64, duration 36 | TLT 36, SHY 32.5, GLD 22.5, SPY 9 |
 | **MOD** | QQQ 70, IEF 30 | SPY 30, XLE 25, GLD 25, DBC 20 | SHY 40, short energy 10, duration 50 | TLT 35, short oil 10, GLD 30, XLP 15, SPY 10 |
 | **AGG** | QLD 100 | QQQ 30, ERX 25, GLD 25, DBC 20 | SHY 25, short energy 15, duration 60 | TLT 25, short oil 15, TMF 15, GDX 30, QQQ 15 |
 | **VAGG** | TQQQ 100 | TQQQ 30, ERX 25, GLD 25, DBC 20 | SHY 15, short energy 15, duration 70 | TMF 35, TLT 5, short oil 15, GDX 30, QLD 15 |
+
+**The Conservative tier has one extra rule, checked every day.** In a Growth or Reflation month, when the S&P 500
+is below its 200-day average, CONS holds its Stagflation book. Back above, it returns to the month's book. The other
+three tiers have no daily rule. `python3 -m src.portfolio.cons_guard` prints the reading and the book to hold now.
 
 Four signals resolve those cells into the month's actual book:
 
@@ -108,16 +112,18 @@ Four signals resolve those cells into the month's actual book:
 
 ### Official numbers
 
-Matrix v9, January 2007 to September 2026, from `research/official_stats.py`
+Matrix v10, January 2007 to 21 December 2026, from `research/official_stats.py`
 (stored in `research/evidence_current.json`):
 
 | | CAGR | Sortino | Worst drawdown |
 |---|---|---|---|
-| CONS | +9.8% | 1.62 | −10.2% |
-| MOD | +15.4% | 1.73 | −14.3% |
-| AGG | +27.3% | 1.41 | −33.1% |
-| VAGG | +35.3% | 1.22 | −46.8% |
-| SPY | +11.0% | 0.69 | −55.2% |
+| CONS | +8.5% | 1.59 | −9.3% |
+| MOD | +14.9% | 1.67 | −14.3% |
+| AGG | +26.6% | 1.37 | −33.1% |
+| VAGG | +34.1% | 1.17 | −46.8% |
+| SPY | +10.6% | 0.66 | −55.2% |
+
+CONS after 5 bp a side: +7.9% / −9.3% on 2007-2026 and +10.3% / −9.4% on 1987-2006 (entry 133).
 
 **Read these honestly.** The cell contents were designed after seeing the modern sample, so tier-level numbers
 are upward-biased. What has been validated out of sample, on 1987-2006, is the framework: the switch and the
@@ -283,7 +289,7 @@ Asked for as a separate account, judged on its own. Code: `research/swing/`, log
 | Smoothing, hysteresis, confirmation delays, slower cadences, faster checkpoints | Rejected. Every delay destroys the crash exit that pays for the system |
 | Intra-month crash brake and rebound accelerator | Rejected. The brake's benefit was a one-day look-ahead error, found and retracted |
 | Daily 200-day sell trigger on the main portfolio (entry 131) | Candidate, not adopted. Smaller worst fall in both eras for 19 of 21 settings; the extra return disappears in 2007-2026 when trades are made a day late |
-| Sell triggers on the Conservative tier (entry 132) | Not adopted. CONS already earns 9-10% a year with two losing years in twenty; the 200-day trigger adds crash cover for about 0.3 points a year but did not cut the worst fall since 2007 |
+| Sell triggers on the Conservative tier (entries 132, 133) | **Adopted for CONS only in v10**, with 10% more in short Treasuries, to hold the worst fall under 10%. Other triggers and trend rules on each holding rejected |
 | Volatility targeting, leverage timing, dynamic tiers, fragile-month de-levering | Rejected. The pattern flips between eras |
 | Early-warning signals: high-yield and CCC credit, VIX term structure, yen, BOJ balance sheet, financials, valuation | Rejected. Each one either flips sign between eras or points the wrong way |
 | Bottom signals | One adopted (breadth washout, v7). Breadth thrust, vol crest, Fed easing, credit turns rejected |

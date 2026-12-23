@@ -126,7 +126,7 @@ def test_append_entry_snapshots_resolved_s_cell(tmp_path):
     allocs = json.loads(load_ledger(path).loc[0, "allocations"])
     # v6: VAGG S = 15% energy short (7.5% ERY + 7.5% SHY) + conditional TLT
     assert allocs["VAGG"] == {"SHY": 0.225, "TLT": 0.70, "ERY": 0.075}
-    assert allocs["CONS"] == {"SHY": 0.60, "TLT": 0.40}
+    assert allocs["CONS"] == {"SHY": 0.64, "TLT": 0.36}  # v10
 
 
 # ---- v5 additions: the short book and its global switch ----
@@ -254,7 +254,7 @@ def test_append_entry_snapshots_washout(tmp_path):
     assert sig["breadth"] == 0.15 and sig["breadth_washout"] is True
     allocs = json.loads(row["allocations"])
     assert allocs["MOD"]["SPY"] == 0.20
-    assert allocs["CONS"]["SPY"] == 0.10  # CONS untouched
+    assert allocs["CONS"]["SPY"] == 0.09  # CONS untouched
 
 
 def test_compute_signals_breadth():
