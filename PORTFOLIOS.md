@@ -2466,3 +2466,36 @@ With SOXL in the swing half the modern figure is +18.4% / -41%, against +21.6% /
 | six down closes in a row | 97 | +2.3% | +1.7% | ordinary |
 
 **The BTIG claim** (`research/history/btig_rally.py`, `btig_output.txt`). Quoted: up 6.6% in four days, still below the 200-day average, only 4 earlier cases since 1928, all lower 90 days later, median -7.5%. A plain reading finds 34 finished cases, median +1.8%, 56% up. By period the median is -2.6% (1928-49), +5.9% (1950-99) and +14.4% (2000 on). Across 93 nearby definitions, the 9 where every case fell all rest on one episode, March 2022. The quote does not give the filters behind its four cases, so they could not be reproduced.
+
+## Daily sell triggers on the main portfolio (2026-12-23, entry 131)
+
+User direction: research sell triggers; avoid the downside and then be in the correct portfolio on the upside. Pre-registered in `research/PREREGISTRATION_131.md`. Code: `research/sell_triggers.py` and `sell_triggers_followup.py`; output in `research/sell_triggers_output.txt`.
+
+**The earlier experiment.** It is the indices strategy of June 2026 (`New Trading Strats`, and the menu at the top of this file): in only when the price is above its 50-day average and the 50-day is above the 200-day. QQQ fell 21% at worst instead of 53%, and earned +8.5% a year instead of +16.3%. The August crash brake looked similar but was a look-ahead error.
+
+**On an index alone, sell triggers cut the worst fall in every era** (S&P 500, in or in bills, CAGR / worst fall):
+
+| | 1928-49 | 1950-86 | 1987-2006 | 2007-26 |
+|---|---|---|---|---|
+| held | -0.2% / -86% | +7.5% / -48% | +9.2% / -49% | +8.6% / -57% |
+| price above the 200-day | +5.5% / -49% | +9.9% / -14% | +8.7% / -24% | +6.1% / -21% |
+| price > 50-day > 200-day | +4.5% / -37% | +9.0% / -10% | +4.5% / -23% | +3.5% / -24% |
+
+**On the current model most of that is already done**, because the monthly regime is itself a trend exit. CAGR / worst fall / Sortino:
+
+| AGG | 1987-2006 | 2007-2026 |
+|---|---|---|
+| the model | +21.7% / -43% / 0.98 | +26.2% / -33% / 1.35 |
+| indices rule added, to bills | +13.2% / -44% / 0.66 | +14.8% / -36% / 0.91 |
+| 200-day trigger, to the defensive book | +24.7% / -39% / 1.20 | +27.7% / -29% / 1.57 |
+| the same, one session late | +22.8% / -36% / 1.11 | +23.3% / -34% / 1.29 |
+
+No trial met the written bar of a worst fall 5 points smaller in both eras. The 200-day trigger into the tier's Stagflation book came closest and is a candidate.
+
+**For it:** better on return, worst fall and Sortino for AGG and VAGG in both eras at the signal's close; fewer than 1% of 400 random timings earned more in either era; the worst fall is smaller in both eras for 19 of 21 nearby settings; a rough tax estimate (30% short-term, 15% long-term) leaves it ahead.
+
+**Against it:** one session late, the 2007-2026 return falls 2.9 points below the model; only 6 of 21 nearby settings beat the model's modern return; the gains sit in a few months (August 1998, October 1987, December 2018, January 2016); it cost 15, 9 and 13 points in 2023, 2025 and 2026; it did nothing for the falls of 1997 and February-March 2020.
+
+**Getting back in.** The best re-entry is the simple one: when the trigger clears, hold whatever book the month's regime calls for. Going back early, before the monthly regime turns, made the worst fall in 2007-2026 deeper for five of the six triggers (-34% to -55%).
+
+**On 21 December 2026** the trigger is out: SPY is just below its 200-day average. AGG's December book is QLD. Informational; the matrix is unchanged and any change is the user's decision.
