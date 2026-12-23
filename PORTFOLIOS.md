@@ -2769,3 +2769,27 @@ The matrix stays at v17. VAGG at half is a user decision.
 ## Half of the daily guard added to MOD and VAGG, matrix v18 (2026-12-23, entry 146)
 
 User decision, after entry 145. Every tier now has the daily rule: all of CONS, half of MOD, AGG and VAGG. For MOD this went against the recommendation: since 2007 it brings smaller fast falls but the same worst fall and 0.1 points a year less (0.6 less when a day late). The executor and the 3:40pm alert cover every tier, and the executor schedule is now daily whatever the tier. Starting positions with the index below its average: MOD QQQ 35, IEF 15, SHY 47.5, ERY 2.5; VAGG TQQQ 50, SHY 46.25, ERY 3.75.
+
+## How much to sell below the 200-day average (2026-12-23, entry 147)
+
+User direction. Pre-registered in `research/PREREGISTRATION_147.md`; code `research/guard_share.py`, full table in `research/guard_share_output.txt`, chart `reports/charts/how_much_to_sell.png`. After 5 bp a side, at the close; the last column is the most points behind no guard in any year since 2007.
+
+| Tier, share | 1987-2006 | 2007-2026 | 2007-2026, one session late | average fast fall | worst year |
+|---|---|---|---|---|---|
+| MOD 0% | +14.2% / -24.5% | +14.9% / -14.5% | +14.9% | -13.8% | 0 |
+| MOD 30% | +14.7% / -19.4% | +14.8% / -13.2% | +14.5% | -10.7% | -2.4 |
+| MOD 50% (live) | +15.1% / -19.4% | +14.8% / -14.4% | +14.3% | -8.6% | -4.0 |
+| MOD 100% | +15.8% / -19.4% | +14.5% / -17.2% | +13.5% | -3.3% | -8.0 |
+| AGG 0% | +23.5% / -41.9% | +27.0% / -33.4% | +27.0% | -29.7% | 0 |
+| AGG 30% | +24.5% / -37.1% | +27.5% / -29.3% | +26.8% | -24.5% | -6.1 |
+| AGG 50% (live) | +25.0% / -37.2% | +27.6% / -28.7% | +26.5% | -20.9% | -10.1 |
+| AGG 70% | +25.6% / -37.9% | +27.7% / -28.2% | +26.1% | -17.2% | -14.0 |
+| AGG 100% | +26.2% / -39.5% | +27.5% / -27.3% | +25.3% | -11.5% | -19.7 |
+| VAGG 0% | +28.8% / -59.5% | +34.7% / -46.9% | +34.7% | -43.8% | 0 |
+| VAGG 30% | +29.7% / -53.6% | +35.7% / -41.8% | +34.7% | -37.3% | -8.6 |
+| VAGG 50% (live) | +30.2% / -52.9% | +36.1% / -41.2% | +34.5% | -32.8% | -14.3 |
+| VAGG 100% | +30.8% / -55.1% | +36.0% / -39.9% | +32.9% | -20.7% | -27.7 |
+| CONS 70% | +10.0% / -10.0% | +8.1% / -9.3% | +7.9% | -4.6% | -2.4 |
+| CONS 100% (live) | +10.3% / -9.4% | +7.9% / -9.3% | +7.6% | -3.1% | -3.5 |
+
+**No share beats the live one on any tier.** Results change smoothly: each extra 10% sold takes about 2 points off AGG's average fast fall and adds about 2 points to its worst lagging year, with the yearly return almost flat. A larger share also depends more on trading at the close. Most of the reduction in the worst fall since 2007 arrives by 20-30%. The live shares stay: CONS 100%, the others 50%.
