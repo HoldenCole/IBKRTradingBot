@@ -3029,3 +3029,5 @@ None passes. The two indexes agree on most days, and since 2007 the Nasdaq's ext
 | 100% | +24.9% / -38% / 1.23 | +24.8% / -37% / 1.36 | -19% / -37% |
 
 50% has a shallower average fall in all four decades, and 38 to 75% is flat, so the exact number is not doing the work. Traded one session late the falls still improve but the return does not. From 100% QLD the 2000 replay gets 2 points worse, because of false starts. It was found by looking at a control and 25% was chosen by the user to limit lag, so it is offered, not adopted. VAGG shows the same shape.
+
+Charts: `reports/charts/guard_share_growth.png`, `guard_share_difference.png`, `guard_share_crashes.png` (code `research/guard_share_charts.py`), money split over the eight days. In that view 50% ends 1987-2006 4.6% ahead of 25%, nearly all of it from October 1987, and 2007-2026 0.4% behind; worst falls -35% against -39%, and -36% against -37%. The follow-up is a small change, mostly insurance against a 1987-type break.
