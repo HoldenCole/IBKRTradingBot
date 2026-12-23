@@ -1,6 +1,6 @@
 """Line charts: AGG and VAGG with and without the daily 200-day sell rule, and the four portfolios together.
 
-    python3 -m research.portfolio_charts
+    python3 -m research.portfolio_charts          # add --mod for the Moderate options of entry 139 only
 
 Modern engine, 5 bp a side, price-only S&P 500 for the rule, before tax. Writes reports/charts/*.png.
 """
@@ -63,7 +63,7 @@ def panel(ax, title, series, kind, ticks=None):
         ax.set_yscale("log"); ax.yaxis.set_major_locator(FixedLocator(ticks)); ax.yaxis.set_minor_locator(NullLocator())
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: usd(v)))
     x0, x1 = ends[0][1].index[0], ends[0][1].index[-1]; ax.set_xlim(x0.replace(month=1, day=1), x1)
-    ax.xaxis.set_major_locator(md.YearLocator() if (x1 - x0).days < 2000 else FixedLocator([md.date2num(x1.replace(year=k, month=1, day=1)) for k in range(2007, 2027, 3)])); ax.xaxis.set_major_formatter(md.DateFormatter("%Y"))
+    ax.xaxis.set_major_locator(md.YearLocator() if (x1 - x0).days < 2000 else FixedLocator([md.date2num(x1.replace(year=k, month=1, day=1)) for k in range(x0.year, x1.year + 1, 3)])); ax.xaxis.set_major_formatter(md.DateFormatter("%Y"))
     for lab, y, col in ends:
         ax.plot([x1], [y.iloc[-1]], "o", ms=6.5, color=col, mec="white", mew=.8, clip_on=False, zorder=9)
     return ends
@@ -111,7 +111,28 @@ def all_chart(S, path):
     fig.savefig(path, dpi=200, facecolor="white"); plt.close(fig)
 
 
+def mod_chart(path):
+    """Entry 139: Moderate now, with half its TLT in TMF, and with the sell rule, in both eras."""
+    from research.mod_max import go, setup
+    era = setup(); opt = [("With the sell rule", ("P",), ORANGE), ("With the bond change", ("S1",), AQUA), ("Now", (), BLUE)]
+    fig, ax = plt.subplots(3, 1, figsize=(9, 11.5), height_ratios=[1.2, 1.2, .75]); fig.subplots_adjust(.075, .075, .74, .865, hspace=.38)
+    head(fig, "Moderate: what each change would have done", "The bond change adds a little in both periods. The sell rule helped before 2007 and cost since.")
+    R = {n: [(l, go(e, k).loc[:"2006" if n == "1987-2006" else None], c, 2) for l, k, c in opt] for n, e in era.items()}
+    ends = [panel(ax[0], "$1 invested in January 1987, to the end of 2006", R["1987-2006"], "log", [1, 2, 5, 10]), panel(ax[1], "$1 invested in January 2007, to 21 December 2026", R["2007-2026"], "log", [1, 2, 5, 10])]
+    bare(ax[2], "Worst fall from a high", "y"); ax[2].grid(False); ax[2].set_yticks([]); ax[2].spines["bottom"].set_visible(False); ax[2].set_ylim(-32, 0); ax[2].xaxis.tick_top()
+    for g, n in enumerate(R):
+        for i, (l, q, c, _) in enumerate(R[n][::-1]):
+            v = stats(q)["maxDD"] * 100; x = g + (i - 1) * .2; ax[2].bar(x, v, .17, color=c); ax[2].text(x, v - 1.2, f"{v:.0f}%", ha="center", va="top", fontsize=11)
+    ax[2].set_xticks([0, 1], ["1987 to 2006", "2007 to 2026"], color=INK); ax[2].tick_params(length=0)
+    h, l = ax[0].get_legend_handles_labels(); fig.legend(h[::-1], l[::-1], loc="upper left", bbox_to_anchor=(.066, .93), ncol=3, frameon=False, fontsize=11, handlelength=1.6)
+    fig.canvas.draw()
+    for a, e in zip(ax, ends): end_labels(a, e, lambda lab, y: f"{lab}  ${y.iloc[-1]:.2f}", .08)
+    fig.text(.075, .02, "Past prices replayed, after trading costs, before tax. Sell rule: every switch made at the close.", fontsize=9.5, color=MUTE); fig.savefig(path, dpi=200, facecolor="white"); plt.close(fig)
+
+
 if __name__ == "__main__":
+    import sys
+    if "--mod" in sys.argv: OUT.mkdir(parents=True, exist_ok=True); mod_chart(OUT / "moderate_options.png"); sys.exit()
     off, on, spy = data(); OUT.mkdir(parents=True, exist_ok=True)
     for n, r in [*((f"{t} without", r) for t, r in off.items()), *((f"{t} with", r) for t, r in on.items()), ("S&P 500", spy)]:
         s = stats(r); print(f"{n:14s} {s['CAGR']:+.1%} / {s['maxDD']:.1%}  $1 = {(1 + r).prod():.2f}, since 2023 {(1 + r.loc['2023':]).prod():.2f}")

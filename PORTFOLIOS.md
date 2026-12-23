@@ -2650,3 +2650,29 @@ User decision, for the reason in entry 137: the tier is only about gains. The gu
 Ahead in 5 calendar years since 2007 and behind in 10. **What is given up is real:** over both full eras the guard returned more and fell less when traded at the close, all of it from a few bad years (2010 +32% against -11%, 2016 +18% against -4%, 2018 -5% against -22%, 2022 -12% against -31%).
 
 CONS is the only tier with a daily rule, and the 3:40pm alert covers CONS only.
+
+## The Moderate tier: options (2026-12-23, entry 139)
+
+User direction: look at what to do for MOD. Pre-registered in `research/PREREGISTRATION_139.md`. Code: `research/mod_max.py`, `research/mod_mix.py`; outputs beside them. After 5 bp a side, CAGR / worst fall:
+
+| | 1987-2006 | 2007-2026 | bar |
+|---|---|---|---|
+| MOD now | +13.4% / -24.5% | +14.5% / -14.5% | |
+| Growth: QQQ 85, IEF 15 | +14.3% / -25.3% | +15.4% / -16.8% | no, 2.3 points deeper |
+| Growth: QQQ 100 | +15.1% / -26.9% | +16.3% / -19.1% | no |
+| Growth: 15% gold for half the bonds | +13.5% / -25.3% | +14.7% / -14.2% | no |
+| Reflation: QQQ for SPY | +14.2% / -27.4% | +14.8% / -14.9% | no |
+| **Stagflation: half the TLT in TMF** | **+14.2% / -24.5%** | **+14.9% / -14.5%** | passes, more return |
+| Deflation: QQQ for SPY | +13.3% / -24.5% | +14.9% / -14.8% | no |
+| 200-day guard, at the close | +15.2% / -19.4% | +13.8% / -15.5% | no |
+| 200-day guard, one session late | +13.6% / -23.0% | +12.9% / -14.6% | no |
+| Bond change plus guard | +15.8% / -19.4% | +14.5% / -17.2% | no |
+| Half AGG, half CONS | +17.6% / -25.4% | +17.8% / -19.9% | no, falls too deep |
+
+**The bond change is small.** It acts only in Stagflation months with bonds in an uptrend. Since 2007 nearly all of the gain is 2011 (+29% against +21%); in the older era it is spread over 1990, 2000, 2002, 2003 and 2004.
+
+**The guard does not suit MOD.** It would have turned 1987 from -7% to +14%, but since 2007 it returns less and does not reduce the worst fall.
+
+**Mixing AGG and CONS (follow-up, chosen after seeing the results).** 35% AGG and 65% CONS with its guard: +15.5% / -20.1% and +14.9% / -15.6%. Better before 2007, no better since, and it needs the daily check.
+
+Nothing is adopted. The matrix stays at v15 until the user decides.
