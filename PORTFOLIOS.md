@@ -2411,3 +2411,35 @@ Limits: the puts returned only 40 to 60 cents on the dollar; the maximum drawdow
 **The dip signal before 1990.** Unlevered, no costs and no regime gate, the average trade on the S&P 500 was about zero or negative from the 1920s to the 1940s and in the 1960s and 1970s, +0.1% in the 1950s and 1980s, and +0.67%, +0.50%, +0.25%, +0.52% in the 1990s, 2000s, 2010s and 2020s. In the 1960s and 1970s a down day tended to be followed by another (day-to-day correlation +0.15 and +0.25); since 2000 it has been the reverse. At 3x without the gate the plan lost 95% or more in both early periods. The gate's inputs do not exist that far back, so the gated plan cannot be tested there. The edge belongs to the modern market and could fade; the live plan should be judged against its log.
 
 **Status.** Nothing changed. The triggered 15% put is a candidate and the user's decision.
+
+## Moving-average sell triggers on 3x funds, with the swing trade for the down phase (2026-12-23, entry 129)
+
+User direction: an earlier project of theirs went to cash when one moving average crossed below another; the swing method might avoid the downside or earn from it. Pre-registered in `research/swing/PREREGISTRATION_129.md`. Code: `research/swing/study_ma_cross.py` and `ma_cross_followup.py`; output in `research/swing/ma_cross_output.txt`. Idle cash earns bills in every row, so the swing plan reads higher here than in earlier entries.
+
+| 3x S&P 500, CAGR / maximum drawdown | 2000-26 | 1950-86 |
+|---|---|---|
+| buy and hold | +6.1% / -98% | +3.9% / -97% |
+| in the fund above the 200-day average, else cash | +11.5% / -52% | +14.9% / -55% |
+| 50/200 cross, else cash | +13.8% / -76% | +12.7% / -58% |
+| 10/50 cross, else cash | +7.0% / -71% | +7.6% / -62% |
+| swing plan | +12.9% / -38% | -1.9% / -84% (no gate) |
+
+**What passed.** Against holding the 3x fund, the triggers avoid the downside on the S&P 500 (Treasuries in the down phase, 5 of 5 pairs; cash 3 of 5) and on chips (cash 5, swing 4, Treasuries 5). On the Nasdaq-100 no version passed, because holding won in 1986-2000. Nothing beat the swing plan in all three modern periods: on tech and chips every trend rule lost heavily in 2000-06 or fell more than 60%.
+
+**Slow crosses are late.** The 20/200 and 50/200 crosses were still in the fund on 19 October 1987 and fell 76% in 2017-26. Price against its 200-day average was out before 1987 and before 16 of the 19 one-day falls of 6% or more since 1950. It switches about 7 times a year.
+
+**The down phase.** Swing trades beat cash on the Nasdaq-100 and chips, not reliably on the S&P 500, and they bring the October 1987 risk back. Treasuries helped since 2000 and hurt in 1950-86, when yields rose. Shorting chips was worse than cash for every pair.
+
+**Real SOXL since June 2011** ($1,000 plus $150 a month): swing plan $370,265 / -46%. The trend rules with swing trades in the down phase range from $250,657 to $1,356,822, with falls of 82% to 90%. That spread between similar rules, and the losses of 87% to 99% in 2000-06, are the reason not to pick the best one.
+
+**Post-hoc lead: half and half.** Trend rules worked in the decades when dips did not, and dips have worked since. Half in the 200-day rule on 3x S&P 500 (cash otherwise) and half in the 3x swing plan:
+
+| | 2000-26 | 1987-95 | 1950-86 |
+|---|---|---|---|
+| swing plan alone | +12.9% / -38% | +4.0% / -66% | -1.9% / -84% |
+| trend alone | +11.5% / -52% | +11.7% / -50% | +14.9% / -55% |
+| half and half | +13.6% / -37% | +10.1% / -51% | +7.2% / -50% |
+
+With SOXL in the swing half the modern figure is +18.4% / -41%, against +21.6% / -46% for SOXL swing alone. This was built after seeing the results, so it is a lead, not a pass.
+
+**State on 21 December 2026.** All five pairs are in the sell state on the Nasdaq-100 and chips, and four of five on the S&P 500 (only 50/200 is up). Informational. Nothing changed.
