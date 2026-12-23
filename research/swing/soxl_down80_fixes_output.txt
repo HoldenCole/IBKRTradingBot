@@ -1,0 +1,25 @@
+base a third at the double    80%: 12 cases, average 1.47x, middle 1.67x, winners 67%, worst 0.00x | before 2010 1.30x worst 0.00x, after 1.97x worst 1.03x
+      Oct87:0.43x(low 0.29) Jan96:0.85x(low 0.37) Oct96:3.22x(low 1.00) Dec97:1.84x(low 0.22) May00:1.77x(low 1.00) Jul00:0.00x(low 0.00) Jun03:1.71x(low 0.80) Sep04:1.63x(low 0.98) Mar08:0.25x(low 0.08) Mar20:2.73x(low 0.98) Jun22:1.03x(low 0.51) Apr25:2.16x(low 0.72) Nov26:0.98x(low 0.74)open
+base a third at the double    70%: 16 cases, average 1.13x, middle 1.21x, winners 62%, worst 0.00x | before 2010 1.01x worst 0.00x, after 1.48x worst 0.71x
+base a third at the double    90%: 6 cases, average 1.45x, middle 1.11x, winners 50%, worst 0.00x | before 2010 1.34x worst 0.00x, after 2.01x worst 2.01x
+V1   half at the double       80%: 12 cases, average 1.46x, middle 1.72x, winners 67%, worst 0.00x | before 2010 1.30x worst 0.00x, after 1.93x worst 1.03x
+      Oct87:0.43x(low 0.29) Jan96:0.85x(low 0.37) Oct96:2.94x(low 1.00) Dec97:1.90x(low 0.22) May00:1.88x(low 1.00) Jul00:0.00x(low 0.00) Jun03:1.81x(low 0.80) Sep04:1.63x(low 0.98) Mar08:0.25x(low 0.08) Mar20:2.61x(low 0.98) Jun22:1.03x(low 0.51) Apr25:2.15x(low 0.72) Nov26:0.98x(low 0.74)open
+V1   half at the double       70%: 16 cases, average 1.15x, middle 1.21x, winners 62%, worst 0.00x | before 2010 1.05x worst 0.00x, after 1.46x worst 0.71x
+V1   half at the double       90%: 6 cases, average 1.38x, middle 1.11x, winners 50%, worst 0.00x | before 2010 1.25x worst 0.00x, after 2.01x worst 2.01x
+V2   wait for the 50-day      80%: 12 cases, average 1.10x, middle 0.94x, winners 50%, worst 0.00x | before 2010 1.08x worst 0.00x, after 1.18x worst 0.77x
+      Dec87:0.63x(low 0.43) Feb96:0.57x(low 0.25) Oct96:3.14x(low 1.00) Jan98:1.63x(low 0.18) Jun00:0.70x(low 0.70) Aug00:0.00x(low 0.00) Jun03:1.71x(low 0.80) Sep04:1.12x(low 0.77) Apr08:0.22x(low 0.07) Apr20:1.32x(low 0.76) Jul22:0.77x(low 0.38) May25:1.46x(low 0.92)
+V2   wait for the 50-day      70%: 14 cases, average 1.00x, middle 1.06x, winners 57%, worst 0.00x | before 2010 0.93x worst 0.00x, after 1.16x worst 0.77x
+V2   wait for the 50-day      90%: 6 cases, average 1.41x, middle 1.27x, winners 67%, worst 0.01x | before 2010 1.46x worst 0.01x, after 1.16x worst 1.16x
+V3   wait for the 200-day     80%: 12 cases, average 1.28x, middle 0.98x, winners 33%, worst 0.83x | before 2010 1.40x worst 0.89x, after 0.94x worst 0.83x
+      Apr89:0.95x(low 0.95) Oct96:0.96x(low 0.96) Nov96:2.55x(low 1.00) Nov98:2.00x(low 0.97) Jun00:0.89x(low 0.89) May03:0.93x(low 0.93) Jun03:1.71x(low 0.80) Feb05:0.95x(low 0.95) Jul09:1.63x(low 1.00) Jun20:0.99x(low 0.99) Feb23:0.83x(low 0.83) Jun25:1.00x(low 1.00)
+V3   wait for the 200-day     70%: 16 cases, average 1.03x, middle 0.95x, winners 19%, worst 0.65x | before 2010 1.06x worst 0.65x, after 0.95x worst 0.83x
+V3   wait for the 200-day     90%: 6 cases, average 1.22x, middle 0.95x, winners 33%, worst 0.83x | before 2010 1.29x worst 0.93x, after 0.83x worst 0.83x
+V4   buy in three steps       80%: 12 cases, average 1.31x, middle 1.25x, winners 75%, worst 0.00x | before 2010 1.27x worst 0.00x, after 1.44x worst 1.35x
+      Oct87:0.79x(low 0.54) Jan96:1.09x(low 0.66) Oct96:1.74x(low 1.00) Dec97:3.46x(low 0.54) May00:1.26x(low 1.00) Jul00:0.00x(low 0.00) Jun03:1.24x(low 0.93) Sep04:1.21x(low 0.99) Mar08:0.60x(low 0.19) Mar20:1.58x(low 0.99) Jun22:1.35x(low 0.84) Apr25:1.39x(low 0.91) Nov26:0.99x(low 0.91)open
+V4   buy in three steps       70%: 16 cases, average 1.12x, middle 1.14x, winners 75%, worst 0.00x | before 2010 1.05x worst 0.00x, after 1.34x worst 1.01x
+V4   buy in three steps       90%: 7 cases, average 1.26x, middle 1.39x, winners 71%, worst 0.00x | before 2010 1.23x worst 0.00x, after 1.33x worst 1.11x
+V1 half at the double eras [False, False] other levels [np.True_, np.False_] no
+V2 wait for the 50-day eras [False, False] other levels [np.False_, np.False_] no
+V3 wait for the 200-day eras [True, False] other levels [np.False_, np.False_] no
+V4 buy in three steps eras [False, False] other levels [np.False_, np.False_] no
+now: price -0.867 from the high; 50-day at 0.453 and 200-day at 2.023 relative to the price
