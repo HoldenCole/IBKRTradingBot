@@ -1,4 +1,4 @@
-"""Playbook matrix v17 — locked allocation per (risk tier, quadrant).
+"""Playbook matrix v18 — locked allocation per (risk tier, quadrant).
 
 Design rules (PORTFOLIOS.md): MOD defines WHAT each regime owns; CONS
 dilutes with cash; AGG/VAGG escalate octane only. v3 changes (validated
@@ -116,6 +116,9 @@ v17 change (Aggressive tier only, PORTFOLIOS.md entries 143-144, user
 decision): AGG gets half of the daily guard. In a Growth or Reflation month
 with the S&P 500 below its 200-day average, half of AGG moves to its
 Stagflation book. No cell changes. src/portfolio/daily_guard.py holds it.
+
+v18 change (Moderate and Very Aggressive, PORTFOLIOS.md entries 145-146,
+user decision): the same half guard as AGG. Every tier now has a daily rule.
 """
 
 from __future__ import annotations
@@ -126,7 +129,7 @@ G, R, Q_S, D = Quadrant.GROWTH, Quadrant.REFLATION, Quadrant.STAGFLATION, Quadra
 
 _MOD_R = {"SPY": 0.30, "XLE": 0.25, "GLD": 0.25, "DBC": 0.20}
 
-MATRIX_VERSION = "v17"
+MATRIX_VERSION = "v18"
 
 # Global switch for the short book. OFF -> every short placeholder
 # resolves to its long fallback, restoring the v4 long-only cells.

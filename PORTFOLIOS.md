@@ -2765,3 +2765,7 @@ User direction, after AGG adopted it. Pre-registered in `research/PREREGISTRATIO
 MOD gains nothing since 2007 beyond smaller fast falls: the same worst fall, slightly less return, and 0.6 points a year less when a day late. CONS at half breaks its 10% limit.
 
 The matrix stays at v17. VAGG at half is a user decision.
+
+## Half of the daily guard added to MOD and VAGG, matrix v18 (2026-12-23, entry 146)
+
+User decision, after entry 145. Every tier now has the daily rule: all of CONS, half of MOD, AGG and VAGG. For MOD this went against the recommendation: since 2007 it brings smaller fast falls but the same worst fall and 0.1 points a year less (0.6 less when a day late). The executor and the 3:40pm alert cover every tier, and the executor schedule is now daily whatever the tier. Starting positions with the index below its average: MOD QQQ 35, IEF 15, SHY 47.5, ERY 2.5; VAGG TQQQ 50, SHY 46.25, ERY 3.75.

@@ -32,7 +32,7 @@ def after(rows):
 def test_first_run_then_silent_until_the_line_is_crossed(tmp_path):
     msg, rows = check(market(99), ny(23)); assert msg.startswith("SWITCH") and "first reading" in msg
     assert "hold SHY 100%" in msg and "Aggressive (AGG), first reading: hold QLD 50%, SHY 46.25%, ERY 3.75%" in msg
-    assert [r["tier"] for r in rows] == ["CONS", "AGG"]  # no other tier has a daily rule
+    assert [r["tier"] for r in rows] == ["CONS", "MOD", "AGG", "VAGG"]
     a.record(rows, tmp_path / "s.csv"); last = a.last_books(tmp_path / "s.csv")
     msg, rows = check(market(98), ny(23), last); assert msg.startswith("QUIET") and rows == []
     msg, rows = check(market(101), ny(23), last); assert msg.startswith("SWITCH") and "back above" in msg and "SPY 36%" in msg and "was SHY 100%" in msg and "hold QLD 100%" in msg

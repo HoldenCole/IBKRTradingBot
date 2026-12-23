@@ -133,8 +133,13 @@ def test_dust_deltas_skipped(ledger, tmp_path):
                  for t, w in ALLOCS["MOD"].items()}
     broker = FakeBroker(cash=40.0, positions=positions)
     report = run(broker, ledger, tmp_path, tier="MOD", execute=True)
-    assert report.results == []
-    assert len(report.skipped) == 4
+    assert report.results == [] and broker.executed == []
+    # one holding is well short: it is bought, the few-dollar gaps are left alone
+    short = next(iter(positions)); positions[short] = Position(quantity=1.0, market_value=positions[short].market_value - 1000)
+    broker = FakeBroker(cash=1040.0, positions=positions)
+    report = run(broker, ledger, tmp_path, tier="MOD", execute=True)
+    assert [(r.ticker, r.action) for r in report.results] == [(short, "BUY")]
+    assert len(report.skipped) == 3
 
 
 def test_stale_ledger_aborts_when_logger_cannot_fill(ledger, tmp_path, monkeypatch):

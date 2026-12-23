@@ -1,7 +1,7 @@
-"""The 3:40pm alert: speaks only when Conservative or Aggressive should switch books (TESTS.md entries 135, 144).
+"""The 3:40pm alert: speaks only when a portfolio should switch books (TESTS.md entries 135, 144, 146).
 
 Run on trading days shortly before the close. It works out the book each guarded tier
-should hold (month book, or below the 200-day average the defensive book: all of CONS, half of AGG) and compares it with
+should hold (month book, or below the 200-day average the defensive book: all of CONS, half of the others) and compares it with
 the last book it announced, kept in state/guard_alerts.csv. A new month's book counts as a
 switch too. It places no orders.
 
@@ -34,7 +34,7 @@ NY = ZoneInfo("America/New_York")
 PATH = Path(__file__).resolve().parents[2] / "state" / "guard_alerts.csv"
 FIELDS = ["announced_at", "tier", "month", "quadrant", "matrix", "side", "spx", "average", "book"]
 MAX_PRICE_AGE = timedelta(minutes=20)
-NAMES = {"CONS": "Conservative", "AGG": "Aggressive"}
+NAMES = {"CONS": "Conservative", "MOD": "Moderate", "AGG": "Aggressive", "VAGG": "Very Aggressive"}
 
 
 @dataclass(frozen=True)
