@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfolio plan</title>
-<meta name="claude:search" content="A private trading dashboard for a rule-based ETF portfolio. It says whether to trade today and lists the orders in whole shares, then shows the signals behind it, the holdings against their targets and the plan's rules. White page with one full-width coloured band that carries today's instruction. Also called a portfolio tracker or signal dashboard.">
+<meta name="claude:search" content="A private trading dashboard for a rule-based ETF portfolio. It says whether to trade today and lists the orders in dollars, then shows the signals behind it, the holdings against their targets and the plan's rules. White page with one full-width coloured band that carries today's instruction. Also called a portfolio tracker or signal dashboard.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d110f);--ink:light-dark(#0b0b10,#eef2ef);--mute:light-dark(#5d6366,#9aa5a0);--line:light-dark(#dfe3e1,#29302c);--soft:light-dark(#f3f6f4,#161c19);--idle:light-dark(#00a862,#0a8a55);--go:light-dark(#d9271b,#c62f24);--wait:light-dark(#f2b01e,#d99a10);--off:light-dark(#30363a,#3a4246);--c1:light-dark(#257de0,#4b9bf0);--c2:light-dark(#c98500,#e0a52a);--c3:light-dark(#d9383a,#f0666a)}
@@ -49,7 +49,7 @@ footer{padding:22px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </div></header>
 <main class="in">
   <section id="orders" hidden><div class="head"><div><h2 id="otitle"></h2><p class="mute" id="osub"></p></div><button id="copy" type="button">Copy list</button></div>
-    <table><thead><tr><th>Order</th><th class="l">Fund</th><th>Shares</th><th>About</th><th class="x">Target</th></tr></thead><tbody id="olist"></tbody></table><p class="note" id="onote"></p></section>
+    <table><thead><tr><th>Order</th><th class="l">Fund</th><th>Amount</th><th>About</th><th class="x">Target</th></tr></thead><tbody id="olist"></tbody></table><p class="note" id="onote"></p></section>
   <section><h2>The signals</h2><p class="mute" id="ssub"></p>
     <div class="sig"><div><p class="lab">200-day average</p><p class="big" id="g200">&nbsp;</p><p class="mute" id="t200"></p></div>
       <div><p class="lab">200-week average</p><p class="big" id="gweek">&nbsp;</p><p class="mute" id="tweek"></p></div>
@@ -123,21 +123,22 @@ function words(d, c, s) {
   if (d.kind === 'cash') return ['Stay in cash', `The plan starts on ${long(S.start)}. ${A ? 'Below is what the first buy looks like today.' : 'Nothing to place before then.'}`];
   if (d.kind === 'noaccount') return ['Connect IBKR', 'The signals are up to date, but the page needs your account to work out the orders.'];
   if (d.kind === 'nothing') return ['Nothing to do', `You hold what the plan says: ${name[s.tier]}, with the S&P 500 ${side} its 200-day average.` + (d.flip ? ` It has crossed the average today, so look again at ${hm(d.check.min)}.` : '')];
+  if (d.topup) { const t = `You have ${usd(A.cash)} of spare cash to invest.`; return d.kind === 'now' ? ['Trade now', `${t} Place the buys below before ${hm(c.end)} New York.`] : d.kind === 'today' ? ['Trade today', `${t} Come back at ${hm(d.check.min)} New York for the final list.`] : ['Trade next session', `${t} Place the buys on ${long(d.check.date)} from ${hm(d.check.min)} New York.`]; }
   const act = `Hold ${mon(d.month.month)}'s ${side === 'above' ? 'mix' : 'defensive mix'}. The S&P 500 is ${pct(Math.abs(now.gap), 1)} ${side} its 200-day average. ${why}`;
   return d.kind === 'now' ? ['Trade now', `Place these before ${hm(c.end)} New York. ${act}`] : d.kind === 'today' ? ['Trade today', `Come back at ${hm(d.check.min)} New York for the final list, then place it before the close. ${act}`] : ['Trade next session', `Place these on ${long(d.check.date)} from ${hm(d.check.min)} New York. ${act}`];
 }
 
 function draw() {
-  if (!S) return; const ms = Date.now(), c = P.clock(ms), s = P.signals(S, bars, live && { ...live, now: ms }, c), d = P.decide(S, s, A, price, c), [h, w] = words(d, c, s);
+  if (!S) return; const ms = Date.now(), c = P.clock(ms), s = P.signals(S, bars, live && { ...live, now: ms }, c), d = P.decide(S, s, A, c), [h, w] = words(d, c, s);
   $('band').dataset.k = d.kind; put('say', h); put('why', w); put('clock', `${long(c.date)}, ${hm(c.min)} New York, market ${c.open ? 'open' : 'closed'}`); put('check', `${long(d.check.date)}, ${hm(d.check.min)}`); put('month', long(P.monthEnd(c.date)));
   document.title = h + ' · Portfolio plan';
   const show = d.orders && d.orders.length && d.kind !== 'nothing'; $('orders').hidden = !show;
   if (show) {
-    const body = $('olist'); body.replaceChildren(); let spend = 0, ok = d.priced;
-    for (const o of d.orders) { const r = el('tr'), v = o.shares != null && o.price ? o.shares * o.price : null; if (v) spend += v * (o.act === 'Buy' ? 1 : 0); const a = el('td'); a.append(el('span', 'act ' + o.act, o.act)); const f = el('td', 'l'); f.append(el('b', '', o.t), el('small', '', S.funds[o.t] || '')); r.append(a, f, el('td', '', o.shares == null ? 'no price' : (+o.shares.toFixed(4)).toLocaleString('en-US')), el('td', '', v == null ? '' : usd(v)), el('td', 'x', pct(o.w, 1))); body.append(r); }
-    const plan = d.kind === 'cash', tiny = Object.entries(d.target).filter(([t, x]) => !A.held[t] && price[t] && x * d.equity * .995 < price[t]).map(x => x[0]); put('otitle', plan ? 'The first buy, if it were today' : 'Your orders'); put('osub', plan ? `${mon(d.month.month)}'s mix${d.final ? '' : ', provisional until the month ends'}, for ${name[s.tier]}. Not an order yet.` : 'Sells first, then buys.');
-    put('onote', (ok ? `Buys come to about ${usd(spend)}. ` : 'Some prices are missing, so share counts are incomplete. ') + 'Whole shares, with half a percent kept in cash. Use limit orders near the current price.' + (tiny.length ? ` ${tiny.join(', ')} left out: the slice is smaller than one share.` : '') + (A.open ? ` You already have ${A.open} open order${A.open > 1 ? 's' : ''} in IBKR: check those first.` : '') + (A.saved ? ` ${A.saved} saved order instruction${A.saved > 1 ? 's are' : ' is'} waiting in IBKR.` : ''));
-    copyText = d.orders.filter(o => o.shares).map(o => `${o.act} ${o.shares} ${o.t}`).join('\n');
+    const plan = d.kind === 'cash', body = $('olist'), sells = d.orders.some(o => o.act === 'Sell'), buys = d.orders.filter(o => o.act === 'Buy').reduce((x, o) => x + o.usd, 0), qty = o => o.all ? o.qty : price[o.t] ? o.usd / price[o.t] : null, sh = o => qty(o) == null ? '' : (+qty(o).toFixed(o.all ? 4 : 2)).toLocaleString('en-US', { maximumFractionDigits: 4 }) + ' shares'; body.replaceChildren();
+    for (const o of d.orders) { const r = el('tr'), a = el('td'), f = el('td', 'l'), m = el('td'); a.append(el('span', 'act ' + o.act, o.act)); f.append(el('b', '', o.t), el('small', '', S.funds[o.t] || '')); m.append(el('b', '', o.all ? 'All of it' : usd(o.usd))); r.append(a, f, m, el('td', '', sh(o)), el('td', 'x', pct(o.w, 1))); body.append(r); }
+    put('otitle', plan ? 'The first buy, if it were today' : 'Your orders'); put('osub', plan ? `${mon(d.month.month)}'s mix${d.final ? '' : ', provisional until the month ends'}, for ${name[s.tier]}. Not an order yet.` : d.topup ? 'Your holdings are right. This puts the spare cash to work.' : sells ? 'Sell first. Once those fill, press Refresh and the buys resize to your real cash.' : 'Fully invested, nothing borrowed.');
+    put('onote', `Buys come to ${usd(buys)}. In IBKR, switch the order quantity from shares to USD and type the amount. Fractional trading must be on in your IBKR settings.` + (A.open ? ` You already have ${A.open} open order${A.open > 1 ? 's' : ''} in IBKR: check those first.` : '') + (A.saved ? ` ${A.saved} saved order instruction${A.saved > 1 ? 's are' : ' is'} waiting in IBKR.` : ''));
+    copyText = d.orders.map(o => `${o.act} ${o.all ? 'all ' + o.qty + ' shares of' : usd(o.usd) + ' of'} ${o.t}`).join('\n');
   }
   const v = s.now || s.close, m = d.month || S.now, G = { GROWTH: 'Growth', REFLATION: 'Reflation', STAGFLATION: 'Stagflation', DEFLATION: 'Deflation' };
   put('ssub', `S&P 500 at ${v.price.toLocaleString('en-US', { maximumFractionDigits: 0 })}, ${s.now ? `live, ${s.now.age} min old` : 'close of ' + long(s.close.date)}.`);
@@ -156,7 +157,8 @@ function account(d) {
   put('asub', 'Live from IBKR. The bar is what you hold, the line is the target.'); const eq = d.equity ?? A.equity, start = d.kind === 'cash', T = start ? {} : d.target || {}, rows = [...new Set([...Object.keys(T), ...Object.keys(A.held)])].map(t => [t, S.funds[t], (A.held[t]?.value || 0) / eq, T[t] || 0]).sort((a, b) => b[3] - a[3] || b[2] - a[2]);
   rows.push(['Cash', '', A.cash / eq, start ? 1 : 0]); const top = Math.max(...rows.map(r => Math.max(r[2], r[3])), .01);
   for (const [t, f, w, g] of rows) { const r = el('div', 'r'), l = el('div'), b = el('div', 'bar'), i = el('i'), u = el('u'); l.append(el('b', '', t), el('small', '', f || '')); i.style.width = Math.max(0, Math.min(100, w / top * 100)) + '%'; u.style.insetInlineStart = g / top * 100 + '%'; b.append(i, u); const v = el('div', 'v num', pct(w, 1)); v.append(el('small', '', `target ${pct(g, 1)}`)); r.append(l, b, v); box.append(r); }
-  const o = Object.keys(A.other); if (o.length) { warn.hidden = false; warn.textContent = (fail ? fail + ' ' : '') + `Not part of the plan and left out of every number above except the total: ${o.join(', ')}.`; }
+  if (A.cash < -1) { warn.textContent = (warn.hidden ? '' : warn.textContent + ' ') + `You are borrowing ${usd(-A.cash)} from IBKR. The plan never uses margin.`; warn.hidden = false; }
+  const o = Object.keys(A.other); if (o.length) { warn.textContent = (warn.hidden ? '' : warn.textContent + ' ') + `Not part of the plan and left out of every number above except the total: ${o.join(', ')}.`; warn.hidden = false; }
 }
 
 function chart() {

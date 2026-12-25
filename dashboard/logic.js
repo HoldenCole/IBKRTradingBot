@@ -3,7 +3,7 @@
 (function (root) {
   const SHUT = new Set(['2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24']);
   const EARLY = new Set(['2026-12-24', '2027-11-26']);
-  const HOLD = 252, BAND = 0.05, BUFFER = 0.005, WINDOW = 20;
+  const HOLD = 252, BAND = 0.05, RESERVE = 0.001, IDLE = 0.01, TINY = 0.0025, WINDOW = 20;
   const day = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const dow = s => new Date(s + 'T12:00:00Z').getUTCDay();
   const trading = s => dow(s) > 0 && dow(s) < 6 && !SHUT.has(s);
@@ -35,36 +35,33 @@
     return { close, now, fresh, need, under, warning: under >= 20, since, touch, tier: since < HOLD ? 'AGG' : 'HALF' };
   }
 
-  // Dollar deltas as in order_calc.build_orders, then whole shares.
-  function orders(weights, equity, held, cash, prices) {
-    equity *= 1 - BUFFER; const out = [];
+  // Dollar orders with the sell band of order_calc.build_orders. Buys are then scaled to the cash there really is, so the
+  // account ends fully invested and never borrows; buys under a quarter of a percent are dropped and their money shared out.
+  function orders(weights, equity, held, cash, topup) {
+    const goal = equity * (1 - RESERVE), have = cash - equity * RESERVE, out = [];
     for (const t of new Set([...Object.keys(weights), ...Object.keys(held)])) {
-      const w = weights[t] || 0, target = w * equity, h = held[t] || { qty: 0, value: 0 }, delta = target - h.value;
-      let act = delta > 0 ? 'Buy' : delta < 0 ? 'Sell' : 'Hold'; if (act === 'Sell' && -delta < BAND * equity && w > 0) act = 'Hold';
-      out.push({ t, w, target, have: h.value, qty: h.qty, delta, act, price: prices[t] ?? (h.qty ? h.value / h.qty : null) });
+      const w = weights[t] || 0, h = held[t] || { qty: 0, value: 0 }, delta = w * goal - h.value;
+      let act = delta > 0 ? 'Buy' : delta < 0 ? 'Sell' : 'Hold'; if (act === 'Sell' && (topup || -delta < BAND * goal && w > 0)) act = 'Hold';
+      out.push({ t, w, qty: h.qty, value: h.value, delta, act });
     }
-    const short = sum(out.filter(o => o.act !== 'Hold').map(o => o.delta)) - Math.max(equity - sum(Object.values(held).map(h => h.value)), 0);
-    if (short > 0.01 * equity) for (const o of out) if (o.act === 'Hold' && o.delta < 0) o.act = 'Sell';
-    for (const o of out) o.shares = o.act === 'Hold' ? 0 : o.price == null ? null : o.act === 'Buy' ? Math.floor(o.delta / o.price + 1e-9) : o.w === 0 ? o.qty : Math.min(o.qty, Math.round(-o.delta / o.price));
-    const priced = out.every(o => o.shares !== null);
-    if (priced) {                                             // rounding must never spend more than there is
-      const left = () => cash + sum(out.map(o => o.shares * (o.price || 0) * (o.act === 'Sell' ? 1 : -1)));
-      while (left() < 0) { const b = out.filter(o => o.act === 'Buy' && o.shares > 0).sort((a, z) => z.shares * z.price - a.shares * a.price)[0]; if (!b) break; b.shares--; }
-    }
-    const rank = o => o.act === 'Sell' ? 0 : o.act === 'Buy' ? 1 : 2;
-    return { priced, list: out.filter(o => o.shares !== 0).sort((a, b) => rank(a) - rank(b) || Math.abs(b.delta) - Math.abs(a.delta)) };
+    const total = a => sum(out.filter(o => o.act === a).map(o => Math.abs(o.delta)));
+    if (!topup && total('Buy') - total('Sell') - have > 0.01 * goal) for (const o of out) if (o.act === 'Hold' && o.delta < 0) o.act = 'Sell';
+    for (const o of out) { o.all = o.act === 'Sell' && o.w === 0; o.usd = o.act === 'Sell' ? o.all ? o.value : Math.round(-o.delta) : 0; }
+    const money = Math.max(0, have + sum(out.map(o => o.usd)));
+    let buys = out.filter(o => o.act === 'Buy'); const big = buys.filter(o => o.delta * Math.min(1, money / total('Buy')) >= TINY * goal); if (big.length) buys = big;
+    const want = sum(buys.map(o => o.delta)); for (const o of buys) o.usd = Math.floor(o.delta * money / want + 1e-6);
+    return out.filter(o => o.usd > 0).sort((a, b) => (a.act === 'Buy') - (b.act === 'Buy') || b.usd - a.usd);
   }
 
   const gap = (a, b) => sum([...new Set([...Object.keys(a), ...Object.keys(b)])].map(t => Math.abs((a[t] || 0) - (b[t] || 0))));
   // Is the account already in this book, give or take price moves? Compared with every other book it could have come from.
-  // A slice too small for one whole share does not count as missing.
-  function settled(target, held, equity, others, prices) {
+  function settled(target, held, equity, others) {
     const w = Object.fromEntries(Object.entries(held).map(([t, h]) => [t, h.value / equity])), d = gap(w, target);
-    if (Object.entries(target).some(([t, x]) => x >= 0.02 && !(w[t] > 0) && !(x * equity * (1 - BUFFER) < prices[t])) || Object.entries(w).some(([t, x]) => x > 0.01 && !target[t])) return false;
+    if (Object.entries(target).some(([t, x]) => x >= 0.02 && !(w[t] > 0)) || Object.entries(w).some(([t, x]) => x > 0.01 && !target[t])) return false;
     return others.every(b => gap(b, target) < 1e-6 || gap(w, b) >= d);
   }
 
-  function decide(state, sig, acct, prices, c) {
+  function decide(state, sig, acct, c) {
     const month = c.date.slice(0, 7), started = c.date >= state.start, book = state.now.month === month ? state.now : null, r = { started, check: nextCheck(c) };
     const pick = (m, above) => m.books[sig.tier][above ? 'above' : 'below'];
     if (!sig.fresh) return { ...r, kind: 'problem', why: 'prices' };
@@ -78,10 +75,12 @@
       r.month = book; r.final = true; r.target = pick(book, above);
     }
     if (!acct) { r.kind = r.kind || 'noaccount'; return r; }
-    const equity = acct.equity - sum(Object.values(acct.other).map(h => h.value)), o = orders(r.target, equity, acct.held, acct.cash, prices); r.orders = o.list; r.priced = o.priced; r.equity = equity;
-    if (r.kind === 'cash') return r;
+    const equity = acct.equity - sum(Object.values(acct.other).map(h => h.value)), idle = acct.cash / equity; r.equity = equity;
+    if (r.kind === 'cash') { r.orders = orders(r.target, equity, acct.held, acct.cash); return r; }
     const books = [state.now, state.previous].filter(Boolean).flatMap(m => Object.values(m.books).flatMap(b => [b.above, b.below]));
-    r.kind = settled(r.target, acct.held, equity, books, prices) || !r.orders.length && r.priced ? 'nothing' : c.check ? 'now' : c.trading && !c.after ? 'today' : 'next';
+    // Already in the right book: only spare cash (a deposit, or a buy still to do) is a trade. Borrowed money always is.
+    r.topup = settled(r.target, acct.held, equity, books) && idle >= -IDLE; r.orders = r.topup && idle <= IDLE ? [] : orders(r.target, equity, acct.held, acct.cash, r.topup);
+    r.kind = !r.orders.length ? 'nothing' : c.check ? 'now' : c.trading && !c.after ? 'today' : 'next';
     return r;
   }
 

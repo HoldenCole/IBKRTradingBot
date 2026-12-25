@@ -40,7 +40,7 @@ def state(last="2027-01-08", tail=None, now="2027-01", seed=3):
 
 
 RUN = """const c=P.clock(Date.parse(D.at)); const live=D.live?{price:D.live,ms:Date.parse(D.at)-(D.lag||0)*6e4,now:Date.parse(D.at)}:null;
-const s=P.signals(D.state,D.bars||[],live,c); return {c,s,d:P.decide(D.state,s,D.acct,D.prices||{},c)}"""
+const s=P.signals(D.state,D.bars||[],live,c); return {c,s,d:P.decide(D.state,s,D.acct,c)}"""
 PRICES = dict(QLD=90, QQQ=640, TLT=85, IEF=95, GLD=380, GDX=80, TMF=35, XLP=80, SCO=15, SHY=82, SPY=740, ERY=20)
 
 
@@ -50,7 +50,7 @@ def account(book=None, equity=20000.0, **other):
 
 
 def go(st, at, **kw):
-    return js(RUN, state=st, at=at, prices=PRICES, **kw)
+    return js(RUN, state=st, at=at, **kw)
 
 
 def test_averages_match_python_at_a_close_and_live():
@@ -123,37 +123,69 @@ def test_drift_is_not_a_trade_but_a_switch_is():
     assert go(st, at, acct=account(st["previous"]["books"]["HALF"]["above"]), live=hi)["d"]["kind"] == "now"
 
 
-@pytest.mark.parametrize("seed", range(6))
-def test_orders_match_order_calc_and_never_overspend(seed):
-    rng = np.random.default_rng(seed); names = list(PRICES)
-    w = dict(zip(rng.permutation(names)[:6], rng.dirichlet(np.ones(6)))); h = dict(zip(rng.permutation(names)[:5], rng.dirichlet(np.ones(5)) * rng.uniform(.3, 1)))
-    eq = 20000.0; acct = account({t: float(x) for t, x in h.items()}, eq); w = {str(t): float(x) for t, x in w.items()}
-    out = js("return P.orders(D.w,D.eq,D.held,D.cash,D.prices)", w=w, eq=eq, held=acct["held"], cash=acct["cash"], prices=PRICES)
-    want = {o["ticker"]: o for o in build_orders(w, eq * .995, {t: v["value"] for t, v in acct["held"].items()})}
-    got = {o["t"]: o for o in out["list"]}; cash = acct["cash"]
-    for t, o in got.items():
-        assert o["act"].upper() == want[t]["action"]
-        cash += o["shares"] * PRICES[t] * (1 if o["act"] == "Sell" else -1)
-        if o["act"] == "Sell":
-            assert o["shares"] <= acct["held"][t]["qty"] + 1e-6
-    assert cash >= -1e-6
+def fill(acct, orders, slip=1.0):
+    """The account after the orders fill."""
+    a = {"equity": acct["equity"], "cash": acct["cash"], "other": {}, "held": {t: dict(h) for t, h in acct["held"].items()}}
+    for o in orders:
+        h = a["held"].setdefault(o["t"], {"qty": 0, "value": 0}); sign = 1 if o["act"] == "Buy" else -1
+        h["value"] += sign * o["usd"]; h["qty"] += sign * o["usd"] / PRICES[o["t"]]; a["cash"] -= sign * o["usd"] * (slip if sign < 0 else 1)
+        if h["value"] < .01:
+            del a["held"][o["t"]]
+    a["equity"] = a["cash"] + sum(h["value"] for h in a["held"].values())
+    return a
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_orders_match_order_calc_and_leave_no_cash_and_no_loan(seed):
+    rng = np.random.default_rng(seed); names = list(PRICES); eq = 20000.0
+    w = {str(t): float(x) for t, x in zip(rng.permutation(names)[:6], rng.dirichlet(np.ones(6)))}
+    acct = account({str(t): float(x) for t, x in zip(rng.permutation(names)[:5], rng.dirichlet(np.ones(5)) * rng.uniform(.3, 1))}, eq)
+    got = {o["t"]: o for o in js("return P.orders(D.w,D.eq,D.held,D.cash)", w=w, eq=eq, held=acct["held"], cash=acct["cash"])}
+    want = {o["ticker"]: o for o in build_orders(w, eq * .999, {t: v["value"] for t, v in acct["held"].items()})}
     for t, o in want.items():
-        assert o["action"] == "HOLD" or t in got or abs(o["delta"]) < PRICES[t]
+        if t in got:
+            assert got[t]["act"].upper() == o["action"]
+            assert o["action"] == "BUY" or got[t]["usd"] == pytest.approx(-o["delta"], abs=1)
+        else:
+            assert o["action"] == "HOLD" or o["action"] == "BUY" and o["delta"] < .01 * eq
+    after = fill(acct, got.values())
+    assert .0005 * eq <= after["cash"] <= .002 * eq                            # all in, nothing borrowed
+
+
+def test_first_buy_is_fully_invested_and_includes_every_fund():
+    s, st = state(); d = go(st, "2027-01-11T20:45:00Z", acct=account(), live=float(s.tail(200).mean()) * 1.02)["d"]
+    assert {o["t"] for o in d["orders"]} == set(d["target"]) and 19960 <= sum(o["usd"] for o in d["orders"]) <= 19980
+    for o in d["orders"]:
+        assert o["usd"] == pytest.approx(d["target"][o["t"]] * 19980, abs=1.5)
+
+
+def test_a_half_finished_switch_still_asks_for_the_buys():
+    s, st = state(); lo = float(s.tail(200).mean()) * .97; at = "2027-01-11T20:45:00Z"; book = st["now"]["books"]["HALF"]
+    first = go(st, at, acct=account(book["above"]), live=lo)["d"]["orders"]
+    mid = fill(account(book["above"]), [o for o in first if o["act"] == "Sell"], slip=.98)       # sells brought in less than shown
+    left = go(st, at, acct=mid, live=lo)["d"]
+    assert left["kind"] == "now" and {o["act"] for o in left["orders"]} == {"Buy"} and sum(o["usd"] for o in left["orders"]) <= mid["cash"]
+    for i in range(len(left["orders"])):                                       # stop after any number of buys
+        part = fill(mid, left["orders"][:i]); assert go(st, at, acct=part, live=lo)["d"]["kind"] == "now"
+    done = fill(mid, left["orders"]); assert done["cash"] >= 0 and go(st, at, acct=done, live=lo)["d"]["kind"] == "nothing"
+
+
+def test_spare_cash_is_invested_without_selling_and_a_loan_is_paid_back():
+    s, st = state(); kw = dict(live=float(s.tail(200).mean()) * 1.02); at = "2027-01-11T20:45:00Z"; book = st["now"]["books"]["HALF"]["above"]
+    a = account(book); a["held"]["QLD"]["value"] *= 1.3; a["cash"] = 1500.0; a["equity"] = 1500 + sum(h["value"] for h in a["held"].values())
+    d = go(st, at, acct=a, **kw)["d"]
+    assert d["topup"] and d["kind"] == "now" and {o["act"] for o in d["orders"]} == {"Buy"} and 1400 < sum(o["usd"] for o in d["orders"]) <= 1500
+    a["cash"] = -1500.0; a["equity"] -= 3000
+    d = go(st, at, acct=a, **kw)["d"]; after = fill(a, d["orders"])
+    assert d["kind"] == "now" and after["cash"] >= 0
+    a = account(book); a["cash"] = 100.0; a["equity"] += 100                   # small change is left alone
+    assert go(st, at, acct=a, **kw)["d"]["kind"] == "nothing"
 
 
 def test_other_holdings_are_left_alone():
     s, st = state(); book = st["now"]["books"]["HALF"]["above"]; a = account(book); a["other"] = {"PL": {"qty": 10, "value": 1000.0}}; a["equity"] += 1000
     d = go(st, "2027-01-11T20:45:00Z", acct=a, live=float(s.tail(200).mean()) * 1.02)["d"]
     assert d["kind"] == "nothing" and d["equity"] == pytest.approx(20000) and all(o["t"] != "PL" for o in d["orders"])
-
-
-def test_a_slice_smaller_than_one_share_is_not_a_missing_trade():
-    s, st = state(); a = account(st["now"]["books"]["HALF"]["above"]); spy = a["held"].pop("SPY"); a["cash"] += spy["value"]
-    a["held"]["QLD"]["value"] *= 1.2; a["equity"] += a["held"]["QLD"]["value"] / 6
-    kw = dict(acct=a, live=float(s.tail(200).mean()) * 1.02)
-    assert spy["value"] < PRICES["SPY"] and go(st, "2027-01-11T20:45:00Z", **kw)["d"]["kind"] == "nothing"
-    tlt = a["held"].pop("TLT"); a["cash"] += tlt["value"]                      # a real gap still counts
-    assert go(st, "2027-01-11T20:45:00Z", **kw)["d"]["kind"] == "now"
 
 
 def test_calendar_and_early_close():
