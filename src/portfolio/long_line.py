@@ -1,8 +1,8 @@
 """How far the S&P 500 is from its 200-week average, and the 20-session warning. Information only, never an order.
 
   line      average of the last 200 weekly closes, the running week counted at the latest close
-  reached   a close at or under the line. The 2027 plan: half Aggressive half Moderate goes all Aggressive there and stays
-            until 252 sessions after the last such close (TESTS.md entries 168 and 171)
+  reached   a close at or under the line. The 2027 plan: half Aggressive half Moderate goes all Aggressive there, with a
+            margin loan of 20% of equity, until 252 sessions after the last such close (TESTS.md entries 168, 171, 172)
   warning   20 closes in a row under the 200-day average (entry 170: the line followed within a year 60% of the time
             against 26% on any day; trading on it did not help)
 
@@ -40,11 +40,11 @@ def reading(close: pd.Series) -> dict:
 
 def text(r: dict) -> str:
     if r["reached"]:
-        head = f"200-WEEK LINE REACHED: S&P 500 {r['close']:,.0f} is at or under {r['line']:,.0f}."
+        head = f"200-WEEK LINE REACHED: S&P 500 {r['close']:,.0f} is at or under {r['line']:,.0f}. The plan: 100% Aggressive with a margin loan of 20% of the account, next session."
     else:
         head = f"200-week average {r['line']:,.0f}: a {-r['gap']:.0%} fall from here (S&P 500 {r['close']:,.0f})."
         if r["in_window"]:
-            head += f" Last close at or under it was {r['since']} sessions ago; the window lasts {HOLD}."
+            head += f" Last close at or under it was {r['since']} sessions ago; the window lasts {HOLD}: 100% Aggressive with a 20% loan, reset when it leaves 17 to 25%."
     n = r["days_under"]
     tail = "ON" if r["warning"] else "off"
     return f"{head} 20-day warning {tail}: {n} close{'' if n == 1 else 's'} in a row under the 200-day average."

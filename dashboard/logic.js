@@ -3,7 +3,7 @@
 (function (root) {
   const SHUT = new Set(['2026-12-25', '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24']);
   const EARLY = new Set(['2026-12-24', '2027-11-26']);
-  const HOLD = 252, BAND = 0.05, RESERVE = 0.001, IDLE = 0.01, TINY = 0.0025, WINDOW = 20;
+  const HOLD = 252, BAND = 0.05, RESERVE = 0.001, IDLE = 0.01, TINY = 0.0025, LOAN = 0.2, LOW = 0.17, HIGH = 0.25, WINDOW = 20;
   const day = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const dow = s => new Date(s + 'T12:00:00Z').getUTCDay();
   const trading = s => dow(s) > 0 && dow(s) < 6 && !SHUT.has(s);
@@ -36,9 +36,10 @@
   }
 
   // Dollar orders with the sell band of order_calc.build_orders. Buys are then scaled to the cash there really is, so the
-  // account ends fully invested and never borrows; buys under a quarter of a percent are dropped and their money shared out.
-  function orders(weights, equity, held, cash, topup) {
-    const goal = equity * (1 - RESERVE), have = cash - equity * RESERVE, out = [];
+  // account ends fully invested and borrows nothing beyond loan x equity; buys under a quarter of a percent are dropped and
+  // their money shared out.
+  function orders(weights, equity, held, cash, topup, loan = 0) {
+    const goal = equity * (1 + loan - RESERVE), have = cash + equity * (loan - RESERVE), out = [];
     for (const t of new Set([...Object.keys(weights), ...Object.keys(held)])) {
       const w = weights[t] || 0, h = held[t] || { qty: 0, value: 0 }, delta = w * goal - h.value;
       let act = delta > 0 ? 'Buy' : delta < 0 ? 'Sell' : 'Hold'; if (act === 'Sell' && (topup || -delta < BAND * goal && w > 0)) act = 'Hold';
@@ -55,8 +56,8 @@
 
   const gap = (a, b) => sum([...new Set([...Object.keys(a), ...Object.keys(b)])].map(t => Math.abs((a[t] || 0) - (b[t] || 0))));
   // Is the account already in this book, give or take price moves? Compared with every other book it could have come from.
-  function settled(target, held, equity, others) {
-    const w = Object.fromEntries(Object.entries(held).map(([t, h]) => [t, h.value / equity])), d = gap(w, target);
+  function settled(target, held, size, others) {
+    const w = Object.fromEntries(Object.entries(held).map(([t, h]) => [t, h.value / size])), d = gap(w, target);
     if (Object.entries(target).some(([t, x]) => x >= 0.02 && !(w[t] > 0)) || Object.entries(w).some(([t, x]) => x > 0.01 && !target[t])) return false;
     return others.every(b => gap(b, target) < 1e-6 || gap(w, b) >= d);
   }
@@ -75,11 +76,13 @@
       r.month = book; r.final = true; r.target = pick(book, above);
     }
     if (!acct) { r.kind = r.kind || 'noaccount'; return r; }
-    const equity = acct.equity - sum(Object.values(acct.other).map(h => h.value)), idle = acct.cash / equity; r.equity = equity;
-    if (r.kind === 'cash') { r.orders = orders(r.target, equity, acct.held, acct.cash); return r; }
+    const equity = acct.equity - sum(Object.values(acct.other).map(h => h.value)), loan = sig.tier === 'AGG' ? LOAN : 0, idle = acct.cash / equity + loan; r.equity = equity; r.loan = loan; r.owed = Math.max(0, -acct.cash);
+    if (r.kind === 'cash') { r.orders = orders(r.target, equity, acct.held, acct.cash, false, loan); return r; }
     const books = [state.now, state.previous].filter(Boolean).flatMap(m => Object.values(m.books).flatMap(b => [b.above, b.below]));
-    // Already in the right book: only spare cash (a deposit, or a buy still to do) is a trade. Borrowed money always is.
-    r.topup = settled(r.target, acct.held, equity, books) && idle >= -IDLE; r.orders = r.topup && idle <= IDLE ? [] : orders(r.target, equity, acct.held, acct.cash, r.topup);
+    // Already in the right book: only spare cash (a deposit, or a buy still to do) is a trade, and too large a loan always is.
+    // The loan of the 200-week window is reset to 20% when it leaves 17 to 25% of equity (entry 172).
+    const low = loan ? loan - LOW : IDLE, high = loan ? HIGH - loan : IDLE; r.topup = settled(r.target, acct.held, equity * (1 + loan), books) && idle >= -high;
+    r.orders = r.topup && idle <= low ? [] : orders(r.target, equity, acct.held, acct.cash, r.topup, loan);
     r.kind = !r.orders.length ? 'nothing' : c.check ? 'now' : c.trading && !c.after ? 'today' : 'next';
     return r;
   }

@@ -41,7 +41,7 @@ def state(last="2027-01-08", tail=None, now="2027-01", seed=3):
 
 RUN = """const c=P.clock(Date.parse(D.at)); const live=D.live?{price:D.live,ms:Date.parse(D.at)-(D.lag||0)*6e4,now:Date.parse(D.at)}:null;
 const s=P.signals(D.state,D.bars||[],live,c); return {c,s,d:P.decide(D.state,s,D.acct,c)}"""
-PRICES = dict(QLD=90, QQQ=640, TLT=85, IEF=95, GLD=380, GDX=80, TMF=35, XLP=80, SCO=15, SHY=82, SPY=740, ERY=20)
+PRICES = dict(QLD=90, QQQ=640, TLT=85, IEF=95, GLD=380, GDX=80, TMF=35, XLP=80, SCO=15, SHY=82, SPY=740, ERY=20, XLE=90, ERX=60, DBC=25, DBMF=30)
 
 
 def account(book=None, equity=20000.0, **other):
@@ -180,6 +180,39 @@ def test_spare_cash_is_invested_without_selling_and_a_loan_is_paid_back():
     assert d["kind"] == "now" and after["cash"] >= 0
     a = account(book); a["cash"] = 100.0; a["equity"] += 100                   # small change is left alone
     assert go(st, at, acct=a, **kw)["d"]["kind"] == "nothing"
+
+
+def test_the_only_loan_is_twenty_percent_in_the_200_week_window():
+    s, st = state(); at = "2027-01-12T20:45:00Z"; book = st["now"]["books"]; bars = [["2027-01-11", 2000.0]]; kw = dict(bars=bars, live=2100.0)
+    start = account(book["HALF"]["below"]); d = go(st, at, acct=start, **kw)["d"]; after = fill(start, d["orders"])
+    assert d["kind"] == "now" and d["loan"] == .2 and .195 < -after["cash"] / after["equity"] <= .2
+    for t, w in book["AGG"]["below"].items():
+        assert after["held"][t]["value"] / after["equity"] == pytest.approx(1.2 * w, abs=.055)            # the 5-point sell band
+    assert go(st, at, acct=after, **kw)["d"]["kind"] == "nothing"
+
+    def moved(x):                                                              # every holding moves by x, the debt does not
+        a = json.loads(json.dumps(after))
+        for h in a["held"].values():
+            h["value"] *= x
+        a["equity"] = a["cash"] + sum(h["value"] for h in a["held"].values()); return a
+    assert go(st, at, acct=moved(.9), **kw)["d"]["kind"] == "nothing" == go(st, at, acct=moved(1.1), **kw)["d"]["kind"]
+    low, high = moved(.8), moved(1.3)
+    for a, side in ((low, "Sell"), (high, "Buy")):
+        o = go(st, at, acct=a, **kw)["d"]; b = fill(a, o["orders"])
+        assert o["kind"] == "now" and side in {q["act"] for q in o["orders"]} and .19 < -b["cash"] / b["equity"] <= .2005
+    st["spx"]["sessions_since_touch"] = 400                                    # the window is over: repay it all
+    hi = float(s.tail(200).mean()) * 1.02; end = go(st, at, acct=after, bars=[["2027-01-11", hi]], live=hi)["d"]; paid = fill(after, end["orders"])
+    assert end["loan"] == 0 and end["kind"] == "now" and 0 <= paid["cash"] <= .002 * paid["equity"]
+
+
+@pytest.mark.parametrize("quad", ["GROWTH", "REFLATION", "STAGFLATION", "DEFLATION"])
+def test_the_switch_at_the_line_is_complete_in_every_regime(quad):
+    s, st = state(); st["now"] = month("2027-01", {quad: 1.0}); b = st["now"]["books"]; at = "2027-01-12T20:45:00Z"
+    for side, live in (("below", 2100.0), ("above", float(s.tail(200).mean()) * 1.02)):
+        a = account(b["HALF"][side] ); kw = dict(bars=[["2027-01-11", 2000.0]], live=live); d = go(st, at, acct=a, **kw)["d"]; z = fill(a, d["orders"])
+        assert .195 < -z["cash"] / z["equity"] <= .2 and go(st, at, acct=z, **kw)["d"]["kind"] == "nothing"
+        for t, h in z["held"].items():
+            assert h["value"] / z["equity"] == pytest.approx(1.2 * b["AGG"][side].get(t, 0), abs=.065)
 
 
 def test_other_holdings_are_left_alone():
