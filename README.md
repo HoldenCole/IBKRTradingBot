@@ -427,6 +427,8 @@ src/portfolio/order_calc.py      order arithmetic: contribution-first, 5-point d
 src/portfolio/orders_workbook.py builds RotationOrders.xlsx
 src/portfolio/watch.py, weekly_review.py   the weekly watch and Saturday review
 src/portfolio/trend_cycle.py     Quadrant Balances
+src/portfolio/dashboard_state.py   the signal file for the private dashboard (no account data)
+dashboard/                   the dashboard page and its decision logic; the owner's IBKR connector is read live in the browser, orders are never sent
 src/portfolio/long_line.py       distance to the 200-week average and the 20-session warning, information only
 src/portfolio/swing_logger.py    the swing paper account
 src/portfolio/trend_logger.py    the 200-day sell trigger's paper account
