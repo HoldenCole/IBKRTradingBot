@@ -18,6 +18,7 @@ CRASH = {"1987": ("1987-08-25", "1988-12-30"), "2000-02": ("2000-03-24", "2003-1
 OLD = {"SPY": "VFINX", "QQQ": "NDX", "TLT": "VUSTX", "GLD": "CEF", "GDX": "FSAGX", "XLE": "FSENX", "XLP": "FDFAX", "DBC": "GSCI", "USO": "GSCI", "XLY": "FSRPX", "XRT": "FSRPX", "XLF": "FIDSX", "KRE": "FIDSX", "XLK": "FSPTX", "SMH": "FSELX", "XLI": "FSDPX", "XLB": "FSCHX", "XLV": "FSPHX", "XBI": "FBIOX", "XLU": "FSUTX", "IYR": "VFINX", "IYT": "FSRFX", "XHB": "FSHOX", "ITB": "FSHOX"}
 VERSIONS = None      # entry 160 sets {name: f(S&P 500, Nasdaq-100)}; play() then returns AGG and VAGG returns for each
 START = pd.Timestamp("2026-12-31"); LAGS = (0, 5, 10, 15); RALLY = 63      # days of a 12% rise first, in the harsher case that starts from 100% QLD
+TIERS = ("AGG", "VAGG", "MOD")      # what play() returns with VERSIONS; a study may add CONS
 CALM = ("TLT", "IEF", "SHY", "GLD", "GDX", "DBC", "USO")
 
 
@@ -38,9 +39,12 @@ def play(a):
     load, E.load_all = E.load_all, lambda: px; rets = E.build(px, first_stamp="2025-08-01")[0]; t.ERA = {("AGG", t.N[1]): {"rets": rets, "c": c}}
     if VERSIONS:
         keep = {}; real = t.steps.forced; t.steps.forced = lambda mod, s: keep.setdefault(0, real(mod, s)); R = rets.fillna(0.0)
-        try: W = {v: t.weights((t.N[1], 0, "P1", v))[1] for v in VERSIONS}
-        finally: t.steps.forced = real; E.load_all = load
-        return a, {(v, x): t.ret(W[v][x].loc[new[0] - pd.Timedelta(days=7):], R).loc[new[0]:].iloc[lag:] for v in W for x in ("AGG", "VAGG", "MOD")}
+        tiers = t.T
+        try:
+            W = {v: t.weights((t.N[1], 0, "P1", v))[1] for v in VERSIONS}
+            if "CONS" in TIERS: t.T = ("CONS",); [W[v].update(t.weights((t.N[1], 0, "now", v))[1]) for v in VERSIONS]      # Conservative keeps the single 10-month line
+        finally: t.T = tiers; t.steps.forced = real; E.load_all = load
+        return a, {(v, x): t.ret(W[v][x].loc[new[0] - pd.Timedelta(days=7):], R).loc[new[0]:].iloc[lag:] for v in W for x in TIERS}
     try: W = {v: t.weights((t.N[1], 0, "P1", v))[1] for v in (1, 0)}
     finally: E.load_all = load
     R = rets.fillna(0.0); out = {}
