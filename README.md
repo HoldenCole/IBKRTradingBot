@@ -408,7 +408,7 @@ them: recreate them if the old session is gone. `AUTOMATION.md` has the cron equ
 |---|---|---|
 | Monthly ledger | 1st of the month, 14:05 UTC | Writes the ledger row, shows the new book, compares with the Quadrant Balances flag and any candidate |
 | Saturday review | Saturdays, 12:00 UTC | Weekly watch and review, Quadrant Balances, builds and sends Quadrant Weekly, then a chat briefing covering the personal side |
-| Daily reading | Weekdays, 16:40 New York | `trend_cycle --members --log`, then the swing, SOXL, sell-trigger, gap-fade and bitcoin paper logs and the history check. Sends a short daily, weekly and monthly reading |
+| Daily reading | Weekdays, 16:40 New York | `trend_cycle --members --log`, then the swing, SOXL, sell-trigger, gap-fade and bitcoin paper logs, the 200-week line and the history check. Sends a short daily, weekly and monthly reading |
 
 All three are informational. None of them trades.
 
@@ -427,6 +427,7 @@ src/portfolio/order_calc.py      order arithmetic: contribution-first, 5-point d
 src/portfolio/orders_workbook.py builds RotationOrders.xlsx
 src/portfolio/watch.py, weekly_review.py   the weekly watch and Saturday review
 src/portfolio/trend_cycle.py     Quadrant Balances
+src/portfolio/long_line.py       distance to the 200-week average and the 20-session warning, information only
 src/portfolio/swing_logger.py    the swing paper account
 src/portfolio/trend_logger.py    the 200-day sell trigger's paper account
 src/execution/rotation_executor.py   the automated executor
