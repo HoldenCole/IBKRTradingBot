@@ -16,8 +16,9 @@ PAY = {"SPY": (.018, "q"), "VFINX": (.022, "q"), "QQQ": (.007, "q"), "NDX": (.00
 FUT = {"QLD": 2, "TQQQ": 3, "NDX2": 2, "NDX3": 3}; BASE = {"QLD": "QQQ", "TQQQ": "QQQ", "NDX2": "NDX", "NDX3": "NDX"}
 
 
-def simulate(W, R, rf, y10, case, lots="high", skip=0.0, twin=False, fut=None, tax=True, drift=.05, daily=False):
-    """Returns (daily account value after tax paid, final value after selling everything, facts). fut: None, 'same' or 'cost'."""
+def simulate(W, R, rf, y10, case, lots="high", skip=0.0, twin=False, fut=None, tax=True, drift=.05, daily=False, loan=None, band=(.17, .25), spread=.015):
+    """Returns (daily account value after tax paid, final value after selling everything, facts). fut: None, 'same' or 'cost'.
+    loan: borrowed share of the account wanted each day (entry 172), at the bill yield + spread, reset when it leaves band. Interest is not deducted."""
     r = CASES[case]; R = R.loc[W.index]; d = W.index; cols = [c for c in W if W[c].abs().max() > 1e-9]; W = W[cols]; R = R[cols].copy(); rf = rf.reindex(d).ffill().fillna(0); y10 = y10.reindex(d).ffill().bfill() / 252; kind = {c: KIND.get(c, "std") for c in cols}; pay = {}
     if fut:
         for c in cols:
@@ -27,6 +28,7 @@ def simulate(W, R, rf, y10, case, lots="high", skip=0.0, twin=False, fut=None, t
     TR = (1 + R).cumprod().values; one = np.ones((1, len(cols))); TR = np.vstack([one, TR]); I = {}
     for j, c in enumerate(cols):
         p, how = pay.get(c, PAY.get(c, (0.0, "q"))); s = (rf if isinstance(p, str) and p == "rf" else y10 if isinstance(p, str) else pd.Series(p / 252, index=d)) if not isinstance(p, pd.Series) else p; I[j] = (np.concatenate([[0.0], np.cumsum(TR[:-1, j] * s.values)]), how)
+    lo = np.zeros(len(d)) if loan is None else np.asarray(loan, float); G = np.concatenate([[1.0], np.cumprod(1 + rf.values + spread / 252)])
     w = W.values; n = len(d); day = [d[0] - pd.Timedelta(days=1), *d]; mo = np.array([x.year * 12 + x.month for x in day]); L = {j: [] for j in range(len(cols))}      # a lot: [units, basis per unit, day bought, twin]
     use = {j: 0 for j in L}; recent = []; book = dict.fromkeys(("st", "lt", "gold", "q", "i", "t"), 0.0); carry = {"st": 0.0, "lt": 0.0}; due = 0.0; cash = 1.0; paid = traded = washed = 0.0; steps_ = []; eq = np.zeros(n + 1); last = 0; trades = 0
 
@@ -74,8 +76,10 @@ def simulate(W, R, rf, y10, case, lots="high", skip=0.0, twin=False, fut=None, t
         t = max(s, 0) * (r["o"] + r["st"]) + max(l, 0) * (r["l"] + r["st"]) + g * (min(.28, r["o"]) + r["st"]) + book["q"] * (r["l"] + r["st"]) + book["i"] * (r["o"] + r["st"]) + book["t"] * r["o"]
         carry.update(st=min(s, 0), lt=min(l, 0)); [book.__setitem__(k, 0.0) for k in book]; return t
 
+    interest = 0.0; at = 0
     for e in range(n):
-        tgt = w[e]; new = e == 0 or np.abs(tgt - w[e - 1]).sum() > 1e-6; me = e > 0 and mo[e + 1] != mo[e]; ye = me and day[e + 1].year != day[e].year; pay_day = due > 0 and day[e].month == 4 and day[e].day >= 15
+        if cash < 0 and loan is not None: i = cash * (G[e] / G[at] - 1); interest -= i; cash += i
+        at = e; V = total(e) if lo[e] else 1.0; out = lo[e] > 0 and not band[0] <= -cash / V <= band[1]; tgt = w[e] * (1 + lo[e]); new = e == 0 or np.abs(w[e] - w[e - 1]).sum() > 1e-6 or lo[e] != lo[e - 1] or out; me = e > 0 and mo[e + 1] != mo[e]; ye = me and day[e + 1].year != day[e].year; pay_day = due > 0 and day[e].month == 4 and day[e].day >= 15
         if daily or new or me or pay_day:
             income(e); last = e; V = total(e)
             if ye and tax:
@@ -93,7 +97,7 @@ def simulate(W, R, rf, y10, case, lots="high", skip=0.0, twin=False, fut=None, t
             if daily or e == 0 or ((new or turn > .0) and turn >= skip and (new or np.abs(gap).max() > drift * V)) or (skip and np.abs(gap).max() > max(drift, skip) * V):
                 for j in L:
                     if gap[j] < -1e-9: sell(j, min(-gap[j], have[j]), e)
-                scale = min(1, max(cash, 0) / max(gap[gap > 0].sum(), 1e-12)); trades += 1
+                scale = min(1, max(cash + lo[e] * V, 0) / max(gap[gap > 0].sum(), 1e-12)); trades += 1
                 for j in L:
                     if gap[j] > 1e-9: buy(j, gap[j] * scale, e)
             elif cash > 1e-6 and have.sum() > 0:      # left from a tax payment
@@ -108,14 +112,15 @@ def simulate(W, R, rf, y10, case, lots="high", skip=0.0, twin=False, fut=None, t
             recent[:] = [q for q in recent if (day[e] - q[2]).days <= 30 and q[4] > 0]
         held = np.array([sum(l[0] for l in L[j]) for j in L]); steps_.append((e, held, cash)) if daily or new or me or pay_day else None
     idx = [s[0] for s in steps_] + [n]
-    for (a, u, c), b in zip(steps_, idx[1:]): eq[a:b + 1] = TR[a:b + 1] @ u + c
+    for (a, u, c), b in zip(steps_, idx[1:]): eq[a:b + 1] = TR[a:b + 1] @ u + (c * G[a:b + 1] / G[a] if c < 0 and loan is not None else c)
+    if cash < 0 and loan is not None: i = cash * (G[n] / G[at] - 1); interest -= i; cash += i
     income(n); last = n; end = total(n) - due
     if tax:
         for j in list(L):
             v = sum(l[0] for l in L[j]) * TR[n, j]
             if v > 1e-12: recent.clear(); sell(j, v, n)
         end = cash - due - settle()
-    yrs = n / 252; return pd.Series(eq[1:], index=d), end, {"CAGR": end ** (1 / yrs) - 1, "run": eq[-1] ** (1 / yrs) - 1, "maxDD": float((eq / np.maximum.accumulate(eq) - 1).min()), "trades": trades / yrs, "tax a year": paid / yrs}
+    yrs = n / 252; return pd.Series(eq[1:], index=d), end, {"CAGR": end ** (1 / yrs) - 1, "run": eq[-1] ** (1 / yrs) - 1, "maxDD": float((eq / np.maximum.accumulate(eq) - 1).min()), "trades": trades / yrs, "tax a year": paid / yrs, "interest": interest}
 
 
 def job(a):
