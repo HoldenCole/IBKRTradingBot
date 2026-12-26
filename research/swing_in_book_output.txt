@@ -1,0 +1,32 @@
+tier                 variant  2007-2026 CAGR  2007-2026 Sortino  2007-2026 maxDD  1987-2006 CAGR  1987-2006 Sortino  1987-2006 maxDD
+ MOD              tier alone           14.69               1.65           -14.33           13.81               1.40           -24.46
+ MOD A sell book, 25% a slot           18.48               1.32           -27.04           18.64               1.06           -45.49
+ MOD    B margin, 25% a slot           20.59               1.30           -30.61           20.18               1.01           -51.07
+ MOD A sell book, 50% a slot           21.41               1.00           -39.67           21.66               0.76           -66.82
+ MOD    B margin, 50% a slot           25.29               0.99           -45.83           24.02               0.73           -75.25
+ AGG              tier alone           26.10               1.35           -33.15           22.07               1.00           -42.51
+ AGG A sell book, 25% a slot           28.50               1.32           -38.54           25.05               0.98           -54.10
+ AGG    B margin, 25% a slot           31.84               1.28           -45.37           28.10               0.96           -62.43
+ AGG A sell book, 50% a slot           30.25               1.19           -45.63           26.27               0.81           -68.92
+ AGG    B margin, 50% a slot           36.19               1.10           -57.72           31.42               0.79           -80.25
+VAGG              tier alone           33.16               1.14           -46.82           26.91               0.79           -60.03
+VAGG A sell book, 25% a slot           33.77               1.13           -46.93           27.38               0.77           -65.38
+VAGG    B margin, 25% a slot           38.25               1.11           -55.95           31.57               0.77           -75.74
+VAGG A sell book, 50% a slot           34.00               1.08           -49.23           26.59               0.68           -74.99
+VAGG    B margin, 50% a slot           41.78               1.00           -66.49           32.88               0.65           -88.98
+2007-2026: swing slots open on 16% of days
+1987-2006: swing slots open on 17% of days
+
+verdicts (both eras: higher CAGR and Sortino, drawdown no more than 2 points worse):
+   MOD A sell book, 25% a slot: fails
+   MOD B margin, 25% a slot: fails
+   MOD A sell book, 50% a slot: fails
+   MOD B margin, 50% a slot: fails
+   AGG A sell book, 25% a slot: fails
+   AGG B margin, 25% a slot: fails
+   AGG A sell book, 50% a slot: fails
+   AGG B margin, 50% a slot: fails
+   VAGG A sell book, 25% a slot: fails
+   VAGG B margin, 25% a slot: fails
+   VAGG A sell book, 50% a slot: fails
+   VAGG B margin, 50% a slot: fails

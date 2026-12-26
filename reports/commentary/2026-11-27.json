@@ -1,0 +1,24 @@
+{
+  "headline": "A sharp rebound, and a verdict on Monday",
+  "correction": "Weekly changes are restated from the 20 November close. The first edition missed that Friday's sell-off. Other readings are unchanged.",
+  "deck": "The S&P 500 rose <b>5.6%</b> and the Nasdaq-100 <b>6.8%</b>, regaining over half of the prior week's fall. The weekly decline is in its fourth week. The S&P 500 sits <b>0.2%</b> below the 10-month line that sets December's regime.",
+  "changed": [
+    "<b>Breadth turned.</b> Members in a daily cycle decline fell from 77% to 15%. All 11 sectors rose.",
+    "<b>Weekly stage.</b> The weekly cycle reached week 4 of its decline, the Mature stage. The weekly trend is in week 2.",
+    "<b>Volatility collapsed.</b> VIX fell 33.7% to 23.8. The 10-year yield was little changed, up 2 bp to 4.94%.",
+    "<b>Miners led.</b> Gold miners rose 15.8% and gold 3.5%. WTI fell 1.1% and is down 20.2% this month."
+  ],
+  "watch": [
+    "<b>Month-end, 30 Nov.</b> The S&P 500 fund needs +0.2% and commodities +0.8%. Short of that, December is Deflation.",
+    "<b>Stage of the decline.</b> Week 4 onward has been a better entry than weeks 1 to 3, while monthly readings hold above zero.",
+    "<b>Monthly washout line.</b> 17% of members are in a monthly cycle decline, 33 points short of the 50% washout line.",
+    "<b>Technology.</b> Up 7.5% on the week, yet still 20.7% below its high and 6.5% below its 200-day average."
+  ],
+  "qb": "The daily clock turned. Members in a daily cycle decline fell from 77% to 15% as both daily readings moved into quadrant 1. The <b>weekly</b> cycle is in week 4 of its decline, the Mature stage, and the weekly trend in week 2. The <b>monthly</b> readings are still above zero, after 43 and 40 months.",
+  "nasdaq": "A step behind the S&P 500 on trend: the weekly trend is in week 3 of a decline, the daily readings have just turned up, and both monthly readings remain above zero.",
+  "equities": "The rebound was broad. All 11 sectors rose, the Russell 2000 gained 6.5% and the equal-weight index 5.3%. Materials led at 7.9%, with technology and communication close behind at about 7.5%. Technology is still the weakest sector against its 200-day average.",
+  "macro": "Fear eased without a move in rates. VIX fell 33.7% to 23.8, though it is still 59% above where it began the year. The 10-year yield rose 2 bp to 4.94%. Long Treasuries slipped 0.2% and high-yield bonds rose 0.4%. The dollar index was little changed at 104.0.",
+  "commodities": "Metals rebounded and oil did not. Gold rose 3.5%, silver 5.2% and gold miners 15.8%, though all three remain below their 200-day averages. WTI fell 1.1% to 83.08 and is down 20.2% this month. Brent rose 3.1%. No mean-reversion rule fired this week.",
+  "technicals": "No closing buy trigger fired. SPY closed inside its Bollinger band with a 2-day RSI of 79.1, and QQQ with 73.3, a week after SPY closed with a 2-day RSI of 0.3. Short-term momentum is now stretched up, not down.",
+  "model": "Reflation is in force for November. Both dials sit just below their 10-month lines: the S&P 500 by 0.2% and commodities by 0.8%. If Monday's close leaves them there, December is Deflation. The quadrant balances flag is Intact. Since 1987 a growth-off reading with intact monthly readings has been followed by +1.7% and +3.2% for the S&P 500 in the two eras."
+}

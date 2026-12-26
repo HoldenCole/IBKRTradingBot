@@ -1,0 +1,59 @@
+engine check, largest daily difference from entry 115's engine: 0.000000%
+
+U1 live swing plan at 3x, regime gate on
+  now: half the account a trade         +14.5% / -31% /  0.40    +9.0% / -38% /  0.24   +14.5% / -39% /  0.37   avg size 11.3%  
+  B 25 / 37.5 / 50% by depth            +13.4% / -25% /  0.48    +6.6% / -36% /  0.20   +11.6% / -30% /  0.37   avg size  7.9%  --- size Y-Y
+      now, scaled to the same size      +10.5% / -22% /  0.41    +6.7% / -28% /  0.26   +10.4% / -27% /  0.39
+  D 33 / 50 / 67% by depth              +15.8% / -28% /  0.48    +7.6% / -38% /  0.21   +12.8% / -38% /  0.35   avg size  9.8%  Y-- size Y-Y
+      now, scaled to the same size      +12.8% / -27% /  0.40    +8.0% / -33% /  0.25   +12.7% / -33% /  0.38
+
+U2 same signals held in 3x chips
+  now: half the account a trade         +11.2% / -31% /  0.27   +15.3% / -39% /  0.44   +30.4% / -46% /  0.52   avg size 11.2%  
+  B 25 / 37.5 / 50% by depth             +8.8% / -28% /  0.29   +10.9% / -35% /  0.37   +24.3% / -35% /  0.52   avg size  7.8%  --- size Y-Y
+      now, scaled to the same size       +8.3% / -22% /  0.29   +11.1% / -29% /  0.45   +22.0% / -34% /  0.54
+  D 33 / 50 / 67% by depth              +11.0% / -30% /  0.31   +12.6% / -37% /  0.38   +27.4% / -42% /  0.49   avg size  9.7%  --- size Y-Y
+      now, scaled to the same size       +9.9% / -27% /  0.28   +13.4% / -35% /  0.44   +26.7% / -41% /  0.53
+
+U2 unseen first period, June 1995 to June 2000
+  now: half the account a trade         +36.6% / -59% /  0.47   avg size 15.4%  
+  B 25 / 37.5 / 50% by depth            +39.8% / -44% /  0.78   avg size 10.2%  Y size Y
+      now, scaled to the same size      +27.3% / -43% /  0.53   PASS
+  D 33 / 50 / 67% by depth              +43.2% / -54% /  0.64   avg size 13.0%  Y size Y
+      now, scaled to the same size      +33.0% / -52% /  0.50   PASS
+
+U3 average trade at 1x after costs, 20 other ETFs, by RSI(2) at entry
+  1999-2006  5-10: +0.13% (648)   2.5-5: +0.27% (202)   under 2.5: +1.30% (81)
+  2007-16    5-10: +0.47% (1354)   2.5-5: +0.26% (432)   under 2.5: -0.33% (142)
+  2017-26    5-10: +0.18% (1329)   2.5-5: +0.06% (478)   under 2.5: +0.61% (137)
+  deepest beats shallowest in 13 of 20 funds (KRE, XHB, XLB, XLE, XLF, XLU, XLV do not); all periods False; TRANSFERS False
+  weeks with both kinds: 182, gap +0.38%, t 1.9
+
+U4a 3x S&P 500, daily
+  200-day, all or nothing               +23.4% / -41% /  1.01   +15.5% / -69% /  0.51   +13.7% / -52% /  0.43   avg size 70.8%  
+  five averages in steps                +25.0% / -40% /  1.21   +11.8% / -76% /  0.44   +11.8% / -52% /  0.43   avg size 68.8%  Y--
+    single 50-day                       +27.0% / -38% /  1.17    +5.5% / -78% /  0.18    +6.2% / -75% /  0.20   avg size 64.4%  Y--
+    single 100-day                      +24.0% / -49% /  1.01    +4.9% / -91% /  0.16   +11.5% / -57% /  0.36   avg size 67.5%  ---
+    single 150-day                      +26.2% / -50% /  1.13   +11.6% / -81% /  0.38    +9.3% / -65% /  0.30   avg size 69.3%  ---
+    single 250-day                      +22.1% / -53% /  0.96   +17.4% / -61% /  0.56   +13.7% / -54% /  0.42   avg size 72.3%  -Y-
+
+U4b 3x S&P 500, monthly
+  10-month, all or nothing              +20.5% / -60% /  0.86   +12.0% / -78% /  0.30   +16.2% / -62% /  0.48   avg size 70.8%  
+  8 to 12 months in steps               +20.4% / -57% /  0.89   +12.6% / -78% /  0.32   +17.2% / -57% /  0.54   avg size 71.0%  -YY
+    single 8-month                      +19.8% / -60% /  0.82    +9.7% / -78% /  0.24   +18.9% / -62% /  0.59   avg size 69.5%  --Y
+    single 9-month                      +18.8% / -60% /  0.78   +10.9% / -78% /  0.27   +18.4% / -62% /  0.56   avg size 70.4%  --Y
+    single 11-month                     +21.7% / -56% /  0.92   +13.4% / -78% /  0.34   +14.8% / -55% /  0.43   avg size 71.8%  YY-
+    single 12-month                     +20.7% / -51% /  0.88   +16.2% / -79% /  0.41   +16.0% / -55% /  0.47   avg size 72.3%  YY-
+
+U6 2x monthly bet with a trailing stop
+  25% stop, all at once                 +10.5% / -47% /  0.67   +16.5% / -42% /  0.80   +12.5% / -38% /  0.52   avg size 100.0%  
+  a third each at 20, 25 and 30%        +11.1% / -42% /  0.73   +15.0% / -46% /  0.74   +11.6% / -35% /  0.51   avg size 100.0%  Y--
+    20% stop                            +11.0% / -39% /  0.71   +14.0% / -48% /  0.69   +10.8% / -43% /  0.48   avg size 100.0%  Y--
+    30% stop                            +11.7% / -39% /  0.74   +14.5% / -49% /  0.68   +11.2% / -39% /  0.46   avg size 100.0%  Y--
+
+U5 nine sector funds at 2x, monthly
+  10-month, all or nothing               +6.1% / -33% /  0.50   +12.2% / -32% /  0.68    +9.9% / -32% /  0.63   avg size 69.6%  
+  8 to 12 months in steps                +6.1% / -32% /  0.50   +11.9% / -31% /  0.66    +9.5% / -32% /  0.60   avg size 69.5%  ---
+    single 8-month                       +5.2% / -32% /  0.43   +12.1% / -34% /  0.68    +9.3% / -33% /  0.59   avg size 68.3%  ---
+    single 9-month                       +5.3% / -34% /  0.44   +12.0% / -36% /  0.66    +9.4% / -33% /  0.59   avg size 68.8%  ---
+    single 11-month                      +6.5% / -33% /  0.53   +11.8% / -31% /  0.64    +9.7% / -33% /  0.59   avg size 70.3%  Y--
+    single 12-month                      +7.2% / -32% /  0.59   +11.0% / -32% /  0.57    +9.3% / -33% /  0.55   avg size 70.7%  Y--

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio plan</title>
+<meta name="claude:search" content="A private trading dashboard for a rule-based ETF portfolio. It says whether to trade today and lists the orders in dollars, then shows the signals behind it, the holdings against their targets and the plan's rules. White page with one full-width coloured band that carries today's instruction. Also called a portfolio tracker or signal dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d110f);--ink:light-dark(#0b0b10,#eef2ef);--mute:light-dark(#5d6366,#9aa5a0);--line:light-dark(#dfe3e1,#29302c);--soft:light-dark(#f3f6f4,#161c19);--idle:light-dark(#00a862,#0a8a55);--go:light-dark(#d9271b,#c62f24);--wait:light-dark(#f2b01e,#d99a10);--off:light-dark(#30363a,#3a4246);--c1:light-dark(#257de0,#4b9bf0);--c2:light-dark(#c98500,#e0a52a);--c3:light-dark(#d9383a,#f0666a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:0}h2{font-size:26px;line-height:1.15;margin:0 0 4px}
+p{margin:0}.mute{color:var(--mute)}.num,td,th{font-variant-numeric:tabular-nums}
+header{color:#fff;background:var(--off);transition:background .3s}
+header[data-k=nothing],header[data-k=cash]{background:var(--idle)}header[data-k=now]{background:var(--go)}header[data-k=today],header[data-k=next]{background:var(--wait);color:#16130a}
+header .in{padding-block:22px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px;font-size:14px;flex-wrap:wrap}
+.top b{font-weight:600}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}button:focus-visible{outline:3px solid currentColor;outline-offset:2px}button[disabled]{opacity:.55;cursor:default}
+.say{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:end}
+#why{font-size:18px;margin-top:12px;max-width:60ch}
+.when dt{font-size:14px;opacity:.85}.when dd{margin:0 0 10px;font:500 20px "Space Grotesk",Inter,sans-serif}.when dl{margin:0}
+section{padding:34px 0;border-top:1px solid var(--line)}section:first-of-type{border:0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}th{font-weight:500;font-size:14px;color:var(--mute);text-align:end;padding:6px 8px;border-bottom:1px solid var(--line)}td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:end}
+th:first-child,td:first-child,th.l,td.l{text-align:start}th:first-child,td:first-child{padding-inline-start:0}td b{font-weight:600}td small{display:block;color:var(--mute);font-size:13px}
+.act{display:inline-block;min-width:46px;font-weight:600}.act.Sell{color:var(--c3)}.act.Buy{color:var(--c1)}
+.sig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0 26px}
+.sig>div{padding:16px 18px;border-inline-start:1px solid var(--line)}.sig>div:first-child{border:0;padding-inline-start:0}
+.sig .big{font-size:34px;line-height:1.1;margin:4px 0}.sig p{font-size:14px}.sig .lab{font-size:15px;font-weight:500}
+svg{display:block;width:100%;height:320px;overflow:visible}svg text{font:13px Inter,sans-serif;fill:var(--mute)}svg text.n{fill:var(--ink);font-weight:600}
+.hold{display:grid;gap:12px}.hold div.r{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:14px;align-items:center}
+.bar{position:relative;height:22px;background:var(--soft)}.bar i{position:absolute;inset:0 auto 0 0;background:var(--c1)}.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-inline-start:-1px;background:var(--ink)}
+.hold .v{text-align:end;font-size:15px}.hold small{color:var(--mute);font-size:13px;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.note{margin-top:14px;font-size:14px;color:var(--mute);max-width:75ch}.warn{margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:8px;max-width:75ch}
+[hidden]{display:none!important}
+footer{padding:22px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:820px){.say,.two{grid-template-columns:minmax(0,1fr);gap:22px}.sig{grid-template-columns:repeat(2,minmax(0,1fr))}.sig>div:nth-child(3){border-inline-start:0;padding-inline-start:0}.sig>div:nth-child(n+3){border-top:1px solid var(--line)}.sig .big{font-size:28px}.when dl{display:flex;gap:26px;flex-wrap:wrap}}
+@media(max-width:520px){.in{padding:0 16px}.hold div.r{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.hold .bar{grid-column:1/-1;grid-row:2}td,th{padding-inline:5px}.x{display:none}svg{height:260px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header id="band" data-k="load"><div class="in">
+  <div class="top"><span><b>Portfolio plan</b> <span id="clock"></span></span><button id="refresh" type="button">Refresh</button></div>
+  <div class="say"><div><h1 id="say">Reading the signals</h1><p id="why">One moment.</p></div>
+  <div class="when"><dl><div><dt>Next check</dt><dd id="check">&nbsp;</dd></div><div><dt>Month's last trading day</dt><dd id="month">&nbsp;</dd></div></dl></div></div>
+</div></header>
+<main class="in">
+  <section id="orders" hidden><div class="head"><div><h2 id="otitle"></h2><p class="mute" id="osub"></p></div><button id="copy" type="button">Copy list</button></div>
+    <table><thead><tr><th>Order</th><th class="l">Fund</th><th>Amount</th><th>About</th><th class="x">Target</th></tr></thead><tbody id="olist"></tbody></table><p class="note" id="onote"></p></section>
+  <section><h2>The signals</h2><p class="mute" id="ssub"></p>
+    <div class="sig"><div><p class="lab">200-day average</p><p class="big" id="g200">&nbsp;</p><p class="mute" id="t200"></p></div>
+      <div><p class="lab">200-week average</p><p class="big" id="gweek">&nbsp;</p><p class="mute" id="tweek"></p></div>
+      <div><p class="lab" id="lmix">The month's mix</p><p class="big" id="gmix">&nbsp;</p><p class="mute" id="tmix"></p></div>
+      <div><p class="lab">20-day warning</p><p class="big" id="gwarn">&nbsp;</p><p class="mute" id="twarn"></p></div></div>
+    <svg id="chart" role="img" aria-label="S&amp;P 500 with its 200-day and 200-week averages, weekly, last three years"></svg></section>
+  <section id="account"><div class="head"><div><h2>Your account</h2><p class="mute" id="asub">Live from IBKR.</p></div><p class="big num" id="total" style="font-size:34px"></p></div>
+    <div class="hold" id="hold"></div><p class="warn" id="awarn" hidden></p></section>
+  <section class="two"><div><h2>Quadrant balances</h2><p class="mute" id="bsub"></p><table><thead><tr><th>S&amp;P 500</th><th>Cycle</th><th>Trend</th><th>Rising</th><th>Falling</th></tr></thead><tbody id="bal"></tbody></table><p class="note">Information only. The plan never trades on these.</p></div>
+    <div><h2>The rules</h2><table id="rules"><tbody>
+      <tr><td><b>Month end</b></td><td class="l">Move to the new month's mix</td></tr>
+      <tr><td><b>Under the 200-day</b></td><td class="l">Half of the Growth and Reflation part goes defensive</td></tr>
+      <tr><td><b>Back above it</b></td><td class="l">Return to the month's mix</td></tr>
+      <tr><td><b>At the 200-week</b></td><td class="l">100% Aggressive with a margin loan of 20% of the account, next session, until 252 sessions after the last touch. The only time the plan borrows</td></tr>
+      <tr><td><b>Anything else</b></td><td class="l">Do nothing. Missed a trade? Do it next session</td></tr></tbody></table></div></section>
+</main>
+<footer><div class="in"><p id="foot"></p><p>This page reads your IBKR account and never sends orders. You place them in IBKR.</p></div></footer>
+<script src="logic.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), P = window.Plan, IB = 'Interactive Brokers (IBKR)', SPX = 416904;
+const put = (i, t) => { $(i).textContent = t; }, el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const n0 = x => Math.round(x).toLocaleString('en-US'), usd = x => '$' + n0(x), pct = (x, d = 0) => (x * 100).toFixed(d) + '%', sgn = (x, d = 1) => (x >= 0 ? '+' : '\u2212') + Math.abs(x * 100).toFixed(d) + '%';
+const long = s => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }), mon = s => new Date(s + '-15T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long' });
+const hm = m => `${(m / 60 | 0) % 12 || 12}:${String(m % 60).padStart(2, '0')}${m < 720 ? 'am' : 'pm'}`, name = { HALF: 'half Aggressive, half Moderate', AGG: '100% Aggressive with a 20% loan' };
+let S = null, mcp = null, A = null, bars = [], live = null, price = {}, ids = {}, fail = '', at = 0, busy = false, stop = false, copyText = '';
+
+const first = (o, ks) => { for (const k of ks) if (o[k] != null && o[k] !== '') return o[k]; };
+const num = v => { const x = typeof v === 'number' ? v : typeof v === 'string' ? parseFloat(v.replace(/[$,]/g, '')) : NaN; return Number.isFinite(x) ? x : null; };
+// Field names differ between IBKR tools: read the likely ones, and refuse to guess when they are missing.
+function readPositions(raw) {
+  const held = {}, other = {};
+  for (const p of raw?.positions ?? (() => { throw Error('positions'); })()) {
+    const sym = String(first(p, ['symbol', 'ticker', 'contract_symbol', 'contract_description', 'description']) ?? '').trim().split(/\s+/)[0].toUpperCase();
+    const qty = num(first(p, ['quantity', 'position', 'qty', 'size'])), px = num(first(p, ['market_price', 'price', 'mark_price', 'last_price'])); let value = num(first(p, ['market_value', 'value', 'position_value'])); if (value == null && px != null && qty != null) value = px * qty;
+    if (!sym || qty == null || value == null) throw Error('positions'); if (qty === 0) continue;
+    const kind = String(first(p, ['security_type', 'asset_class', 'sec_type']) ?? 'STK').toUpperCase(), mine = S.funds[sym] && qty > 0 && (kind === 'STK' || kind === 'ETF'); (mine ? held : other)[sym + (mine ? '' : other[sym] ? ' ' + Object.keys(other).length : '')] = { qty, value };
+  }
+  return { held, other };
+}
+const call = async (tool, input, cache) => (await mcp.callTool(IB, tool, input, cache ? { cache } : { cache: { refresh: true } })).payload;
+const problem = e => ({ needs_reauth: 'Your IBKR sign-in has expired. Reconnect it in Claude under Settings, Connectors.', server_not_connected: 'IBKR is not connected. Check Claude under Settings, Connectors.', approval_required: 'IBKR needs your approval. Press Refresh and choose Allow.', consent_required: 'IBKR needs your approval. Press Refresh and choose Allow.', not_in_manifest: 'IBKR is not allowed for this page. Press Refresh and choose Allow.' }[e?.code] || (e?.message === 'positions' ? 'IBKR answered in a form this page does not know, so it shows no orders. Tell Claude.' : 'IBKR did not answer. Press Refresh to try again.'));
+const denied = e => ['needs_reauth', 'server_not_connected', 'approval_required', 'consent_required', 'not_in_manifest', 'not_granted', 'held_export', 'blocked_by_policy', 'user_changed'].includes(e?.code);
+
+async function contract(t) {
+  if (ids[t]) return ids[t];
+  const r = (await call('search_contracts', { query: t }, { staleTime: 6048e5, gcTime: 6048e5 })).results || [], m = r.find(x => x.symbol === t && x.country_code === 'US' && (x.sections || []).some(s => s.security_type === 'STK'));
+  return ids[t] = m ? m.underlying_contract_id : null;
+}
+async function refresh(tap) {
+  if (busy || !mcp || (stop && !tap)) return; busy = true; $('refresh').disabled = true; if (tap) stop = false;
+  try {
+    const sum = await call('get_account_summary', {});                                 // first call alone: it may ask for permission
+    const [pos, open, saved, hist, snap] = await Promise.all([call('get_account_positions', {}), call('get_account_orders', {}), call('get_order_instructions', {}),
+      call('get_price_history', { contract_id: SPX, exchange: 'CBOE', security_type: 'IND', step: 'ONE_DAY', period: 'ONE_MONTH', outside_rth: false }).catch(() => null), call('get_price_snapshot', { contract_id_exs: [SPX + '@CBOE'], market_data_names: ['last'] }).catch(() => null)]);
+    const equity = num(sum?.net_liquidation), cash = num(sum?.total_cash_value); if (equity == null || cash == null) throw Error('positions');
+    A = { equity, cash, ...readPositions(pos), open: (open?.orders || []).length, saved: (saved?.instructions || []).length };
+    if (hist?.time) bars = hist.time.map((t, i) => [t.slice(0, 10), hist.close[i]]).filter(b => b[1] > 0);
+    const l = snap?.[SPX + '@CBOE']?.last; live = l && l.price > 0 && l.ts ? { price: l.price, ms: l.ts * 1000 } : null;
+    const want = new Set(Object.keys(A.held)); for (const m of [S.now, S.next]) for (const b of Object.values(m.books)) for (const s of Object.values(b)) for (const t of Object.keys(s)) want.add(t);
+    const list = [...want], got = await Promise.all(list.map(t => contract(t).catch(() => null))), k = list.map((t, i) => [t, got[i]]).filter(x => x[1]);
+    if (k.length) { const q = await call('get_price_snapshot', { contract_id_exs: k.map(x => x[1] + '@SMART'), market_data_names: ['last'] }); for (const [t, id] of k) { const v = q?.[id + '@SMART']?.last?.price; if (v > 0) price[t] = v; } }
+    fail = ''; at = Date.now();
+  } catch (e) { fail = problem(e); if (denied(e)) stop = true; if (denied(e) || e?.message === 'positions') A = null; }
+  busy = false; $('refresh').disabled = false; draw();
+}
+
+function words(d, c, s) {
+  const why = s.tier === 'AGG' ? `The S&P 500 touched its 200-week average on ${long(s.touch)}, so the plan is ${name.AGG}.` : '', side = d.above ? 'above' : 'under', now = s.now && c.check ? s.now : s.close;
+  if (d.kind === 'problem') return d.why === 'prices' ? ["Don't trade yet", `The S&P 500 prices stop before ${long(s.need)}. Use the 3:40pm alert instead, or press Refresh.`] : d.why === 'month' ? ["Don't trade yet", `${mon(c.date.slice(0, 7))}'s mix is not in yet.`] : d.why === 'live' ? ['No live price', 'The S&P 500 price is missing right now. Press Refresh, or use the 3:40pm alert.'] : ['Price is too old', `The S&P 500 price is ${d.age} minutes old. Use the 3:40pm alert instead.`];
+  if (d.kind === 'cash') return ['Stay in cash', `The plan starts on ${long(S.start)}. ${A ? 'Below is what the first buy looks like today.' : 'Nothing to place before then.'}`];
+  if (d.kind === 'noaccount') return ['Connect IBKR', 'The signals are up to date, but the page needs your account to work out the orders.'];
+  if (d.kind === 'nothing') return ['Nothing to do', `You hold what the plan says: ${name[s.tier]}, with the S&P 500 ${side} its 200-day average.` + (d.flip ? ` It has crossed the average today, so look again at ${hm(d.check.min)}.` : '')];
+  if (d.topup) { const t = d.loan ? `The loan is ${pct(d.owed / d.equity)} of the account and the plan wants 20%.` : `You have ${usd(A.cash)} of spare cash to invest.`; return d.kind === 'now' ? ['Trade now', `${t} Place the buys below before ${hm(c.end)} New York.`] : d.kind === 'today' ? ['Trade today', `${t} Come back at ${hm(d.check.min)} New York for the final list.`] : ['Trade next session', `${t} Place the buys on ${long(d.check.date)} from ${hm(d.check.min)} New York.`]; }
+  const act = `Hold ${mon(d.month.month)}'s ${side === 'above' ? 'mix' : 'defensive mix'}. The S&P 500 is ${pct(Math.abs(now.gap), 1)} ${side} its 200-day average. ${why}`;
+  return d.kind === 'now' ? ['Trade now', `Place these before ${hm(c.end)} New York. ${act}`] : d.kind === 'today' ? ['Trade today', `Come back at ${hm(d.check.min)} New York for the final list, then place it before the close. ${act}`] : ['Trade next session', `Place these on ${long(d.check.date)} from ${hm(d.check.min)} New York. ${act}`];
+}
+
+function draw() {
+  if (!S) return; const ms = Date.now(), c = P.clock(ms), s = P.signals(S, bars, live && { ...live, now: ms }, c), d = P.decide(S, s, A, c), [h, w] = words(d, c, s);
+  $('band').dataset.k = d.kind; put('say', h); put('why', w); put('clock', `${long(c.date)}, ${hm(c.min)} New York, market ${c.open ? 'open' : 'closed'}`); put('check', `${long(d.check.date)}, ${hm(d.check.min)}`); put('month', long(P.monthEnd(c.date)));
+  document.title = h + ' · Portfolio plan';
+  const show = d.orders && d.orders.length && d.kind !== 'nothing'; $('orders').hidden = !show;
+  if (show) {
+    const plan = d.kind === 'cash', body = $('olist'), sells = d.orders.some(o => o.act === 'Sell'), buys = d.orders.filter(o => o.act === 'Buy').reduce((x, o) => x + o.usd, 0), qty = o => o.all ? o.qty : price[o.t] ? o.usd / price[o.t] : null, sh = o => qty(o) == null ? '' : (+qty(o).toFixed(o.all ? 4 : 2)).toLocaleString('en-US', { maximumFractionDigits: 4 }) + ' shares'; body.replaceChildren();
+    for (const o of d.orders) { const r = el('tr'), a = el('td'), f = el('td', 'l'), m = el('td'); a.append(el('span', 'act ' + o.act, o.act)); f.append(el('b', '', o.t), el('small', '', S.funds[o.t] || '')); m.append(el('b', '', o.all ? 'All of it' : usd(o.usd))); r.append(a, f, m, el('td', '', sh(o)), el('td', 'x', pct(o.w * (1 + (d.loan || 0)), 1))); body.append(r); }
+    put('otitle', plan ? 'The first buy, if it were today' : 'Your orders'); put('osub', plan ? `${mon(d.month.month)}'s mix${d.final ? '' : ', provisional until the month ends'}, for ${name[s.tier]}. Not an order yet.` : d.topup ? `Your holdings are right. This ${d.loan ? 'brings the loan to 20%' : 'puts the spare cash to work'}.` : sells ? 'Sell first. Once those fill, press Refresh and the buys resize to your real cash.' : d.loan ? 'These use a margin loan of 20% of the account, as the plan says.' : 'Fully invested, nothing borrowed.');
+    put('onote', `Buys come to ${usd(buys)}. In IBKR, switch the order quantity from shares to USD and type the amount. Fractional trading must be on in your IBKR settings.` + (A.open ? ` You already have ${A.open} open order${A.open > 1 ? 's' : ''} in IBKR: check those first.` : '') + (A.saved ? ` ${A.saved} saved order instruction${A.saved > 1 ? 's are' : ' is'} waiting in IBKR.` : ''));
+    copyText = d.orders.map(o => `${o.act} ${o.all ? 'all ' + o.qty + ' shares of' : usd(o.usd) + ' of'} ${o.t}`).join('\n');
+  }
+  const v = s.now || s.close, m = d.month || S.now, G = { GROWTH: 'Growth', REFLATION: 'Reflation', STAGFLATION: 'Stagflation', DEFLATION: 'Deflation' };
+  put('ssub', `S&P 500 at ${v.price.toLocaleString('en-US', { maximumFractionDigits: 0 })}, ${s.now ? `live, ${s.now.age} min old` : 'close of ' + long(s.close.date)}.`);
+  put('g200', `${sgn(v.gap)}`); put('t200', `${v.above ? 'Above' : 'Under'} ${n0(v.avg)}. ${v.above ? 'The full mix applies.' : 'The defensive mix applies.'}`);
+  put('gweek', v.toLine < 0 ? `${pct(-v.toLine)} away` : 'Reached'); put('tweek', s.tier === 'AGG' ? `Line ${n0(v.line)}. 100% Aggressive with a 20% loan for ${252 - s.since} more sessions.` : v.toLine >= 0 ? `At or under ${n0(v.line)}. A close here means 100% Aggressive plus a 20% loan next session.` : `A close at ${n0(v.line)} means 100% Aggressive plus a 20% loan.`);
+  const mix = Object.entries(m.mix).sort((a, b) => b[1] - a[1]); put('lmix', `${mon(m.month)}'s mix`); put('gmix', mix.map(x => pct(x[1])).join(' / ')); put('tmix', `${mix.map(x => G[x[0]]).join(', ')}${m === S.next ? ' (provisional)' : ''}.` + (m !== S.next && S.next.month > m.month ? ` ${mon(S.next.month)} would be ${Object.entries(S.next.mix).sort((a, b) => b[1] - a[1]).map(x => pct(x[1]) + ' ' + G[x[0]]).join(', ')}.` : ''));
+  put('gwarn', s.warning ? 'On' : `${s.under} of 20`); put('twarn', 'Closes in a row under the 200-day average. Information only.');
+  account(d); chart();
+  put('bsub', `${long(S.balances.date)}. Flag ${S.balances.flag.toLowerCase()}, ${S.balances.stage.toLowerCase()}.`); $('bal').replaceChildren(...Object.entries(S.balances.rows).map(([k, b]) => { const r = el('tr'); r.append(el('td', '', k), el('td', '', b.cycle), el('td', '', b.trend), el('td', '', b.rising.toFixed(0) + '%'), el('td', '', b.falling.toFixed(0) + '%')); return r; }));
+  put('foot', `Signals file from ${new Date(S.updated_at).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} New York. ${at ? 'IBKR read at ' + hm(P.clock(at).min) + '.' : 'IBKR not read yet.'}`);
+}
+
+function account(d) {
+  const box = $('hold'); box.replaceChildren(); const warn = $('awarn'); warn.hidden = !fail; warn.textContent = fail; put('total', A ? usd(A.equity) : '');
+  if (!A) { put('asub', fail ? 'Not available.' : mcp ? 'Reading IBKR.' : 'Open this page in Claude to connect IBKR.'); return; }
+  put('asub', 'Live from IBKR. The bar is what you hold, the line is the target.'); const eq = d.equity ?? A.equity, start = d.kind === 'cash', T = start ? {} : d.target || {}, rows = [...new Set([...Object.keys(T), ...Object.keys(A.held)])].map(t => [t, S.funds[t], (A.held[t]?.value || 0) / eq, T[t] || 0]).sort((a, b) => b[3] - a[3] || b[2] - a[2]);
+  rows.push([d.loan || A.cash < 0 ? 'Cash or loan' : 'Cash', '', A.cash / eq, start ? 1 : -(d.loan || 0)]); for (const r of rows) if (d.loan && !start && S.funds[r[0]]) r[3] *= 1 + d.loan; const top = Math.max(...rows.map(r => Math.max(r[2], r[3])), .01);
+  for (const [t, f, w, g] of rows) { const r = el('div', 'r'), l = el('div'), b = el('div', 'bar'), i = el('i'), u = el('u'); l.append(el('b', '', t), el('small', '', f || '')); i.style.width = Math.max(0, Math.min(100, w / top * 100)) + '%'; u.style.insetInlineStart = Math.max(0, g / top * 100) + '%'; b.append(i, u); const v = el('div', 'v num', pct(w, 1)); v.append(el('small', '', `target ${pct(g, 1)}`)); r.append(l, b, v); box.append(r); }
+  if (A.cash < -1) { warn.textContent = (warn.hidden ? '' : warn.textContent + ' ') + (d.loan ? `You are borrowing ${usd(-A.cash)} from IBKR, ${pct(-A.cash / eq)} of the account. The plan borrows 20% until 252 sessions after the last touch of the 200-week average.` : `You are borrowing ${usd(-A.cash)} from IBKR. The plan borrows nothing now.`); warn.hidden = false; }
+  const o = Object.keys(A.other); if (o.length) { warn.textContent = (warn.hidden ? '' : warn.textContent + ' ') + `Not part of the plan and left out of every number above except the total: ${o.join(', ')}.`; warn.hidden = false; }
+}
+
+function chart() {
+  const g = $('chart'), W = g.clientWidth, H = g.clientHeight; if (!W) return; const D = S.spx.chart, small = W < 560, L = 46, R = small ? 74 : 118, T = 10, B = 26, NS = 'http://www.w3.org/2000/svg';
+  const all = D.flatMap(r => r.slice(1)), lo = Math.floor(Math.min(...all) / 1000) * 1000, hi = Math.max(...all) * 1.02, x = i => L + i / (D.length - 1) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const add = (t, a, s) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (s != null) e.textContent = s; g.append(e); return e; }; g.replaceChildren(); g.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  for (let v = lo; v <= hi; v += 1000) { add('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }); add('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, v.toLocaleString('en-US')); }
+  D.forEach((r, i) => { if (i && r[0].slice(0, 4) !== D[i - 1][0].slice(0, 4)) add('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' }, r[0].slice(0, 4)); });
+  const names = [['S&P 500', 'var(--c1)', 1], ['200-day', 'var(--c2)', 2], ['200-week', 'var(--c3)', 3]], end = D[D.length - 1], at = names.map(([n, c, k]) => ({ n, c, k, y: y(end[k]) })).sort((a, b) => a.y - b.y); for (let i = 1; i < at.length; i++) at[i].t = 0; let last = -99; for (const a of at) { a.t = Math.max(a.y, last + 34); last = a.t; }
+  for (const [, c, k] of names) add('path', { d: D.map((r, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(r[k]).toFixed(1)).join(''), fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round' });
+  for (const a of at) { add('circle', { cx: x(D.length - 1), cy: a.y, r: 4, fill: a.c }); add('text', { x: W - R + 12, y: a.t + 1, class: 'n' }, a.n); add('text', { x: W - R + 12, y: a.t + 16 }, end[a.k].toLocaleString('en-US')); }
+  const tip = add('g', { visibility: 'hidden' }), bar = document.createElementNS(NS, 'line'), tx = document.createElementNS(NS, 'text'); bar.setAttribute('stroke', 'var(--mute)'); tx.setAttribute('class', 'n'); tx.setAttribute('y', T + 4); tip.append(bar, tx);
+  g.onpointermove = e => { const i = Math.max(0, Math.min(D.length - 1, Math.round((e.clientX - g.getBoundingClientRect().left - L) / (W - L - R) * (D.length - 1)))), r = D[i], right = x(i) > W / 2; tip.setAttribute('visibility', 'visible'); for (const [k, v] of [['x1', x(i)], ['x2', x(i)], ['y1', T], ['y2', H - B]]) bar.setAttribute(k, v); tx.setAttribute('x', x(i) + (right ? -8 : 8)); tx.setAttribute('text-anchor', right ? 'end' : 'start'); tx.textContent = small ? `${r[0]}: ${n0(r[1])}` : `${r[0]}: S&P ${n0(r[1])}, 200-day ${n0(r[2])}, 200-week ${n0(r[3])}`; };
+  g.onpointerleave = () => tip.setAttribute('visibility', 'hidden');
+}
+
+$('refresh').onclick = () => { if (mcp) refresh(true); else location.reload(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(copyText); put('copy', 'Copied'); } catch { put('copy', 'Copy failed'); } setTimeout(() => put('copy', 'Copy list'), 1600); };
+const ro = new ResizeObserver(() => S && chart()); ro.observe($('chart'));
+const due = () => { const c = P.clock(Date.now()); return !c.open ? 6e5 : c.min >= c.end - 40 ? 45e3 : 18e4; }; let tried = 0;
+setInterval(() => { if (document.hidden) return; draw(); if (mcp && Date.now() - tried >= due()) { tried = Date.now(); refresh(); } }, 15e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && mcp && Date.now() - at > 6e4) { tried = Date.now(); refresh(); } });
+(async () => {
+  try { const r = await fetch('state.json', { cache: 'no-store' }); if (!r.ok) throw Error(); S = await r.json(); } catch { put('say', 'Signals missing'); put('why', 'The signal file did not load. Use the 3:40pm alert and tell Claude.'); return; }
+  draw(); mcp = window.claude?.use ? await window.claude.use('mcp') : null; if (!mcp) { fail = 'IBKR is not available here. Open the page in Claude, signed in to your own account.'; draw(); return; } draw(); tried = Date.now(); refresh();
+})();
+}
+</script></body></html>

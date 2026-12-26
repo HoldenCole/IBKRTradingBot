@@ -1,0 +1,41 @@
+cells: CAGR / maximum drawdown; 3x synthetic, 9 bp a side
+
+                                          A 2000-06      B 2007-16      C 2017-26      H 1995-00        all A-C   trades A-C, H
+V3 benchmark: SPY/QQQ dips in SOXL    +11.2%   -31%  +15.3%   -39%  +30.4%   -46%  +36.6%   -59%  +19.6%   -46%    421  117
+C1 chips' own dips, full slot          +2.4%   -34%  +16.2%   -29%  +23.6%   -50%   +5.9%   -81%  +15.3%   -50%    196   44
+C2 SPY, QQQ and chip dips             +11.1%   -28%  +15.4%   -38%  +32.2%   -50%  +34.7%   -71%  +20.3%   -50%    508  138
+C3 agreement with chips                +5.8%   -31%  +11.7%   -38%  +16.3%   -42%  +23.6%   -49%  +11.9%   -42%    271   70
+C4 size by volatility                 +11.5%   -30%  +15.3%   -39%  +28.4%   -46%  +29.9%   -58%  +19.0%   -46%    421  117
+C5 chips' own exit                    +10.7%   -23%  +15.1%   -39%  +33.3%   -47%  +17.4%   -75%  +20.5%   -47%    442  125
+C6 chips above 200-day only            +8.7%   -13%  +13.1%   -23%  +22.2%   -46%  +68.5%   -45%  +15.3%   -46%    327   70
+C7 50-day breakout                    -11.7%   -68%   -4.0%   -56%   +8.5%   -69%  +76.8%   -55%   -1.5%   -85%     69   12
+C8 half dips, half breakout            +0.3%   -25%   +7.1%   -36%  +23.6%   -56%  +69.8%   -41%  +11.2%   -56%    490  129
+C9 all in on one signal                +9.4%   -41%  +13.9%   -39%  +25.6%   -62%  +57.1%   -64%  +17.0%   -62%    256   81
+
+verdicts:
+   C1 chips' own dips, full slot   no (return not higher in A 2000-06, C 2017-26, H 1995-00)
+   C2 SPY, QQQ and chip dips       no (return not higher in A 2000-06, H 1995-00)
+   C3 agreement with chips         no (return not higher in A 2000-06, B 2007-16, C 2017-26, H 1995-00)
+   C4 size by volatility           no (return not higher in B 2007-16, C 2017-26, H 1995-00)
+   C5 chips' own exit              no (return not higher in A 2000-06, B 2007-16, H 1995-00)
+   C6 chips above 200-day only     no (return not higher in A 2000-06, B 2007-16, C 2017-26)
+   C7 50-day breakout              no (return not higher in A 2000-06, B 2007-16, C 2017-26)
+   C8 half dips, half breakout     no (return not higher in A 2000-06, B 2007-16, C 2017-26)
+   C9 all in on one signal         no (return not higher in A 2000-06, B 2007-16, C 2017-26)
+
+V3 benchmark: SPY/QQQ dips in SOXL: CAGR A-C +19.6%
+   1. random entries: median +5.8%, 95th percentile +11.0%, best +15.1%: beats the 95th
+   3. real SOXL from June 2011: CAGR +21.6% maxDD -46%, 283 trades, losing years 3 of 16, worst year -33%; $1,000 + $150 a month: $303,577 from $28,750 paid in
+
+C6 chips above 200-day only: CAGR A-C +15.3%
+   1. random entries: median +5.2%, 95th percentile +10.0%, best +12.0%: beats the 95th
+   2. neighbours above the benchmark: 0 of 9: RSI<5/5d +9% vs +11%, RSI<5/10d +10% vs +13%, RSI<5/15d +10% vs +13%, RSI<10/5d +13% vs +17%, RSI<10/10d +15% vs +20%, RSI<10/15d +16% vs +20%, RSI<15/5d +17% vs +18%, RSI<15/10d +19% vs +21%, RSI<15/15d +19% vs +21%
+   3. real SOXL from June 2011: CAGR +16.4% maxDD -46%, 232 trades, losing years 5 of 16, worst year -29%; $1,000 + $150 a month: $171,634 from $28,750 paid in
+
+=== Added after the results: the benchmark in the real SOXL, June 2011 on ===
+   283 trades, 18 a year, median hold 3 sessions, in the market 17% of days
+   bought and sold at the close           mean +2.53%, won 69%, average win +7.4%, average loss -8.3%, worst -32%, best +43%, half-slot compounded +23.1% a year
+   both at the next open                  mean +1.46%, won 66%, average win +6.9%, average loss -8.9%, worst -33%, best +35%, half-slot compounded +11.7% a year
+   bought at the close, sold next open    mean +2.61%, won 67%, average win +8.3%, average loss -8.8%, worst -32%, best +53%, half-slot compounded +23.5% a year
+   worst fall -46%: from 2018-01-02 to 2018-10-11; longest time below a previous high 3.3 years; now -18%
+   by year: 2011 -31%, 2012 +49%, 2013 +20%, 2014 +32%, 2015 +24%, 2016 +5%, 2017 +32%, 2018 -33%, 2019 +8%, 2020 +20%, 2021 +89%, 2022 -15%, 2023 +20%, 2024 +57%, 2025 +21%, 2026 +128%
