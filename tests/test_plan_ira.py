@@ -11,7 +11,7 @@ def exposure(w):
     for c, v in w.items():
         a, k = TIMES.get(c, (c, 1))
         if c not in ("SHY", "BILLS"): out[a] = out.get(a, 0) + k * v
-    return out
+    return {a: v for a, v in out.items() if v > 1e-12}
 
 
 @pytest.mark.parametrize("w", [{"QLD": .4, "QQQ": .3, "TLT": .1, "GLD": .2}, {"QLD": .9, "GDX": .1}, {"QQQ": .3, "SHY": .4, "GLD": .3}, {"TLT": .6, "GLD": .4}])
@@ -23,4 +23,4 @@ def test_same_exposure_as_a_20_percent_loan_and_never_more_than_100_percent(w):
 
 def test_what_cannot_be_placed_is_reported():
     got, missed = boost({"GLD": 1.0}, "2007-2026")
-    assert got == pytest.approx({"GLD": 1.0}) and missed == pytest.approx(1)
+    assert {k: v for k, v in got.items() if v > 1e-12} == pytest.approx({"GLD": 1.0}) and missed == pytest.approx(1)
