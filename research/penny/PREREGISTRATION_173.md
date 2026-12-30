@@ -25,3 +25,7 @@ PASS = after costs the average is above zero AND above the universe in both halv
 Also reported: median trade, share of winners, 5th percentile, and the same setups as shorts before borrowing fees (information only).
 
 Setups that beat the universe but lose money after costs do not pass: they are filters at best.
+
+## Amendment, 30 December 2026, before any result was computed
+
+The ticker list starts in October 2018: companies that disappeared earlier (RadioShack, Kodak's first listing, Alpha Natural) are missing, so 2011-2018 holds survivors only. The two halves used for judgement are therefore **2019-2022 and 2023-2026**, both complete. 2011-2018 is shown for information and cannot pass or fail anything.
