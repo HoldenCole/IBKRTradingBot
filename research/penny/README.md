@@ -11,3 +11,18 @@ Rules: `PREREGISTRATION_173.md`. Code: `setups.py`. Full results: `setups_output
 - The +17% average for squeeze breakouts held 20 days (2023-26) is mostly one stock, QMMM, which went from $11 to $207 in a day in September 2025.
 
 `setups.screen()` lists a day's stocks with their setups. It is a filter for liquidity and chart shape, not a signal.
+
+# Watchlists under 50 cents (`watchlist.py`)
+
+Two lists for the investor's own judgement: quick movers (largest typical daily high-low range) and range traders (rules at the top of the file). At least $250,000 of trading on a typical day.
+
+How ranges held, for stocks closing near the floor, next 10 sessions, after 2% costs (roughly IBKR's fee both ways, spread not included):
+
+| | 2019-22 | 2023-26 |
+|---|---|---|
+| Reached the top quarter first | 17% | 19% |
+| Closed 10% under the floor first | 32% | 42% |
+| Average trade | -1.7% | -3.5% |
+| Typical trade | -5.8% | -9.7% |
+
+Stocks that stopped trading within the window are not counted, so the real figures are somewhat worse. Descriptive, not pre-registered.
