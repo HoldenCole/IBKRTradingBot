@@ -1,0 +1,13 @@
+# Liquid $1 to $5 stocks (entry 173)
+
+Rules: `PREREGISTRATION_173.md`. Code: `setups.py`. Full results: `setups_output.txt`. Data: DoltHub `post-no-preference/stocks`, not stored here; export `symbol.csv`, `split.csv` and the price pickles to a folder first.
+
+**Result: 0 of 40 combinations pass.** Judged on 2019-2022 and 2023-2026.
+
+- Buying any stock in the group at the next open loses about 1% a trade after costs, at holds of 1, 5 and 10 days. The assumed round-trip cost is 0.8% for a typical stock.
+- High volatility hurts. Uptrends in the most volatile third lose more than uptrends in the calmest third at every hold.
+- Breakout on 2x volume is the only setup with an average above zero in both halves (10 days +0.11% and +0.85%), but t is 0.8 and 1.7, the typical trade loses 4.2%, 40% win, and it loses 1.4% a trade without the best 1% of trades.
+- Popping 10% on 3x volume is the worst thing to buy: the typical trade loses 8% in 10 days. Shorting it is not a free answer: the worst 10-day short lost 400% and borrowing fees are not counted.
+- The +17% average for squeeze breakouts held 20 days (2023-26) is mostly one stock, QMMM, which went from $11 to $207 in a day in September 2025.
+
+`setups.screen()` lists a day's stocks with their setups. It is a filter for liquidity and chart shape, not a signal.
