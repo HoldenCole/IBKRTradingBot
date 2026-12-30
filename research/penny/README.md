@@ -41,3 +41,16 @@ How stocks at 10 to 60 cents did over the next 60 sessions, first session of eac
 | Other stocks (sales under $20M or none found), 2023-26 | 14% | 35% | -32% |
 
 Real sales help a little, not much. The same stock appears in several months, so the counts overlap.
+
+# Repeat bouncers (`bounces.py`)
+
+Idea: GoPro and Destination XL keep bottoming and jumping. Do stocks with that habit keep doing it? Bought 40% under the last high, sold at +40%, at a close 20% under the purchase price, or after 60 sessions. Rules were set before the first run; before the bid/ask spread.
+
+| | Trades | Hit +40% | Stopped | Average | Typical |
+|---|---|---|---|---|---|
+| 3 or more 40% rises in the past year, 2019-22 | 2,285 | 34% | 56% | +2.1% | -20.4% |
+| 1 or 2 rises, 2019-22 | 1,812 | 31% | 55% | +1.1% | -20.4% |
+| 3 or more 40% rises in the past year, 2023-26 | 5,109 | 31% | 61% | -1.0% | -20.7% |
+| 1 or 2 rises, 2023-26 | 2,158 | 30% | 51% | +2.1% | -20.0% |
+
+Past bounces do not predict the next one. The 3% spread takes away the 2019-22 gain.
