@@ -26,3 +26,18 @@ How ranges held, for stocks closing near the floor, next 10 sessions, after 2% c
 | Typical trade | -5.8% | -9.7% |
 
 Stocks that stopped trading within the window are not counted, so the real figures are somewhat worse. Descriptive, not pre-registered.
+
+# Real companies (`real.py`)
+
+Stocks under 50 cents next to sales, cash and debt from SEC filings (matched by company name; needs the `frames` files from data.sec.gov). Bad figures do occur in the filings, so check the numbers of any name before using them.
+
+How stocks at 10 to 60 cents did over the next 60 sessions, first session of each month, before costs. Descriptive, not pre-registered.
+
+| | Doubled at some close | Ended down half or more | Typical result |
+|---|---|---|---|
+| Sales $100M+, 2019-22 | 27% | 17% | -12% |
+| Other stocks (sales under $20M or none found), 2019-22 | 21% | 18% | -17% |
+| Sales $100M+, 2023-26 | 15% | 31% | -30% |
+| Other stocks (sales under $20M or none found), 2023-26 | 14% | 35% | -32% |
+
+Real sales help a little, not much. The same stock appears in several months, so the counts overlap.
