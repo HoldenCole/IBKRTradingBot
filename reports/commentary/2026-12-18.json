@@ -1,0 +1,23 @@
+{
+  "headline": "Tech leads a rebound from a washed-out week",
+  "deck": "The S&P 500 rose <b>3.3%</b> and the Nasdaq-100 <b>5.8%</b>, led by a 7.8% gain in technology. VIX fell to 17.4. Daily breadth turned up, but the weekly cycle is still declining in week 7. The S&P 500 ended <b>0.8%</b> below the 10-month line that will set January's regime.",
+  "changed": [
+    "<b>Tech rebound.</b> Technology rose 7.8% and the Nasdaq-100 5.8%. The equal-weight index lagged at +1.5%.",
+    "<b>Daily turn.</b> The S&P 500 daily cycle and trend both turned up. 72% of members are rising on the daily cycle.",
+    "<b>Fear eased.</b> VIX fell 25% to 17.4. The 10-year yield rose 10 bp to 4.98%.",
+    "<b>Oil up, gas down.</b> WTI rose 5.2% and Brent 6.2%. Natural gas fell 10.1%. Gold slipped 1.8%."
+  ],
+  "watch": [
+    "<b>Weekly cycle.</b> Still declining in week 7. A weekly turn up with the monthly readings above zero has preceded firmer quarters.",
+    "<b>Nasdaq-100 turn.</b> Its weekly cycle has now turned up for a second week while its weekly trend is in week 6 of a decline.",
+    "<b>Regime dials.</b> The S&P 500 needs +0.8% and commodities +3.7% to regain their 10-month lines by the December close.",
+    "<b>Monthly washout line.</b> 21% of members are in a monthly cycle decline, 29 points short of the 50% line."
+  ],
+  "qb": "The fast clock has turned, the middle clock has not. The <b>daily</b> cycle and trend both point up, with 72% of members rising on the daily cycle. The <b>weekly</b> cycle is in week 7 of its decline and the weekly trend in week 5. The <b>monthly</b> readings stay above zero after 44 and 41 months.",
+  "nasdaq": "The Nasdaq-100 is a step ahead: its weekly cycle has turned up for two weeks while its weekly trend sits in week 6 of a decline. Both monthly readings remain above zero.",
+  "equities": "Large technology led. The Nasdaq-100 rose 5.8% and technology 7.8%, against 1.5% for the equal-weight index and 1.6% for the Russell 2000. Utilities gained 2.8% and communication 2.7%. Materials fell 1.8% and health care 0.8%. Technology is still 16.7% below its high.",
+  "macro": "Volatility fell and yields rose. VIX dropped 25% to 17.4. The 10-year yield rose 10 bp to 4.98% and the 30-year to 5.37%. Long Treasuries lost 1.4%. The dollar index gained 0.7% to 106.3, within 0.3% of its one-year high. High-yield bonds rose 0.5%.",
+  "commodities": "Oil recovered part of its slide. WTI rose 5.2% to 81.25 and Brent 6.2% to 90.02, both still below their 210-day lines. Natural gas fell 10.1%. Gold lost 1.8% and silver 1.3%. No mean-reversion rule fired.",
+  "technicals": "No closing buy trigger fired. After the rebound, SPY closed with a 2-day RSI of 92.5 and QQQ near the top of its band. Short-term momentum is stretched up after last week's oversold readings.",
+  "model": "Growth is in force for December. The S&P 500 sits 0.8% below its 10-month line and commodities 3.6% below theirs. On today's prices January would be Deflation. The quadrant balances flag is Intact because both monthly readings remain above zero."
+}

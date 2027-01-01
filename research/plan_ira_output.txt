@@ -1,0 +1,14 @@
+1987-2006 TAXED                            +18.7% / -32%  $1 -> 30.08  days +16.2% to +20.1%
+1987-2006 IRA                              +22.9% / -29%  $1 -> 60.55  days +19.8% to +24.7%
+1987-2006 IRA, plain plan                  +21.6% / -28%  $1 -> 49.13  days +18.9% to +23.2%
+1987-2006 IRA with a loan (not allowed)    +23.2% / -29%  $1 -> 62.99  days +20.1% to +24.9%
+   share of the extra exposure that could not be placed 0%
+Roth IRA, no loan ('$61', '22.9%', '-29%')
+Brokerage + loan ('$30', '18.7%', '-32%')
+2007-2026 TAXED                            +19.6% / -35%  $1 -> 35.02  days +18.2% to +22.5%
+2007-2026 IRA                              +24.4% / -31%  $1 -> 76.45  days +22.8% to +27.7%
+2007-2026 IRA, plain plan                  +21.9% / -29%  $1 -> 51.44  days +20.5% to +25.0%
+2007-2026 IRA with a loan (not allowed)    +24.3% / -31%  $1 -> 75.84  days +22.7% to +27.7%
+   share of the extra exposure that could not be placed 0%
+Roth IRA, no loan ('$76', '24.4%', '-31%')
+Brokerage + loan ('$35', '19.6%', '-35%')

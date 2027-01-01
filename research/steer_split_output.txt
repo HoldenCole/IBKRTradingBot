@@ -1,0 +1,11 @@
+O1 bear odds              | AGG 56%: +19.7% / -32% / 1.20 against fixed +20.7% / -29% / 1.39, better on 0 of 8 days, 5.3 changes a year | AGG 59%: +19.9% / -34% / 1.40 against fixed +20.6% / -28% / 1.53, better on 0 of 8 days, 4.5 changes a year | month-end gain -0.70%, beats 24% of shifts no
+O2 rise odds              | AGG 49%: +18.6% / -34% / 1.20 against fixed +20.1% / -28% / 1.43, better on 0 of 8 days, 4.5 changes a year | AGG 44%: +20.0% / -28% / 1.51 against fixed +18.8% / -25% / 1.56, better on 8 of 8 days, 4.6 changes a year | month-end gain -0.53%, beats 43% of shifts no
+O3 rise minus bear        | AGG 48%: +18.4% / -32% / 1.20 against fixed +19.9% / -28% / 1.44, better on 0 of 8 days, 5.3 changes a year | AGG 50%: +19.9% / -31% / 1.49 against fixed +19.5% / -26% / 1.54, better on 8 of 8 days, 4.9 changes a year | month-end gain -0.69%, beats 30% of shifts no
+O4 codes rising           | AGG 50%: +17.6% / -34% / 1.06 against fixed +20.1% / -28% / 1.43, better on 0 of 8 days, 4.5 changes a year | AGG 51%: +19.2% / -35% / 1.33 against fixed +19.6% / -26% / 1.54, better on 3 of 8 days, 4.4 changes a year | month-end gain -1.48%, beats 17% of shifts no
+O5 readings above zero    | AGG 80%: +22.7% / -36% / 1.16 against fixed +22.9% / -34% / 1.29, better on 3 of 8 days, 0.7 changes a year | AGG 81%: +21.6% / -37% / 1.30 against fixed +23.2% / -33% / 1.48, better on 0 of 8 days, 0.9 changes a year | month-end gain -1.04%, beats 25% of shifts no
+C  control: 200-day       | AGG 73%: +22.5% / -37% / 1.11 against fixed +22.3% / -32% / 1.31, better on 5 of 8 days, 1.5 changes a year | AGG 77%: +22.5% / -36% / 1.33 against fixed +22.7% / -32% / 1.49, better on 5 of 8 days, 1.4 changes a year | month-end gain +0.31%, beats 72% of shifts 
+100% AGG                  +24.6% / -37% / 1.21 | +25.3% / -37% / 1.44
+half and half             +20.1% / -28% / 1.42 | +19.5% / -26% / 1.54
+100% MOD                  +15.0% / -19% / 1.73 | +13.5% / -15% / 1.57
+share now, on the state of 23 December: {'O1': 0.54, 'O2': 0.0, 'O3': 0.26, 'O4': 0.0, 'O5': 1.0, 'C': 0.0} 2026-11-30
+codes now 3 3

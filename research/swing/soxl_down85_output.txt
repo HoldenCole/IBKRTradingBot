@@ -1,0 +1,30 @@
+first day 80% down: 12 cases, average 1.46x, middle 1.67x, winners 8
+first day 85% down: 7 cases, average 1.20x, middle 1.12x, winners 4
+   1987-10-20 fell a further -75%, doubled after 70 months, result 0.43x, low 0.29x
+   1996-01-15 fell a further -51%, doubled after 11 months, result 1.12x, low 0.49x
+   1998-06-01 fell a further -68%, doubled after 7 months, result 2.40x, low 0.32x
+   2000-09-22 fell a further -100%, never doubled, result 0.00x, low 0.00x
+   2008-09-29 fell a further -85%, doubled after 69 months, result 0.46x, low 0.15x
+   2022-09-22 fell a further -34%, doubled after 8 months, result 1.33x, low 0.66x
+   2025-04-04 fell a further -5%, doubled after 1 months, result 2.63x, low 0.94x
+first day 90% down: 6 cases, average 1.45x, middle 1.11x, winners 3
+
+any day 85% down or more, grouped by year (days with their own trade each)
+      days   avg   low  high  dbl1  dbl2  further
+d                                                
+1987    50  0.72  0.43  1.40  0.04  0.04    -0.52
+1988   200  0.69  0.50  1.02  0.00  0.24    -0.54
+1996   103  1.35  0.91  2.24  1.00  1.00    -0.40
+1998    96  3.28  2.24  5.88  1.00  1.00    -0.47
+2000    69  0.03  0.00  0.71  0.03  0.03    -1.00
+2001   248  0.12  0.01  0.86  0.12  0.12    -0.98
+2002   204  0.63  0.05  2.19  0.34  0.43    -0.72
+2003   101  1.35  0.81  2.09  1.00  1.00    -0.25
+2008    64  1.64  0.46  2.84  0.56  0.80    -0.48
+2009   130  1.86  1.08  2.75  1.00  1.00    -0.19
+2022    40  1.62  1.31  2.01  1.00  1.00    -0.12
+2023     3  1.45  1.39  1.50  1.00  1.00    -0.02
+2025     9  2.52  2.31  2.72  1.00  1.00    -0.06
+2026    21  1.11  0.89  1.33  0.00  0.00    -0.11
+all days before 2026: n=1317 average 1.03x middle 0.84x winners 42% | average of the years 1.33x | doubled within a year 47%, two years 53%
+2026 crossings of 85%: [('2026-11-05', np.float64(1.02)), ('2026-11-20', np.float64(0.771)), ('2026-12-02', np.float64(1.051)), ('2026-12-04', np.float64(0.954)), ('2026-12-21', np.float64(1.105))] | price now vs high -0.867 | a double needs the fund at -73% from the high

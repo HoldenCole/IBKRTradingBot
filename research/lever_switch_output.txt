@@ -1,0 +1,26 @@
+2007-2026: lever-up days 14.5%, trim days 12.5%
+1987-2006: lever-up days 13.7%, trim days 11.3%
+tier variant 2007-2026 engine check  2007-2026 CAGR  2007-2026 Sortino  2007-2026 maxDD 1987-2006 engine check  1987-2006 CAGR  1987-2006 Sortino  1987-2006 maxDD
+ MOD    base                 +14.7%           14.69               1.65           -14.33                 +13.8%           13.95               1.42           -24.46
+ MOD      up                    NaN           15.31               1.50           -18.64                    NaN           15.06               1.28           -25.83
+ MOD    trim                    NaN           14.69               1.65           -14.33                    NaN           13.95               1.42           -24.46
+ MOD    both                    NaN           15.31               1.50           -18.64                    NaN           15.06               1.28           -25.83
+ AGG    base                 +26.1%           26.10               1.35           -33.15                 +22.1%           22.37               0.99           -42.51
+ AGG      up                    NaN           27.38               1.24           -37.67                    NaN           24.61               0.95           -48.55
+ AGG    trim                    NaN           25.60               1.36           -33.15                    NaN           21.76               0.99           -41.93
+ AGG    both                    NaN           26.87               1.25           -37.67                    NaN           23.99               0.94           -48.44
+VAGG    base                 +33.2%           33.16               1.14           -46.82                 +26.9%           27.29               0.79           -60.03
+VAGG      up                    NaN           33.24               1.14           -46.59                    NaN           27.33               0.79           -60.03
+VAGG    trim                    NaN           32.42               1.15           -46.82                    NaN           26.20               0.78           -59.58
+VAGG    both                    NaN           32.50               1.15           -46.59                    NaN           26.23               0.78           -59.58
+
+verdicts (both eras: higher CAGR and Sortino, drawdown no more than 2 points worse):
+   MOD up: fails
+   MOD trim: fails
+   MOD both: fails
+   AGG up: fails
+   AGG trim: fails
+   AGG both: fails
+   VAGG up: fails
+   VAGG trim: fails
+   VAGG both: fails

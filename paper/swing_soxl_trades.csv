@@ -1,0 +1,2 @@
+trade_id,signal,entry_date,exit_date,days,exit_reason,soxl_entry,soxl_exit,ret_soxl,ret_live_3x,logged_utc
+3,SPY,2026-12-15,2026-12-17,2,above_sma5,30.14,45.1,0.49455,0.13333,2026-12-17 21:40

@@ -1,0 +1,27 @@
+prices to 2026-12-24 SPY 740.23 S&P 500 7430.93
+
+start: January 2027 holdings, 60% Growth 40% Deflation; average of four start dates
+                                 S&P |             CONS             MOD            HALF             AGG            VAGG    to the line (worst fall on the way) then the year after
+1990 oil shock, recession       -18% |     +1% ( -2%)      -4% ( -6%)      -8% (-10%)     -11% (-14%)     -25% (-28%)  
+   the year after               +35% |    +12%            +29%            +42%            +57%            +82%         
+2000-01 tech bust               -22% |     +8% ( -2%)      +7% ( -6%)      +1% (-13%)      -4% (-20%)     -29% (-42%)  
+   the year after                +0% |     +5%             +9%            +12%            +15%             +9%         
+2007-08 credit crisis           -17% |     +6% ( -2%)      +5% ( -7%)      +5% ( -9%)      +4% (-12%)      +4% (-14%)  
+   the year after               -40% |     +7%            +12%            +22%            +32%            +31%         
+2020 Covid                      -27% |     +0% ( -3%)      -3% ( -6%)      -7% ( -9%)     -11% (-13%)     -29% (-29%)  
+   the year after               +60% |    +28%            +54%            +87%           +123%           +174%         
+2022 inflation                  -24% |     -6% ( -6%)     -11% (-11%)     -14% (-14%)     -17% (-18%)     -27% (-28%)  
+   the year after               +22% |     +4%            +14%            +28%            +42%            +62%         
+
+start: 100% Growth books, after a 12% rally; average of four start dates
+                                 S&P |             CONS             MOD            HALF             AGG            VAGG    to the line (worst fall on the way) then the year after
+1990 oil shock, recession       -18% |     -0% ( -2%)     -12% (-13%)     -21% (-23%)     -31% (-33%)     -46% (-49%)  
+   the year after               +35% |    +11%            +29%            +45%            +65%           +100%         
+2000-01 tech bust               -22% |     +1% ( -9%)     -17% (-31%)     -36% (-49%)     -55% (-66%)     -73% (-80%)  
+   the year after                +0% |     +6%             +9%            +12%            +16%            +12%         
+2007-08 credit crisis           -17% |     +2% ( -4%)      -4% (-10%)      -8% (-15%)     -12% (-19%)     -23% (-30%)  
+   the year after               -40% |     +6%             +9%            +17%            +26%            +25%         
+2020 Covid                      -27% |     -4% ( -4%)     -10% (-11%)     -20% (-21%)     -30% (-31%)     -50% (-51%)  
+   the year after               +60% |    +25%            +53%            +84%           +123%           +165%         
+2022 inflation                  -24% |     -8% ( -9%)     -15% (-15%)     -23% (-23%)     -30% (-31%)     -46% (-47%)  
+   the year after               +22% |     +5%            +15%            +28%            +44%            +64%         

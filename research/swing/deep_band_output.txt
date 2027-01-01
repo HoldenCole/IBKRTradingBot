@@ -1,0 +1,68 @@
+=== held in SOXL (3x SMH): CAGR / maximum drawdown ===
+                                       A 2000-06       B 2007-16       C 2017-26       H 1995-00         all A-C   trades
+   base baseline                   +11.2%   -31%   +15.3%   -39%   +30.4%   -46%   +36.6%   -59%   +19.6%   -46%   421 + 117
+   G    ignore the gate when deep    +8.7%   -55%   +19.6%   -46%   +25.7%   -69%   +45.6%   -59%   +19.0%   -69%   463 + 121
+   B    all free cash when deep    +11.4%   -31%   +12.3%   -39%   +31.0%   -46%   +35.8%   -58%   +18.8%   -46%   409 + 115
+   GB   both                        +3.7%   -63%   +18.9%   -46%   +27.1%   -68%   +47.6%   -58%   +17.9%   -68%   439 + 118
+   G-S: no, return not higher in A 2000-06, C 2017-26
+   B-S: no, return not higher in B 2007-16, H 1995-00
+   GB-S: no, return not higher in A 2000-06, C 2017-26
+   deep-break trades on their own (from the version that ignores the gate):
+      A 2000-06    gate open:   3 trades, mean  -1.2%, won 67%, worst -7% (2003-08-05)
+      A 2000-06    gate shut:  17 trades, mean  +0.3%, won 47%, worst -56% (2001-09-07)
+      B 2007-16    gate open:  15 trades, mean  +6.9%, won 80%, worst -5% (2010-01-22)
+      B 2007-16    gate shut:  17 trades, mean  +6.2%, won 65%, worst -20% (2008-09-29)
+      C 2017-26    gate open:   8 trades, mean +14.1%, won 100%, worst +3% (2023-10-26)
+      C 2017-26    gate shut:   8 trades, mean  -3.7%, won 50%, worst -49% (2020-03-09)
+      H 1995-00    gate open:   5 trades, mean +10.0%, won 60%, worst -6% (2000-04-12)
+      H 1995-00    gate shut:   4 trades, mean +18.5%, won 100%, worst +14% (1998-10-07)
+
+=== held in 3x SPY / 3x QQQ: CAGR / maximum drawdown ===
+                                       A 2000-06       B 2007-16       C 2017-26       X 1987-95         all A-C   trades
+   base baseline                    +9.3%   -15%    +9.0%   -38%   +14.5%   -39%    -0.8%   -66%   +11.1%   -39%   421 + 162
+   G    ignore the gate when deep   +13.8%   -29%   +13.2%   -53%    +8.7%   -63%    +1.2%   -66%   +11.7%   -63%   463 + 173
+   B    all free cash when deep     +9.5%   -15%    +7.0%   -38%   +14.8%   -37%    +1.2%   -66%   +10.5%   -38%   409 + 158
+   GB   both                       +13.5%   -34%   +13.8%   -49%    +8.1%   -66%    +3.2%   -66%   +11.5%   -66%   439 + 166
+   G-L: no, return not higher in C 2017-26
+   B-L: no, return not higher in B 2007-16
+   GB-L: no, return not higher in C 2017-26
+   deep-break trades on their own (from the version that ignores the gate):
+      A 2000-06    gate open:   3 trades, mean  +2.2%, won 100%, worst +2% (2003-08-05)
+      A 2000-06    gate shut:  17 trades, mean  +3.2%, won 71%, worst -21% (2001-09-07)
+      B 2007-16    gate open:  15 trades, mean  +2.9%, won 80%, worst -13% (2015-08-20)
+      B 2007-16    gate shut:  17 trades, mean  +6.4%, won 76%, worst -32% (2008-09-29)
+      C 2017-26    gate open:   8 trades, mean  +8.9%, won 100%, worst +6% (2023-10-26)
+      C 2017-26    gate shut:   8 trades, mean  -8.6%, won 75%, worst -53% (2020-03-09)
+      X 1987-95    gate open:   7 trades, mean  +3.8%, won 86%, worst -58% (1987-10-15)
+      X 1987-95    gate shut:  11 trades, mean  +3.2%, won 55%, worst -3% (1987-11-30)
+
+=== Nothing earned a verdict, so checks 1 and 2 do not apply ===
+
+=== Real funds, June 2011 to November 2026, $1,000 plus $150 a month ===
+   SOXL       base baseline                   CAGR +21.6% maxDD  -46%  $  303,577 from $28,750, 283 trades
+   SOXL       G    ignore the gate when deep  CAGR +17.9% maxDD  -72%  $  219,853 from $28,750, 295 trades
+   SOXL       B    all free cash when deep    CAGR +20.3% maxDD  -46%  $  281,931 from $28,750, 275 trades
+   SOXL       GB   both                       CAGR +18.1% maxDD  -70%  $  227,363 from $28,750, 283 trades
+   UPRO/TQQQ  base baseline                   CAGR +10.2% maxDD  -39%  $   97,909 from $28,750, 283 trades
+   UPRO/TQQQ  G    ignore the gate when deep  CAGR  +6.8% maxDD  -64%  $   70,584 from $28,750, 295 trades
+   UPRO/TQQQ  B    all free cash when deep    CAGR  +9.4% maxDD  -38%  $   94,442 from $28,750, 275 trades
+   UPRO/TQQQ  GB   both                       CAGR  +6.1% maxDD  -67%  $   66,256 from $28,750, 283 trades
+
+=== Added after the results: follow-up ===
+baseline SOXL: 26 deep breaks already bought at half size, mean +8.7%; the other slot was also used during 24 of them
+bigger size skipped 14 baseline trades (no cash left), mean +10.0%
+trades that actually got more than half: 13, mean +6.7%
+
+live rule on the 3x index, 1987: Oct 19 day -53.4%, Oct 14-20 -64.2%, 1987-95 maxDD -66%
+     entry       exit sym   w  deep  gate       ret
+1987-10-06 1987-10-13 SPY 0.5 False  True -0.050146
+1987-10-08 1987-10-22 QQQ 0.5 False  True -0.670707
+1987-10-15 1987-10-23 SPY 0.5  True  True -0.578782
+1987-10-26 1987-10-29 QQQ 0.5  True  True  0.364896
+
+live rule on the unlevered index, 1987: Oct 19 day -17.8%, Oct 14-20 -24.4%, 1987-95 maxDD -26%
+     entry       exit sym   w  deep  gate       ret
+1987-10-06 1987-10-13 SPY 0.5 False  True -0.016523
+1987-10-08 1987-10-22 QQQ 0.5 False  True -0.265225
+1987-10-15 1987-10-23 SPY 0.5  True  True -0.169070
+1987-10-26 1987-10-29 QQQ 0.5  True  True  0.116674

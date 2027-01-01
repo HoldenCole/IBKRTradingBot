@@ -1,0 +1,85 @@
+now: {'date': Timestamp('2026-12-23 00:00:00'), 'Y1': 3, 'Y2': 3, 'Y3': 2, 'M1': 1, 'M2': 4, 'M3': 'mature', 'y': -1, 'm': -1, 'dip': nan, 'fall20': nan, '200': 'below', 'Y4': '33', 'M4': 2, 'yret': nan, 'mret': nan}
+
+=== next 252 sessions, 1151 month ends, base rate {'steady rise': np.float64(0.29), 'rise, 10% fall': np.float64(0.21), 'nowhere': np.float64(0.29), 'bear': np.float64(0.22)}
+out-of-sample skill by period, average, rank against 1,000 random shifts
+  Y1  monthly cycle quadrant                  -0.0% +1.7% +2.8% -0.2%  avg +1.06%  beats 99% of shifts  no
+  Y2  monthly trend quadrant                  +0.0% +0.3% -0.5% +1.5%  avg +0.34%  beats 95% of shifts  no
+  Y3  monthly readings above zero (2, 1, 0)   +0.2% +0.6% +2.6% -0.2%  avg +0.80%  beats 97% of shifts  no
+  Y4  cycle and trend quadrant                -0.9% +0.9% -0.4% +1.5%  avg +0.26%  beats 97% of shifts  no
+  200 control: above or below the 200-day     +1.0% +2.1% +3.9% +1.6%  avg +2.14%  beats 100% of shifts
+  monthly cycle quadrant: odds by reading (all years; n months, separate spells), chance of a 20% fall, middle return, then share up in the four periods
+      1       n= 156 ( 52)  steady rise 34%  rise, 10% fall 26%  nowhere 11%  bear 29% | 34% | +15.0% | 56% (n=61) 88% (n=50) 70% (n=27) 83% (n=18)
+      2       n= 420 (112)  steady rise 29%  rise, 10% fall 20%  nowhere 36%  bear 15% | 15% | +9.6% | 54% (n=68) 73% (n=150) 84% (n=102) 82% (n=100)
+    > 3       n= 373 (110)  steady rise 28%  rise, 10% fall 16%  nowhere 35%  bear 21% | 18% | +7.3% | 49% (n=49) 60% (n=160) 83% (n=87) 73% (n=77)
+      4       n= 202 ( 54)  steady rise 25%  rise, 10% fall 26%  nowhere 16%  bear 33% | 39% | +11.2% | 53% (n=62) 73% (n=84) 54% (n=24) 81% (n=32)
+  monthly trend quadrant: odds by reading (all years; n months, separate spells), chance of a 20% fall, middle return, then share up in the four periods
+      1       n= 132 ( 30)  steady rise 28%  rise, 10% fall 32%  nowhere 23%  bear 17% | 23% | +13.6% | 65% (n=51) 98% (n=48) 67% (n=18) 100% (n=15)
+      2       n= 403 ( 81)  steady rise 31%  rise, 10% fall 23%  nowhere 31%  bear 16% | 14% | +11.6% | 54% (n=59) 71% (n=152) 86% (n=95) 82% (n=97)
+    > 3       n= 426 ( 81)  steady rise 26%  rise, 10% fall 13%  nowhere 37%  bear 24% | 22% | +5.7% | 47% (n=62) 56% (n=170) 80% (n=100) 72% (n=94)
+      4       n= 190 ( 31)  steady rise 31%  rise, 10% fall 27%  nowhere 9%  bear 34% | 42% | +14.8% | 50% (n=68) 82% (n=74) 59% (n=27) 76% (n=21)
+  monthly readings above zero (2, 1, 0): odds by reading (all years; n months, separate spells), chance of a 20% fall, middle return, then share up in the four periods
+      0       n= 263 ( 25)  steady rise 29%  rise, 10% fall 28%  nowhere 12%  bear 31% | 39% | +14.4% | 56% (n=100) 86% (n=96) 56% (n=39) 82% (n=28)
+      1       n= 154 ( 50)  steady rise 29%  rise, 10% fall 25%  nowhere 22%  bear 24% | 25% | +12.4% | 52% (n=42) 73% (n=64) 89% (n=18) 87% (n=30)
+    > 2       n= 734 ( 29)  steady rise 28%  rise, 10% fall 17%  nowhere 36%  bear 18% | 16% | +8.5% | 51% (n=98) 64% (n=284) 83% (n=183) 77% (n=169)
+  cycle and trend quadrant: odds by reading (all years; n months, separate spells), chance of a 20% fall, middle return, then share up in the four periods
+      11      n=  69 ( 29)  steady rise 30%  rise, 10% fall 29%  nowhere 17%  bear 23% | 28% | +14.3% | 63% (n=27) 100% (n=24) 55% (n=11) 100% (n=7)
+      12      n=   1 (  1)  steady rise 100%  rise, 10% fall 0%  nowhere 0%  bear 0% | 0% | +34.1% | - - - 100% (n=1)
+      13      n=  13 ( 10)  steady rise 38%  rise, 10% fall 15%  nowhere 0%  bear 46% | 46% | +13.2% | 20% (n=5) 67% (n=3) 100% (n=3) 50% (n=2)
+      14      n=  73 ( 38)  steady rise 36%  rise, 10% fall 25%  nowhere 7%  bear 33% | 38% | +18.2% | 55% (n=29) 78% (n=23) 77% (n=13) 75% (n=8)
+      21      n=  51 ( 22)  steady rise 31%  rise, 10% fall 33%  nowhere 27%  bear 8% | 12% | +13.3% | 67% (n=15) 95% (n=22) 100% (n=6) 100% (n=8)
+      22      n= 265 ( 85)  steady rise 31%  rise, 10% fall 23%  nowhere 32%  bear 14% | 12% | +11.8% | 57% (n=37) 74% (n=92) 90% (n=67) 81% (n=69)
+      23      n= 101 ( 61)  steady rise 24%  rise, 10% fall 9%  nowhere 49%  bear 19% | 21% | +3.0% | 40% (n=15) 56% (n=34) 69% (n=29) 78% (n=23)
+      24      n=   3 (  3)  steady rise 33%  rise, 10% fall 0%  nowhere 33%  bear 33% | 33% | +5.6% | 0% (n=1) 100% (n=2) - -
+      31      n=   3 (  3)  steady rise 0%  rise, 10% fall 67%  nowhere 33%  bear 0% | 33% | +10.2% | 50% (n=2) 100% (n=1) - -
+      32      n= 135 ( 66)  steady rise 30%  rise, 10% fall 23%  nowhere 27%  bear 20% | 18% | +11.5% | 50% (n=20) 67% (n=60) 79% (n=28) 85% (n=27)
+    > 33      n= 233 ( 87)  steady rise 27%  rise, 10% fall 12%  nowhere 39%  bear 22% | 18% | +6.0% | 50% (n=26) 55% (n=98) 85% (n=59) 66% (n=50)
+      34      n=   2 (  2)  steady rise 50%  rise, 10% fall 0%  nowhere 0%  bear 50% | 50% | -0.9% | 0% (n=1) 100% (n=1) - -
+      41      n=   9 (  6)  steady rise 0%  rise, 10% fall 33%  nowhere 33%  bear 33% | 56% | +4.5% | 71% (n=7) 100% (n=1) 0% (n=1) -
+      42      n=   2 (  2)  steady rise 0%  rise, 10% fall 50%  nowhere 0%  bear 50% | 50% | -0.8% | 50% (n=2) - - -
+      43      n=  79 ( 28)  steady rise 27%  rise, 10% fall 20%  nowhere 23%  bear 30% | 29% | +7.5% | 56% (n=16) 57% (n=35) 78% (n=9) 84% (n=19)
+      44      n= 112 ( 38)  steady rise 27%  rise, 10% fall 29%  nowhere 10%  bear 34% | 45% | +13.3% | 49% (n=37) 83% (n=48) 43% (n=14) 77% (n=13)
+  control: above or below the 200-day: odds by reading (all years; n months, separate spells), chance of a 20% fall, middle return, then share up in the four periods
+      above   n= 774 ( 71)  steady rise 30%  rise, 10% fall 19%  nowhere 35%  bear 16% | 16% | +9.0% | 55% (n=122) 69% (n=298) 84% (n=180) 80% (n=174)
+    > below   n= 377 ( 71)  steady rise 27%  rise, 10% fall 25%  nowhere 15%  bear 33% | 37% | +10.8% | 52% (n=118) 71% (n=146) 65% (n=60) 75% (n=53)
+
+=== next 21 sessions, 1162 month ends, base rate {'up 2%+': np.float64(0.39), 'flat': np.float64(0.37), 'down 2%+': np.float64(0.24)}
+out-of-sample skill by period, average, rank against 1,000 random shifts
+  M1  weekly cycle quadrant                   +0.3% +0.9% +0.0% +1.9%  avg +0.78%  beats 100% of shifts  no
+  M2  weekly trend quadrant                   +1.8% +2.1% -0.2% +2.1%  avg +1.46%  beats 100% of shifts  no
+  M3  weekly stage                            +0.5% +0.2% -0.1% +1.4%  avg +0.48%  beats 100% of shifts  no
+  M4  monthly readings above zero (2, 1, 0)   +1.3% +0.2% +0.4% -0.5%  avg +0.37%  beats 99% of shifts  no
+  200 control: above or below the 200-day     +1.9% +1.1% +0.7% +1.7%  avg +1.38%  beats 100% of shifts
+  weekly cycle quadrant: odds by reading (all years; n months, separate spells), chance of being 5% under, middle return, then share up in the four periods
+    > 1       n= 183 (139)  up 2%+ 46%  flat 27%  down 2%+ 27% | 25% | +1.3% | 52% (n=54) 63% (n=68) 76% (n=33) 68% (n=28)
+      2       n= 386 (256)  up 2%+ 35%  flat 44%  down 2%+ 21% | 12% | +0.9% | 64% (n=66) 55% (n=135) 57% (n=96) 67% (n=89)
+      3       n= 365 (234)  up 2%+ 38%  flat 41%  down 2%+ 21% | 16% | +1.0% | 54% (n=61) 56% (n=147) 66% (n=70) 64% (n=87)
+      4       n= 228 (169)  up 2%+ 40%  flat 28%  down 2%+ 32% | 26% | +1.2% | 54% (n=59) 56% (n=94) 66% (n=41) 62% (n=34)
+  weekly trend quadrant: odds by reading (all years; n months, separate spells), chance of being 5% under, middle return, then share up in the four periods
+      1       n= 173 (111)  up 2%+ 39%  flat 27%  down 2%+ 34% | 23% | +1.1% | 58% (n=52) 54% (n=65) 68% (n=28) 68% (n=28)
+      2       n= 375 (190)  up 2%+ 32%  flat 49%  down 2%+ 18% | 14% | +0.7% | 53% (n=60) 51% (n=140) 57% (n=96) 66% (n=79)
+      3       n= 383 (177)  up 2%+ 42%  flat 35%  down 2%+ 23% | 13% | +1.3% | 59% (n=64) 66% (n=142) 68% (n=80) 64% (n=97)
+    > 4       n= 231 (123)  up 2%+ 43%  flat 29%  down 2%+ 28% | 29% | +0.9% | 55% (n=64) 54% (n=97) 69% (n=36) 68% (n=34)
+  weekly stage: odds by reading (all years; n months, separate spells), chance of being 5% under, middle return, then share up in the four periods
+      early   n= 159 (134)  up 2%+ 38%  flat 30%  down 2%+ 31% | 24% | +0.5% | 41% (n=34) 56% (n=71) 74% (n=31) 57% (n=23)
+    > mature  n= 163 (111)  up 2%+ 47%  flat 26%  down 2%+ 27% | 28% | +1.8% | 63% (n=51) 62% (n=63) 61% (n=23) 69% (n=26)
+      none    n= 840 (161)  up 2%+ 37%  flat 41%  down 2%+ 22% | 15% | +1.0% | 57% (n=155) 56% (n=310) 62% (n=186) 66% (n=189)
+  monthly readings above zero (2, 1, 0): odds by reading (all years; n months, separate spells), chance of being 5% under, middle return, then share up in the four periods
+      0       n= 263 ( 25)  up 2%+ 38%  flat 31%  down 2%+ 31% | 30% | +0.7% | 53% (n=100) 55% (n=96) 56% (n=39) 64% (n=28)
+      1       n= 154 ( 50)  up 2%+ 40%  flat 33%  down 2%+ 27% | 21% | +1.2% | 60% (n=42) 55% (n=64) 67% (n=18) 73% (n=30)
+    > 2       n= 745 ( 29)  up 2%+ 39%  flat 41%  down 2%+ 21% | 13% | +1.1% | 58% (n=98) 58% (n=284) 65% (n=183) 64% (n=180)
+  control: above or below the 200-day: odds by reading (all years; n months, separate spells), chance of being 5% under, middle return, then share up in the four periods
+      above   n= 784 ( 72)  up 2%+ 40%  flat 41%  down 2%+ 19% | 12% | +1.3% | 61% (n=122) 60% (n=298) 66% (n=180) 67% (n=184)
+    > below   n= 378 ( 72)  up 2%+ 37%  flat 29%  down 2%+ 34% | 31% | +0.6% | 52% (n=118) 51% (n=146) 58% (n=60) 59% (n=54)
+
+exact monthly pair as now: {'steady rise': np.float64(0.27), 'rise, 10% fall': np.float64(0.12), 'nowhere': np.float64(0.39), 'bear': np.float64(0.22)} n 233
+and the weekly trend as now: {'steady rise': np.float64(0.31), 'rise, 10% fall': np.float64(0.15), 'nowhere': np.float64(0.27), 'bear': np.float64(0.27)} n 88 ['1933-10', '1933-11', '1934-05', '1934-06', '1937-04', '1937-05', '1937-06', '1943-10', '1943-11', '1946-07', '1946-08', '1946-09', '1948-09', '1948-11', '1948-12', '1951-06', '1952-04', '1952-10', '1953-04', '1953-05', '1956-06', '1956-10', '1956-11', '1959-09', '1959-10', '1960-02', '1962-02', '1962-04', '1965-06', '1965-07', '1966-03', '1966-04', '1966-05', '1968-01', '1968-02', '1968-03', '1969-02', '1971-10', '1971-11', '1972-07', '1973-03', '1973-04', '1976-10', '1976-11', '1977-02', '1980-03', '1980-04', '1981-06', '1981-07', '1981-08', '1983-12', '1984-02', '1986-09', '1987-10', '1987-11', '1990-01', '1990-02', '1990-08', '1994-03', '1994-04', '1996-08', '1998-08', '1998-09', '1999-09', '2000-10', '2000-11', '2004-07', '2004-08', '2005-04', '2005-10', '2006-06', '2007-08', '2007-12', '2008-01', '2010-06', '2011-08', '2011-09', '2015-08', '2015-09', '2018-04', '2018-10', '2018-11', '2018-12', '2020-03', '2022-02', '2022-04', '2025-03', '2025-04']
+
+all months, next 252: middle +9.5%, up 70%, fall20 23%
+
+all months, next 21: middle +1.0%, up 60%, dip 18%
+both monthly readings at 3, now    n=233 spells  87 steady rise 27% rise, 10% fall 12% nowhere 39% bear 22% 20% fall 18% middle +6.0% up 64%; since 1987 n=109 32% 20% 33% 15% 20% fall 15%
+monthly cycle at 4, trend at 3     n= 79 spells  28 steady rise 27% rise, 10% fall 20% nowhere 23% bear 30% 20% fall 29% middle +7.5% up 66%; since 1987 n=28 46% 11% 25% 18% 20% fall 18%
+both monthly at 4                  n=112 spells  38 steady rise 27% rise, 10% fall 29% nowhere 10% bear 34% 20% fall 45% middle +13.3% up 66%; since 1987 n=27 22% 26% 7% 44% 20% fall 56%
+both monthly at 2                  n=265 spells  85 steady rise 31% rise, 10% fall 23% nowhere 32% bear 14% 20% fall 12% middle +11.8% up 77%; since 1987 n=136 34% 23% 34% 10% 20% fall 11%
+both at 3 and under the 200-day    n= 88 spells  43 steady rise 33% rise, 10% fall 17% nowhere 23% bear 27% 20% fall 20% middle +9.9% up 67%; since 1987 n=38 39% 32% 11% 18% 20% fall 18%
+both at 3 and above the 200-day    n=145 spells  82 steady rise 23% rise, 10% fall 8% nowhere 50% bear 19% 20% fall 17% middle +4.2% up 63%; since 1987 n=71 28% 14% 45% 13% 20% fall 13%

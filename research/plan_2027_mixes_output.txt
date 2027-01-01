@@ -1,0 +1,24 @@
+
+all
+AGG             n=453 5% -10% 25% +10% mid +23% 75% +41% 95% +84% | lose 12% | lose 20%+ from start at some point 10% | fall mid -15% 1in10 -29% 1in20 -33% worst -41%
+75 AGG 25 VAGG  n=453 5% -12% 25% +9% mid +25% 75% +45% 95% +97% | lose 14% | lose 20%+ from start at some point 13% | fall mid -17% 1in10 -32% 1in20 -37% worst -48%
+75 AGG 25 MOD   n=453 5% -7% 25% +9% mid +21% 75% +36% 95% +72% | lose 12% | lose 20%+ from start at some point 5% | fall mid -13% 1in10 -24% 1in20 -29% worst -36%
+50 AGG 50 MOD   n=453 5% -6% 25% +9% mid +18% 75% +31% 95% +60% | lose 11% | lose 20%+ from start at some point 2% | fall mid -11% 1in10 -20% 1in20 -24% worst -30%
+50 AGG 50 CONS  n=453 5% -4% 25% +8% mid +16% 75% +27% 95% +51% | lose 10% | lose 20%+ from start at some point 0% | fall mid -10% 1in10 -18% 1in20 -21% worst -27%
+MOD             n=453 5% -2% 25% +7% mid +13% 75% +22% 95% +37% | lose 8% | lose 20%+ from start at some point 0% | fall mid -8% 1in10 -13% 1in20 -16% worst -20%
+CONS            n=453 5% -1% 25% +4% mid +8% 75% +13% 95% +20% | lose 7% | lose 20%+ from start at some point 0% | fall mid -5% 1in10 -8% 1in20 -9% worst -13%
+VAGG            n=453 5% -22% 25% +6% mid +31% 75% +58% 95% +134% | lose 19% | lose 20%+ from start at some point 26% | fall mid -24% 1in10 -44% 1in20 -49% worst -65%
+SPX             n=453 5% -19% 25% +5% mid +14% 75% +21% 95% +35% | lose 18% | lose 20%+ from start at some point 14% | fall mid -10% 1in10 -29% 1in20 -34% worst -51%
+
+S&P within 3% of its 200-day at the start
+AGG             n=100 5% -8% 25% +8% mid +19% 75% +35% 95% +81% | lose 13% | lose 20%+ from start at some point 6% | fall mid -16% 1in10 -25% 1in20 -30% worst -41%
+75 AGG 25 VAGG  n=100 5% -10% 25% +7% mid +20% 75% +39% 95% +95% | lose 16% | lose 20%+ from start at some point 10% | fall mid -19% 1in10 -29% 1in20 -33% worst -48%
+75 AGG 25 MOD   n=100 5% -7% 25% +7% mid +18% 75% +32% 95% +70% | lose 12% | lose 20%+ from start at some point 2% | fall mid -14% 1in10 -22% 1in20 -25% worst -36%
+50 AGG 50 MOD   n=100 5% -5% 25% +7% mid +16% 75% +28% 95% +57% | lose 11% | lose 20%+ from start at some point 1% | fall mid -12% 1in10 -18% 1in20 -21% worst -30%
+50 AGG 50 CONS  n=100 5% -4% 25% +6% mid +14% 75% +25% 95% +47% | lose 10% | lose 20%+ from start at some point 0% | fall mid -10% 1in10 -16% 1in20 -18% worst -27%
+MOD             n=100 5% -2% 25% +5% mid +12% 75% +21% 95% +38% | lose 10% | lose 20%+ from start at some point 0% | fall mid -8% 1in10 -13% 1in20 -14% worst -17%
+CONS            n=100 5% -1% 25% +4% mid +8% 75% +13% 95% +22% | lose 8% | lose 20%+ from start at some point 0% | fall mid -5% 1in10 -8% 1in20 -8% worst -12%
+VAGG            n=100 5% -19% 25% +4% mid +27% 75% +51% 95% +134% | lose 21% | lose 20%+ from start at some point 26% | fall mid -25% 1in10 -40% 1in20 -43% worst -65%
+SPX             n=100 5% -22% 25% +4% mid +13% 75% +22% 95% +38% | lose 18% | lose 20%+ from start at some point 10% | fall mid -9% 1in10 -27% 1in20 -33% worst -51%
+
+worst ten-year stretch, average of days by era {'AGG': ['+10.2%', '+16.3%'], 'MOD': ['+9.1%', '+9.6%'], 'CONS': ['+7.9%', '+4.5%'], 'VAGG': ['+10.3%', '+21.6%'], 'SPX': ['+7.7%', '+6.8%']}

@@ -1,0 +1,83 @@
+
+1987-2006
+  AGG        +24.3% / -38% / 1.15  falls -19% -36%  months of -20% or worse 1, worst -27%, worst year -12%
+  VAGG       +29.3% / -57% / 0.89  falls -35% -53%  months of -20% or worse 5, worst -43%, worst year -30%
+  T1 close   +27.7% / -53% / 0.90  in VAGG 31%, 3 switches a year  same-return mix 59% VAGG +27.7% / -49% / 0.99  marks Y--  falls -19% -44%  months of -20% or worse 4, worst -32%, worst year -23%
+  T1 late    +27.3% / -49% / 0.88  in VAGG 31%, 3 switches a year  same-return mix 59% VAGG +27.3% / -49% / 0.98  marks Y--
+  T2 close   +26.9% / -53% / 0.85  in VAGG 31%, 2 switches a year  same-return mix 43% VAGG +26.9% / -46% / 1.03  marks Y--  falls -19% -53%  months of -20% or worse 4, worst -43%, worst year -21%
+  T2 late    +27.0% / -54% / 0.85  in VAGG 31%, 2 switches a year  same-return mix 52% VAGG +27.0% / -48% / 0.99  marks Y--
+  T3 close   +26.3% / -45% / 1.01  in VAGG 16%, 4 switches a year  same-return mix 33% VAGG +26.3% / -44% / 1.06  marks Y--  falls -19% -39%  months of -20% or worse 1, worst -27%, worst year -20%
+  T3 late    +25.0% / -45% / 0.94  in VAGG 16%, 4 switches a year  same-return mix 17% VAGG +25.0% / -42% / 1.08  marks Y--
+  C  close   +28.2% / -53% / 0.92  in VAGG 31%, 2 switches a year  same-return mix 72% VAGG +28.2% / -52% / 0.96  marks Y--  falls -19% -44%  months of -20% or worse 4, worst -32%, worst year -23%
+  C  late    +27.7% / -49% / 0.90  in VAGG 31%, 2 switches a year  same-return mix 68% VAGG +27.7% / -51% / 0.96  marks Y--
+  T1 beats 58% of random timings (they average +27.4%)
+
+2007-2026
+  AGG        +27.4% / -29% / 1.48  falls -25% -21%  months of -20% or worse 0, worst -16%, worst year -12%
+  VAGG       +35.2% / -43% / 1.25  falls -41% -33%  months of -20% or worse 3, worst -24%, worst year -28%
+  T1 close   +32.9% / -40% / 1.34  in VAGG 28%, 4 switches a year  same-return mix 68% VAGG +32.9% / -38% / 1.32  marks Y--  falls -25% -33%  months of -20% or worse 1, worst -24%, worst year -12%
+  T1 late    +31.9% / -40% / 1.28  in VAGG 28%, 4 switches a year  same-return mix 61% VAGG +31.9% / -39% / 1.31  marks Y--
+  T2 close   +34.4% / -40% / 1.36  in VAGG 30%, 2 switches a year  same-return mix 89% VAGG +34.4% / -42% / 1.28  marks Y-Y  falls -25% -33%  months of -20% or worse 2, worst -24%, worst year -16%
+  T2 late    +33.7% / -46% / 1.32  in VAGG 29%, 2 switches a year  same-return mix 85% VAGG +33.7% / -43% / 1.26  marks Y--
+  T3 close   +28.7% / -33% / 1.35  in VAGG 14%, 5 switches a year  same-return mix 15% VAGG +28.7% / -31% / 1.44  marks YY-  falls -25% -24%  months of -20% or worse 0, worst -17%, worst year -14%
+  T3 late    +27.0% / -40% / 1.23  in VAGG 14%, 5 switches a year  same-return mix 1% VAGG +27.0% / -31% / 1.43  marks ---
+  C  close   +32.5% / -40% / 1.29  in VAGG 29%, 4 switches a year  same-return mix 62% VAGG +32.5% / -38% / 1.33  marks Y--  falls -28% -33%  months of -20% or worse 1, worst -24%, worst year -15%
+  C  late    +31.3% / -44% / 1.23  in VAGG 29%, 4 switches a year  same-return mix 53% VAGG +31.3% / -38% / 1.32  marks Y--
+  T1 beats 94% of random timings (they average +31.6%)
+
+pass, every mark in both eras: {'T1': False, 'T2': False, 'T3': False, 'C': False}
+
+months that began like now
+      era   month book  AGG 1m  VAGG 1m  S&P 1m  AGG 3m  VAGG 3m  S&P 3m
+1987-2006 1987-11    S     1.0      1.0    -8.5    -1.2      0.6     2.1
+1987-2006 1987-12    S    -0.5     -0.5     7.3     0.9      4.1    16.3
+1987-2006 1990-02    S    -1.7     -2.0     0.9    -4.6     -7.4     0.5
+1987-2006 1990-03    S     0.7      0.7     2.4    -3.2     -5.7     8.8
+1987-2006 1990-09    S     0.6      0.6    -5.1    10.2     11.4    -0.1
+1987-2006 1994-04    D    -4.4     -5.5     1.2    -3.8     -5.0    -0.3
+1987-2006 1994-05    S     0.1      0.1     1.2     0.7      0.7     1.6
+1987-2006 1996-09    G    22.4     34.5     5.4    35.1     58.7    16.1
+1987-2006 1998-09    D    18.0     22.3     6.2    43.4     62.5    21.6
+1987-2006 1998-10    D    -0.7     -1.0     8.0    66.0    108.2    20.9
+1987-2006 1999-10    S     0.8      0.8     6.3    13.4     38.1    14.5
+1987-2006 2000-11    S     5.7      6.4    -8.0     8.1      9.3    -4.4
+1987-2006 2000-12    S     2.0      2.5     0.4     0.4     -3.2    -5.7
+1987-2006 2004-08    S     6.2      7.2     0.2     8.4     12.9     2.6
+1987-2006 2005-05    R     4.2      9.1     3.0    17.0     24.8     6.7
+1987-2006 2005-11    R     4.4      7.7     3.5    23.4     28.2     6.1
+1987-2006 2006-07    R     0.3     -2.9     0.5    -5.9     -4.8     5.2
+2007-2026 2007-09    R     9.5     12.6     3.6    14.7     16.1     0.5
+2007-2026 2008-01    S     5.6      5.9    -6.1     6.8      7.2    -9.9
+2007-2026 2008-02    S    -2.4     -2.8    -3.5    -5.4     -6.1     0.5
+2007-2026 2010-07    D    -1.6     -1.1     6.9    -7.0    -12.0    10.7
+2007-2026 2011-07    R     4.2      5.1    -2.1    31.7     31.4   -14.3
+2007-2026 2011-09    S    26.6     30.9    -7.2    27.4     31.8     2.3
+2007-2026 2011-10    D    -0.2     -0.4    10.8    -1.5     -0.2    11.2
+2007-2026 2015-09    D     1.3      1.7    -2.6     6.4      8.7     5.5
+2007-2026 2015-10    D     5.0      6.4     8.3    -0.9     -1.1     6.5
+2007-2026 2018-05    R     3.4      6.6     2.2     3.1      8.5     6.4
+2007-2026 2018-12    G   -14.7    -24.0    -9.2   -14.6    -23.1     0.9
+2007-2026 2019-01    D     2.1      3.4     7.9     6.5     11.2    13.1
+2007-2026 2020-04    D    18.5     21.6    12.7    26.6     37.0    20.0
+2007-2026 2020-05    D    -3.0     -2.9     4.5    22.3     37.1    12.3
+2007-2026 2022-03    S    -2.8     -2.8     3.6    -7.7    -15.3    -5.5
+2007-2026 2022-05    S    -1.9     -1.9     0.0    -0.9     -0.9    -0.0
+2007-2026 2025-04    S     2.7      2.7    -0.8    16.2     22.2    10.6
+2007-2026 2025-05    D     0.7      0.2     6.2    15.8     23.3    13.8
+2007-2026 2026-04    S     0.5      0.4    10.4    -8.2     -3.1    14.9
+2007-2026 2026-12    G     3.0      5.3     0.1     3.0      5.3     0.1
+era           1987-2006  2007-2026
+AGG 1m  mean        3.5        2.8
+        min        -4.4      -14.7
+VAGG 1m mean        4.8        3.4
+        min        -5.5      -24.0
+S&P 1m  mean        1.5        2.3
+        min        -8.5       -9.2
+AGG 3m  mean       12.2        6.7
+        min        -5.9      -14.6
+VAGG 3m mean       19.6        8.9
+        min        -7.4      -23.1
+S&P 3m  mean        6.6        5.0
+        min        -5.7      -14.3
+S&P 3m up {'1987-2006': '13 of 17', '2007-2026': '16 of 20'}
+now: weekly trend 4.0 above 200-day False monthly {'cycle': 3.0, 'trend': 3.0} 2026-12-23

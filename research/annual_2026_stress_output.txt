@@ -1,0 +1,53 @@
+prices to 2026-12-31 SPY 723.41 S&P 500 7265.61
+88 replays
+prices to 2026-12-31 SPY 723.41 S&P 500 7265.61
+312 replays
+
+Past sell-offs on the January portfolio: worst fall within a year / after twelve months, average of four start dates
+  1987 crash                VAGG -23% / -17%   AGG -15% /  -9%   HALF -11% /  -7%   MOD -10% /  -5%   SPY -33% / -21%
+  1990 oil and recession    VAGG -34% / +29%   AGG -23% / +25%   HALF -16% / +21%   MOD  -8% / +16%   SPY -19% /  +7%
+  1994 rate shock           VAGG -24% / -18%   AGG -15% / -11%   HALF -11% /  -7%   MOD  -8% /  -4%   SPY  -8% /  +0%
+  1998 Russia and LTCM      VAGG -34% / +157%   AGG -23% / +92%   HALF -17% / +63%   MOD  -9% / +35%   SPY -19% / +20%
+  2000 tech bust            VAGG -15% /  -3%   AGG  -9% /  +5%   HALF  -6% /  +8%   MOD  -4% / +10%   SPY -26% / -24%
+  2007-08 credit crisis     VAGG -19% /  +8%   AGG -17% / +10%   HALF -13% / +10%   MOD -10% / +10%   SPY -36% / -36%
+  2011 debt scare           VAGG -29% / +37%   AGG -23% / +15%   HALF -17% / +12%   MOD -10% /  +9%   SPY -18% /  +3%
+  2018 Q4 rate scare        VAGG -27% / +18%   AGG -17% / +15%   HALF -12% / +12%   MOD  -5% / +10%   SPY -19% /  +4%
+  2020 Covid                VAGG -31% / +167%   AGG -21% / +116%   HALF -16% / +83%   MOD  -9% / +50%   SPY -34% / +18%
+  2022 inflation            VAGG -25% / -16%   AGG -19% /  -9%   HALF -15% /  -7%   MOD -12% /  -6%   SPY -24% / -18%
+  2025 tariffs              VAGG -10% / +66%   AGG  -6% / +57%   HALF  -6% / +46%   MOD  -6% / +35%   SPY -19% / +14%
+
+Past sell-offs from 100% QLD after a rally: worst fall within a year / after twelve months, average of four start dates
+  1987 crash                VAGG -58% / -56%   AGG -33% / -30%   HALF -23% / -21%   MOD -14% / -11%   SPY -33% / -21%
+  1990 oil and recession    VAGG -48% / -12%   AGG -30% /  +1%   HALF -21% /  +4%   MOD -12% /  +7%   SPY -19% /  +7%
+  1994 rate shock           VAGG -40% / -35%   AGG -28% / -25%   HALF -21% / -18%   MOD -13% / -11%   SPY  -8% /  +0%
+  1998 Russia and LTCM      VAGG -34% / +131%   AGG -24% / +85%   HALF -17% / +60%   MOD  -9% / +34%   SPY -19% / +20%
+  2000 tech bust            VAGG -80% / -74%   AGG -67% / -57%   HALF -49% / -38%   MOD -32% / -20%   SPY -26% / -24%
+  2007-08 credit crisis     VAGG -33% / -21%   AGG -21% /  -7%   HALF -16% /  -3%   MOD -12% /  +1%   SPY -36% / -36%
+  2011 debt scare           VAGG -41% / -14%   AGG -24% / -15%   HALF -17% /  -9%   MOD -11% /  -4%   SPY -18% /  +3%
+  2018 Q4 rate scare        VAGG -38% /  -6%   AGG -24% /  -0%   HALF -17% /  +1%   MOD -10% /  +3%   SPY -19% /  +4%
+  2020 Covid                VAGG -55% / +39%   AGG -32% / +56%   HALF -21% / +45%   MOD -11% / +35%   SPY -34% / +18%
+  2022 inflation            VAGG -52% / -48%   AGG -33% / -28%   HALF -25% / -20%   MOD -17% / -12%   SPY -24% / -18%
+  2025 tariffs              VAGG -42% / +16%   AGG -29% / +20%   HALF -20% / +22%   MOD -11% / +24%   SPY -19% / +14%
+
+Today's position through 156 twelve-month stretches
+  Very Aggressive                 5%: -27% 25%: +2% 50%: +22% 75%: +42% 95%: +116% | loses 24%, loses 20%+ 9% | fall middle -24%, 1 in 10 -45%, 1 in 20 -51%, worst -78% (1987-04)
+  Aggressive                      5%: -16% 25%: +3% 50%: +16% 75%: +30% 95%: +73% | loses 20%, loses 20%+ 3% | fall middle -17%, 1 in 10 -30%, 1 in 20 -36%, worst -54% (2000-01)
+  Half Aggressive, half Moderate  5%: -9% 25%: +5% 50%: +13% 75%: +21% 95%: +51% | loses 17%, loses 20%+ 1% | fall middle -12%, 1 in 10 -21%, 1 in 20 -25%, worst -40% (2000-01)
+  Moderate                        5%: -6% 25%: +4% 50%: +10% 75%: +16% 95%: +36% | loses 12%, loses 20%+ 0% | fall middle -8%, 1 in 10 -13%, 1 in 20 -16%, worst -25% (2000-01)
+  S&P 500                         5%: -16% 25%: +5% 50%: +14% 75%: +21% 95%: +35% | loses 17%, loses 20%+ 4% | fall middle -10%, 1 in 10 -30%, 1 in 20 -34%, worst -51% (2008-04)
+
+Today's rules from 100% QLD through 156 twelve-month stretches
+  Very Aggressive                 5%: -39% 25%: +1% 50%: +26% 75%: +62% 95%: +133% | loses 25%, loses 20%+ 13% | fall middle -31%, 1 in 10 -55%, 1 in 20 -66%, worst -85% (2000-10)
+  Aggressive                      5%: -26% 25%: +6% 50%: +21% 75%: +43% 95%: +87% | loses 20%, loses 20%+ 8% | fall middle -21%, 1 in 10 -38%, 1 in 20 -42%, worst -65% (2000-10)
+  Half Aggressive, half Moderate  5%: -16% 25%: +6% 50%: +17% 75%: +31% 95%: +61% | loses 19%, loses 20%+ 3% | fall middle -15%, 1 in 10 -27%, 1 in 20 -31%, worst -46% (2000-10)
+  Moderate                        5%: -7% 25%: +4% 50%: +13% 75%: +20% 95%: +38% | loses 15%, loses 20%+ 0% | fall middle -9%, 1 in 10 -16%, 1 in 20 -18%, worst -28% (2000-10)
+  S&P 500                         5%: -16% 25%: +5% 50%: +14% 75%: +21% 95%: +35% | loses 17%, loses 20%+ 4% | fall middle -10%, 1 in 10 -30%, 1 in 20 -34%, worst -51% (2008-04)
+
+Scenarios: share of stretches, then the middle result by portfolio, from the January position | from 100% QLD
+  1 Steady rise: S&P up 10%+, no fall over 10%                42% (n=66)  VAGG +32% (fall -22%)  AGG +20% (fall -15%)  HALF +15% (fall -11%)  MOD +12% (fall -7%)  SPY +21% (fall -7%) || VAGG +45% (fall -24%)  AGG +31% (fall -16%)  HALF +23% (fall -12%)  MOD +15% (fall -8%)  SPY +21% (fall -7%)
+  2 Rise with a 10%+ fall on the way                          22% (n=34)  VAGG +38% (fall -32%)  AGG +26% (fall -21%)  HALF +20% (fall -15%)  MOD +16% (fall -9%)  SPY +17% (fall -16%) || VAGG +41% (fall -42%)  AGG +29% (fall -26%)  HALF +23% (fall -18%)  MOD +16% (fall -11%)  SPY +17% (fall -16%)
+  3 Going nowhere: S&P between -10% and +10%, no 20% fall     22% (n=34)  VAGG -1% (fall -29%)  AGG +0% (fall -17%)  HALF +1% (fall -12%)  MOD +3% (fall -8%)  SPY +5% (fall -12%) || VAGG +9% (fall -31%)  AGG +10% (fall -21%)  HALF +9% (fall -15%)  MOD +7% (fall -9%)  SPY +5% (fall -12%)
+  4 Bear market: 20%+ fall or down 10%+                       14% (n=22)  VAGG +6% (fall -24%)  AGG +11% (fall -19%)  HALF +10% (fall -14%)  MOD +7% (fall -10%)  SPY -15% (fall -33%) || VAGG -26% (fall -53%)  AGG -10% (fall -36%)  HALF -5% (fall -26%)  MOD +0% (fall -16%)  SPY -15% (fall -33%)
+  also: tech behind the S&P by 10+ points                      9% (n=14)  VAGG +3% (fall -19%)  AGG +10% (fall -12%)  HALF +9% (fall -9%)  MOD +6% (fall -6%)  SPY -15% (fall -27%) || VAGG -20% (fall -53%)  AGG -8% (fall -36%)  HALF -5% (fall -26%)  MOD -2% (fall -15%)  SPY -15% (fall -27%)
+  also: long Treasuries down 10%+                              8% (n=12)  VAGG +5% (fall -22%)  AGG +7% (fall -17%)  HALF +7% (fall -13%)  MOD +3% (fall -9%)  SPY +14% (fall -10%) || VAGG +20% (fall -26%)  AGG +12% (fall -17%)  HALF +10% (fall -13%)  MOD +8% (fall -9%)  SPY +14% (fall -10%)
+starts in 4: ['1987-01', '1987-04', '1987-07', '2000-04', '2000-07', '2000-10', '2001-01', '2001-04', '2001-07', '2001-10', '2002-01', '2002-04', '2007-07', '2007-10', '2008-01', '2008-04', '2008-07', '2019-04', '2019-10', '2021-07', '2021-10', '2022-01']

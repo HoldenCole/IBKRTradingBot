@@ -1,0 +1,20 @@
+1987-2006 PLAN    after tax +18.7% fall -32%  before tax +23.2% fall -29%  $1 -> 30.08 after tax, 62.99 before; days +16.2% to +20.1%; trading days a year 11
+1987-2006 NOLOAN  after tax +17.5% fall -31%  before tax +21.6% fall -28%  $1 -> 24.46 after tax, 49.13 before; days +15.3% to +18.7%; trading days a year 11
+1987-2006 AGG     after tax +19.6% fall -39%  before tax +24.4% fall -37%  $1 -> 35.05 after tax, 76.11 before; days +17.5% to +20.6%; trading days a year 11
+1987-2006 SPX     after tax +9.9% fall -48%  before tax +10.8% fall -48%  $1 -> 6.51 after tax, 7.72 before; days +9.9% to +9.9%; trading days a year 0
+        1987  1988  1989  1990  1991  1992  1993  1994  1995  1996  1997  1998  1999  2000  2001  2002  2003  2004  2005  2006
+PLAN       4    -9    34    -6    82   -11    20   -12    27    28     5   102    44    -2     9    26    67     8    18     8
+NOLOAN     4    -9    34    -8    71   -10    20   -12    27    28     5   102    44    -2     8    22    54     7    16     8
+AGG        1   -15    37   -16    80   -10    21   -14    34    38     6   155    61    -3     6    22    54     7    16    13
+SPX      -11    16    31    -4    30     8     9     1    37    23    33    28    21    -9   -12   -22    28    10     4    15
+losing years {'PLAN': 5, 'NOLOAN': 5, 'AGG': 5, 'SPX': 5}
+2007-2026 PLAN    after tax +19.6% fall -35%  before tax +24.3% fall -31%  $1 -> 35.02 after tax, 75.84 before; days +18.2% to +22.5%; trading days a year 12
+2007-2026 NOLOAN  after tax +17.6% fall -31%  before tax +21.9% fall -29%  $1 -> 25.13 after tax, 51.44 before; days +16.3% to +20.2%; trading days a year 12
+2007-2026 AGG     after tax +19.4% fall -39%  before tax +24.2% fall -38%  $1 -> 33.68 after tax, 73.96 before; days +17.7% to +22.7%; trading days a year 11
+2007-2026 SPX     after tax +9.6% fall -55%  before tax +10.5% fall -55%  $1 -> 6.16 after tax, 7.30 before; days +9.6% to +9.6%; trading days a year 0
+        2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+PLAN      20    25    17    22    29     5    40    15    -7    13    15    -4    28    63    31   -10    83     9    21    16
+NOLOAN    20    21    14    19    24     4    40    15    -7    13    15    -4    28    45    30    -9    68    10    21    16
+AGG       26    18    14    19    24     3    66    19   -12    14    22    -6    38    25    35    -6    67    18    22    20
+SPX        3   -37    26    15     2    16    32    13     1    12    21    -5    31    18    28   -18    26    25    17     8
+losing years {'PLAN': 3, 'NOLOAN': 3, 'AGG': 3, 'SPX': 3}

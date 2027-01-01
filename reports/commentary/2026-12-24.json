@@ -1,0 +1,23 @@
+{
+  "headline": "The S&P 500 climbs back over its long lines",
+  "deck": "The S&P 500 rose <b>1.8%</b> in a four-day week and closed above both its 200-day average and the 10-month line that sets the regime. Ten of 11 sectors gained. VIX fell to 14.8. The weekly cycle turned up after a seven-week decline.",
+  "changed": [
+    "<b>Regime line.</b> The S&P 500 went from 0.8% below its 10-month line to <b>0.9% above</b>. January is now provisionally Growth.",
+    "<b>Broader rally.</b> Communication rose 3.9% and energy 4.1%. Technology was the only sector to fall, by 0.3%.",
+    "<b>Weekly turn.</b> 67% of members are rising on the weekly cycle, up from 32% a week earlier.",
+    "<b>Rates kept rising.</b> The 10-year yield added 5 bp to 5.03% and the 30-year 6 bp to 5.43%. VIX fell 15%."
+  ],
+  "watch": [
+    "<b>Month-end, 31 Dec.</b> Four sessions remain. A 0.9% fall in the S&P 500 would return January to Deflation.",
+    "<b>Weekly trend.</b> Still in week 6 of a decline for the S&P 500 and week 7 for the Nasdaq-100. The cycle has turned, the trend has not.",
+    "<b>Nasdaq-100.</b> Still 1.0% below its 200-day average, while the S&P 500 is 0.5% above its own.",
+    "<b>Monthly washout line.</b> 20% of members are in a monthly cycle decline, 30 points short of the 50% line."
+  ],
+  "qb": "The middle clock has started to turn. The <b>weekly</b> cycle turned up this week, while the weekly trend is in week 6 of its decline. The <b>daily</b> cycle is above zero and rising, with 90% of members rising. The <b>monthly</b> readings are above zero after 44 and 41 months, but have been falling for four and five.",
+  "nasdaq": "The Nasdaq-100 weekly cycle has risen for three weeks while its weekly trend is in week 7 of a decline. Both monthly readings remain above zero and falling.",
+  "equities": "The rally broadened. Ten of 11 sectors rose, led by energy at 4.1%, communication at 3.9% and real estate at 3.0%. Technology slipped 0.3% and is 16.9% below its high. The equal-weight index gained 1.7%, close to the 1.8% of the S&P 500. The Nasdaq-100 rose 0.6% and the Russell 2000 0.5%.",
+  "macro": "Stocks rose alongside yields. The 10-year yield gained 5 bp to 5.03% and the 30-year 6 bp to 5.43%. Long Treasuries lost 0.8%. VIX fell 15% to 14.8 and bond volatility 5%. The dollar index eased 0.3% to 106.1. High-yield bonds rose 0.4%.",
+  "commodities": "Oil was steady: WTI slipped 0.4% to 80.93 and Brent rose 0.9% to 90.80, both below their 210-day lines. Natural gas fell 3.6% and gold 0.8%. <b>The 3.0% drop shown for DBC is its yearly payout</b> of $0.86 a share on 21 December. With the payout counted, the fund was flat on the week.",
+  "technicals": "No closing buy trigger fired. SPY closed with a 2-day RSI of 92.9 and QQQ with 80.6. Short-term momentum is stretched up for a second week.",
+  "model": "Growth is in force for December, and on today's prices January would be Growth too. The S&P 500 is 0.9% above its 10-month line. Commodities are shown 6.4% below theirs. Counting the DBC payout of 21 December, the gap is about 3.6%. The reading is inflation off either way."
+}

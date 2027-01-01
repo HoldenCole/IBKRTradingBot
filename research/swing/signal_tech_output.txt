@@ -1,0 +1,17 @@
+=== Synthetic 3x, July 2000 - 2026 (CAGR / max drawdown, %) ===
+                                         CAGR  maxDD  A 2000-06 CAGR  A 2000-06 DD  B 2007-16 CAGR  B 2007-16 DD  C 2017-26 CAGR  C 2017-26 DD  trades
+V0 live plan (SPY->3x SPY, QQQ->3x QQQ)  11.1  -38.7             9.3         -15.2             8.9         -38.1            14.5         -38.7   421.0
+V1 every signal -> 3x QQQ                11.2  -42.7             9.0         -18.0             8.4         -37.7            15.6         -42.7   421.0
+V2 every signal -> 3x XLK (tech)         12.1  -42.6             6.4         -20.9             8.0         -34.6            20.6         -42.6   421.0
+V3 every signal -> 3x SMH (semis)        19.7  -46.4            11.2         -31.1            15.4         -39.3            30.4         -46.4   421.0
+
+verdicts (higher CAGR and no worse drawdown in all three eras):
+   V1 every signal -> 3x QQQ: fails
+   V2 every signal -> 3x XLK (tech): fails
+   V3 every signal -> 3x SMH (semis): fails
+
+=== Real funds, 2011-2026 (descriptive) ===
+   V0 live plan (SPY->3x SPY, QQQ->3x QQQ)      CAGR +10.1% maxDD  -39% | 2011-18  +1.9%  -38% | 2019-26 +18.7%  -22%
+   V1 every signal -> 3x QQQ                    CAGR +10.6% maxDD  -44% | 2011-18  +1.5%  -40% | 2019-26 +20.2%  -25%
+   V2 every signal -> 3x XLK (tech)             CAGR +13.2% maxDD  -43% | 2011-18  +0.4%  -40% | 2019-26 +27.0%  -27%
+   V3 every signal -> 3x SMH (semis)            CAGR +21.7% maxDD  -46% | 2011-18  +9.0%  -46% | 2019-26 +35.4%  -41%

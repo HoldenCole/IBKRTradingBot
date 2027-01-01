@@ -1,0 +1,18 @@
+
+W1 at the line, 12 months past the last touch: on Oct 1990 to Oct 1991, Mar 2001 to Aug 2005, Mar 2008 to Oct 2012, Mar 2020 to Apr 2021, Sep 2022 to Oct 2023
+   1987-2006 AGG 64%: +21.9% / -28% / 1.43 against fixed +21.4% / -31% / 1.36, better on 8 of 8 days
+   2007-2026 AGG 67%: +22.9% / -28% / 1.54 against fixed +21.5% / -30% / 1.51, better on 8 of 8 days
+   month-end gain +1.10%, beats 100% of shifts: PASS
+
+W2 back above the line, 12 months: on Apr 2001 to Apr 2002, Jan 2004 to Jan 2005, Nov 2010 to Nov 2011
+   1987-2006 AGG 55%: +20.2% / -28% / 1.42 against fixed +20.6% / -29% / 1.40, better on 0 of 8 days
+   2007-2026 AGG 53%: +19.9% / -26% / 1.55 against fixed +19.8% / -27% / 1.54, better on 6 of 8 days
+   month-end gain -0.10%, beats 45% of shifts: no
+
+W3 at the line, until the old high: on Oct 1990 to Feb 1991, Mar 2001 to May 2007, Mar 2008 to Mar 2013, Mar 2020 to Aug 2020, Sep 2022 to Jan 2024
+   1987-2006 AGG 65%: +21.9% / -28% / 1.46 against fixed +21.6% / -31% / 1.35, better on 7 of 8 days
+   2007-2026 AGG 68%: +22.8% / -28% / 1.55 against fixed +21.6% / -30% / 1.51, better on 8 of 8 days
+   month-end gain +0.85%, beats 90% of shifts: lead
+
+half and half  +20.1% / -28% / 1.42 | +19.5% / -26% / 1.54
+100% AGG       +24.6% / -37% / 1.21 | +25.3% / -37% / 1.44

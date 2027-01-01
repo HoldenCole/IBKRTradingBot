@@ -1,0 +1,23 @@
+{
+  "headline": "A broad sell-off in week 6 of the decline",
+  "deck": "The S&P 500 fell <b>3.2%</b> to 7,066 and is now <b>4.2%</b> below its 200-day average. Ten of 11 sectors fell. Daily breadth is washed out, with 56% of members in a daily cycle decline. Both monthly readings remain above zero. The Nasdaq-100 weekly cycle turned up on Friday.",
+  "changed": [
+    "<b>Broad selling.</b> Ten of 11 sectors fell. Energy lost 6.5% and utilities 5.9%. Only communication rose, by 2.7%.",
+    "<b>Daily washout.</b> 56% of S&P 500 members are in a daily cycle decline, up from 21% a week ago.",
+    "<b>Bonds rallied.</b> The 10-year yield fell 14 bp to 4.88%. Long Treasuries gained 1.6%.",
+    "<b>Oil fell.</b> WTI lost 7.2% to 77.20 and Brent 7.5%. Natural gas rose 10.8%."
+  ],
+  "watch": [
+    "<b>Weekly stage.</b> The S&P 500 weekly trend decline reached week 4 and the cycle week 6. Mature declines have been better entries.",
+    "<b>Nasdaq-100 turn.</b> Its weekly cycle turned up on Friday, with its weekly trend in week 5 of a decline. The S&P 500 has not followed yet.",
+    "<b>Regime dials.</b> The S&P 500 needs +4.3% and commodities +5.3% to regain their 10-month lines by the December close.",
+    "<b>Monthly washout line.</b> 23% of members are in a monthly cycle decline, 27 points short of the 50% line."
+  ],
+  "qb": "Short clocks are washed out, the long clock holds. The <b>daily</b> cycle is in its second day of decline with 56% of members falling. The <b>weekly</b> cycle is in week 6 of its decline and the weekly trend in week 4. The <b>monthly</b> readings remain above zero after 44 and 41 months.",
+  "nasdaq": "The Nasdaq-100 weekly cycle turned up on Friday while its weekly trend sits in week 5 of a decline, and both monthly readings remain above zero.",
+  "equities": "The selling was broad. The S&P 500 fell 3.2%, the equal-weight index 3.6% and the Russell 2000 4.6%. Energy lost 6.5%, utilities 5.9% and materials 5.2%. Communication was the one sector to rise. Technology fell 3.0% and sits 9.5% below its 200-day average.",
+  "macro": "Money moved into Treasuries. The 10-year yield fell 14 bp to 4.88% and the 5-year yield fell to 4.73%. Long Treasuries gained 1.6%. The dollar index rose 0.6% to 105.5, within 0.2% of its one-year high. VIX rose 7.3% to 23.25. High-yield bonds slipped only 0.3%.",
+  "commodities": "Energy led the decline. WTI fell 7.2% to 77.20 and Brent 7.5% to 84.77, both now below their 210-day lines. Silver lost 5.2% and copper 3.4%, while gold fell 1.0%. Natural gas rose 10.8%. Energy stocks fell 1.9 sigma in five days but closed below their 210-day line, so the bounce rule did not apply.",
+  "technicals": "No closing buy trigger fired. SPY closed inside its Bollinger band with a 2-day RSI of 17.0, a day after a reading of 4.6. QQQ closed inside its band with a 2-day RSI of 45.5.",
+  "model": "Growth is in force for December. Both dials are now well below their 10-month lines: the S&P 500 by 4.1% and commodities by 5.0%. On today's prices January would be Deflation. The quadrant balances flag is Intact because both monthly readings remain above zero."
+}

@@ -1,0 +1,10 @@
+1987-2006 VAGG after tax +24.1% (+20.3% to +25.9%), fall -60%; before tax +28.4%, fall -59%
+1987-2006 AGG after tax +19.6% (+17.5% to +20.6%), fall -39%; before tax +24.4%, fall -37%
+1987-2006 MOD after tax +11.8% (+10.8% to +13.0%), fall -20%; before tax +15.0%, fall -19%
+1987-2006 SPX after tax +9.9% (+9.9% to +9.9%), fall -48%; before tax +10.8%, fall -48%
+1987-2006 CONS after tax +8.0% (+7.0% to +8.6%), fall -11%; before tax +10.1%, fall -9%
+2007-2026 VAGG after tax +25.9% (+21.7% to +30.6%), fall -57%; before tax +31.3%, fall -57%
+2007-2026 AGG after tax +19.4% (+17.7% to +22.7%), fall -39%; before tax +24.2%, fall -38%
+2007-2026 MOD after tax +10.4% (+9.8% to +12.0%), fall -17%; before tax +13.1%, fall -15%
+2007-2026 SPX after tax +9.6% (+9.6% to +9.6%), fall -55%; before tax +10.5%, fall -55%
+2007-2026 CONS after tax +6.1% (+5.4% to +6.3%), fall -12%; before tax +7.7%, fall -11%

@@ -1,0 +1,190 @@
+prices to 2026-12-23 SPY 734.46 S&P 500 7378.44
+January, holdings when the crash starts: [{'QLD': 45.0, 'SHY': 16.9, 'GDX': 12.0, 'TLT': 10.0, 'TMF': 6.0, 'QQQ': 6.0, 'SCO': 3.0, 'ERY': 1.1}]
+harsher case, holdings when the crash starts: [{'QLD': 100.0}, {'QLD': 100.0}, {'QLD': 100.0}, {'QLD': 100.0}]
+
+1987, January portfolio: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -23% (315)   12m  -20%   end  -18%   first month -4%   falls -32% to -22%, average -26%   end average -19%
+  VAGG               -36% (315)   12m  -30%   end  -28%   first month -7%   falls -45% to -34%, average -39%   end average -29%
+  MOD                -15% ( 39)   12m   -9%   end   -5%   first month -3%   falls -16% to -10%, average -14%   end average -7%
+  AGG never touched  -46% ( 43)   12m  -32%   end  -30%   first month -5%   falls -46% to -46%, average -46%   end average -30%
+  75/25 AGG/VAGG     -27% (315)   12m  -23%   end  -20%   first month -5%   falls -36% to -25%, average -29%   end average -21%
+  QQQ                -40% ( 43)   12m  -20%   end  -16%   first month -3%   falls -40% to -40%, average -40%   end average -16%
+  SPY                -33% ( 38)   12m  -21%   end  -14%   first month -5%   falls -33% to -33%, average -33%   end average -14%
+  QLD                -67% ( 43)   12m  -48%   end  -45%   first month -7%   falls -67% to -67%, average -67%   end average -45%
+
+2000-02, January portfolio: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -30% ( 15)   12m  -16%   end  +99%   first month -20%   falls -30% to -20%, average -26%   end average +84%
+  VAGG               -48% ( 15)   12m  -38%   end  +77%   first month -32%   falls -48% to -32%, average -40%   end average +64%
+  MOD                 -7% (647)   12m   +4%   end  +66%   first month -3%   falls -7% to -7%, average -7%   end average +61%
+  AGG never touched  -59% (258)   12m  -57%   end  -36%   first month -28%   falls -59% to -59%, average -59%   end average -36%
+  75/25 AGG/VAGG     -35% ( 15)   12m  -22%   end  +95%   first month -23%   falls -35% to -23%, average -29%   end average +79%
+  QQQ                -83% (635)   12m  -64%   end  -69%   first month -23%   falls -83% to -83%, average -83%   end average -69%
+  SPY                -48% (637)   12m  -24%   end  -23%   first month -3%   falls -48% to -48%, average -48%   end average -23%
+  QLD                -99% (635)   12m  -92%   end  -96%   first month -44%   falls -99% to -99%, average -99%   end average -96%
+
+2008, January portfolio: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -20% (265)   12m  +11%   end  +82%   first month +3%   falls -21% to -17%, average -20%   end average +82%
+  VAGG               -25% (265)   12m   +8%   end +107%   first month +4%   falls -25% to -21%, average -24%   end average +107%
+  MOD                -10% (177)   12m  +12%   end  +37%   first month +2%   falls -10% to -10%, average -10%   end average +36%
+  AGG never touched  -54% (282)   12m  -44%   end  -27%   first month +1%   falls -54% to -54%, average -54%   end average -27%
+  75/25 AGG/VAGG     -22% (265)   12m  +10%   end  +88%   first month +4%   falls -22% to -18%, average -21%   end average +88%
+  QQQ                -53% (283)   12m  -39%   end  -13%   first month -0%   falls -53% to -53%, average -53%   end average -13%
+  SPY                -55% (355)   12m  -36%   end  -25%   first month -5%   falls -55% to -55%, average -55%   end average -25%
+  QLD                -83% (355)   12m  -67%   end  -45%   first month -1%   falls -83% to -83%, average -83%   end average -45%
+
+2020, January portfolio: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -23% ( 18)   12m  +54%   end  +54%   first month -18%   falls -25% to -17%, average -22%   end average +61%
+  VAGG               -39% ( 18)   12m  +51%   end  +51%   first month -31%   falls -40% to -27%, average -35%   end average +69%
+  MOD                 -9% (151)   12m  +35%   end  +35%   first month -4%   falls -9% to -9%, average -9%   end average +35%
+  AGG never touched  -28% ( 21)   12m  +40%   end  +40%   first month -28%   falls -28% to -28%, average -28%   end average +40%
+  75/25 AGG/VAGG     -27% ( 18)   12m  +54%   end  +54%   first month -21%   falls -29% to -19%, average -25%   end average +64%
+  QQQ                -29% ( 18)   12m  +33%   end  +33%   first month -25%   falls -29% to -29%, average -29%   end average +33%
+  SPY                -34% ( 23)   12m  +13%   end  +13%   first month -29%   falls -34% to -34%, average -34%   end average +13%
+  QLD                -52% ( 18)   12m  +53%   end  +53%   first month -47%   falls -52% to -52%, average -52%   end average +53%
+
+2022, January portfolio: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -23% (211)   12m  -13%   end  +18%   first month -11%   falls -26% to -22%, average -24%   end average +25%
+  VAGG               -34% (297)   12m  -22%   end  +20%   first month -17%   falls -37% to -33%, average -34%   end average +35%
+  MOD                -13% (201)   12m   -6%   end   +4%   first month -4%   falls -14% to -12%, average -13%   end average +6%
+  AGG never touched  -53% (211)   12m  -47%   end  -19%   first month -12%   falls -53% to -53%, average -53%   end average -19%
+  75/25 AGG/VAGG     -26% (211)   12m  -16%   end  +19%   first month -13%   falls -29% to -24%, average -26%   end average +28%
+  QQQ                -35% (211)   12m  -33%   end   +3%   first month -8%   falls -35% to -35%, average -35%   end average +3%
+  SPY                -24% (195)   12m  -18%   end   +3%   first month -4%   falls -24% to -24%, average -24%   end average +3%
+  QLD                -63% (248)   12m  -62%   end  -16%   first month -17%   falls -63% to -63%, average -63%   end average -16%
+
+1987, after a rally: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -58% (315)   12m  -56%   end  -55%   first month -8%   falls -58% to -35%, average -48%   end average -42%
+  VAGG               -81% (315)   12m  -78%   end  -78%   first month -12%   falls -81% to -57%, average -69%   end average -63%
+  MOD                -17% ( 43)   12m  -13%   end   -9%   first month -4%   falls -17% to -14%, average -16%   end average -9%
+  AGG never touched  -67% ( 43)   12m  -48%   end  -45%   first month -7%   falls -67% to -67%, average -67%   end average -45%
+  75/25 AGG/VAGG     -65% (315)   12m  -63%   end  -62%   first month -9%   falls -65% to -41%, average -54%   end average -48%
+  QQQ                -40% ( 43)   12m  -20%   end  -16%   first month -3%   falls -40% to -40%, average -40%   end average -16%
+  SPY                -33% ( 38)   12m  -21%   end  -14%   first month -5%   falls -33% to -33%, average -33%   end average -14%
+  QLD                -67% ( 43)   12m  -48%   end  -45%   first month -7%   falls -67% to -67%, average -67%   end average -45%
+
+2000-02, after a rally: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -67% ( 90)   12m  -59%   end  -14%   first month -48%   falls -68% to -59%, average -65%   end average -4%
+  VAGG               -83% ( 90)   12m  -80%   end  -53%   first month -64%   falls -83% to -75%, average -81%   end average -40%
+  MOD                -33% ( 90)   12m  -24%   end  +16%   first month -20%   falls -34% to -30%, average -32%   end average +21%
+  AGG never touched  -99% (635)   12m  -92%   end  -96%   first month -44%   falls -99% to -99%, average -99%   end average -96%
+  75/25 AGG/VAGG     -72% ( 90)   12m  -66%   end  -25%   first month -52%   falls -72% to -64%, average -69%   end average -13%
+  QQQ                -83% (635)   12m  -64%   end  -69%   first month -23%   falls -83% to -83%, average -83%   end average -69%
+  SPY                -48% (637)   12m  -24%   end  -23%   first month -3%   falls -48% to -48%, average -48%   end average -23%
+  QLD                -99% (635)   12m  -92%   end  -96%   first month -44%   falls -99% to -99%, average -99%   end average -96%
+
+2008, after a rally: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -32% (265)   12m  -16%   end  +34%   first month +1%   falls -32% to -19%, average -26%   end average +49%
+  VAGG               -44% (265)   12m  -28%   end  +32%   first month +0%   falls -44% to -27%, average -38%   end average +48%
+  MOD                -15% (265)   12m   -2%   end  +19%   first month +2%   falls -16% to -10%, average -13%   end average +23%
+  AGG never touched  -83% (355)   12m  -67%   end  -45%   first month -1%   falls -83% to -83%, average -83%   end average -45%
+  75/25 AGG/VAGG     -35% (265)   12m  -19%   end  +34%   first month +1%   falls -35% to -20%, average -29%   end average +49%
+  QQQ                -53% (283)   12m  -39%   end  -13%   first month -0%   falls -53% to -53%, average -53%   end average -13%
+  SPY                -55% (355)   12m  -36%   end  -25%   first month -5%   falls -55% to -55%, average -55%   end average -25%
+  QLD                -83% (355)   12m  -67%   end  -45%   first month -1%   falls -83% to -83%, average -83%   end average -45%
+
+2020, after a rally: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -41% ( 18)   12m  +19%   end  +19%   first month -35%   falls -46% to -23%, average -38%   end average +29%
+  VAGG               -63% ( 18)   12m   -5%   end   -5%   first month -53%   falls -67% to -34%, average -55%   end average +21%
+  MOD                -12% ( 20)   12m  +30%   end  +30%   first month -11%   falls -15% to -9%, average -12%   end average +26%
+  AGG never touched  -52% ( 18)   12m  +53%   end  +53%   first month -47%   falls -52% to -52%, average -52%   end average +53%
+  75/25 AGG/VAGG     -47% ( 18)   12m  +14%   end  +14%   first month -40%   falls -52% to -26%, average -42%   end average +27%
+  QQQ                -29% ( 18)   12m  +33%   end  +33%   first month -25%   falls -29% to -29%, average -29%   end average +33%
+  SPY                -34% ( 23)   12m  +13%   end  +13%   first month -29%   falls -34% to -34%, average -34%   end average +13%
+  QLD                -52% ( 18)   12m  +53%   end  +53%   first month -47%   falls -52% to -52%, average -52%   end average +53%
+
+2022, after a rally: worst fall (trading days to the low) / after 12 months / at the end; range over the four start dates
+  AGG                -30% (211)   12m  -21%   end  +45%   first month -21%   falls -45% to -30%, average -36%   end average +16%
+  VAGG               -51% (211)   12m  -46%   end  +28%   first month -29%   falls -62% to -51%, average -55%   end average +5%
+  MOD                -15% (201)   12m   -9%   end  +14%   first month -8%   falls -21% to -15%, average -18%   end average +4%
+  AGG never touched  -63% (248)   12m  -62%   end  -16%   first month -17%   falls -63% to -63%, average -63%   end average -16%
+  75/25 AGG/VAGG     -36% (211)   12m  -28%   end  +41%   first month -23%   falls -50% to -36%, average -42%   end average +14%
+  QQQ                -35% (211)   12m  -33%   end   +3%   first month -8%   falls -35% to -35%, average -35%   end average +3%
+  SPY                -24% (195)   12m  -18%   end   +3%   first month -4%   falls -24% to -24%, average -24%   end average +3%
+  QLD                -63% (248)   12m  -62%   end  -16%   first month -17%   falls -63% to -63%, average -63%   end average -16%
+
+1987: Aggressive, every trade (day, real date, value before, S&P against its 200-day, new holdings)
+  day  21  1987-09-25  0.96  -5.9%  GDX 30, QQQ 25, TLT 15, TMF 15, SCO 8, SHY 8
+  day 151  1988-03-31  0.91  -9.3%  TMF 33, GDX 18, SHY 18, QQQ 15, TLT 9, SCO 4, ERY 3
+  day 173  1988-05-03  0.90  -5.1%  TMF 37, SHY 20, GDX 10, TLT 8, QQQ 8, QLD 6, ERY 4, SCO 2, ERX 2, GLD 2, DBC 2
+  day 195  1988-06-03  0.90  -0.8%  TMF 42, SHY 23, QQQ 9, GLD 8, ERX 8, DBC 6, ERY 5
+  day 197  1988-06-07  0.91  +0.1%  TMF 36, SHY 20, QQQ 12, GLD 10, ERX 10, DBC 8, ERY 4
+  day 198  1988-06-08  0.91  -0.5%  TMF 42, SHY 23, QQQ 9, GLD 8, ERX 8, DBC 6, ERY 5
+  day 199  1988-06-09  0.92  +2.0%  TMF 36, SHY 20, QQQ 12, GLD 10, ERX 10, DBC 8, ERY 4
+  day 216  1988-07-05  0.93  +3.8%  QQQ 30, GLD 25, ERX 25, DBC 20
+  day 238  1988-08-04  0.91  +6.1%  QLD 100
+  day 251  1988-08-23  0.80  -0.6%  QLD 75, TMF 15, SHY 8, ERY 2
+  day 253  1988-08-25  0.81  +1.0%  QLD 100
+  day 259  1988-09-02  0.78  -0.3%  QLD 75, TMF 15, SHY 8, ERY 2
+  day 260  1988-09-06  0.80  +2.1%  QLD 100
+  day 303  1988-11-04  0.82  +5.1%  QQQ 24, GLD 20, ERX 20, QLD 20, DBC 16
+  trades in all: 17 over 342 days
+   January: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(21, 238, 10), (16, 233, 8), (11, 272, 5), (6, 223, 9)]
+   after a rally: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(44, 240, 16), (39, 214, 18), (56, 253, 12), (51, 225, 13)]
+
+2000-02: Aggressive, every trade (day, real date, value before, S&P against its 200-day, new holdings)
+  day  21  2000-04-26  0.78  -4.2%  GDX 30, TLT 25, QQQ 15, TMF 15, SCO 8, SHY 8
+  day  41  2000-05-24  0.74  -10.5%  SHY 76, ERY 6, GDX 6, TLT 5, TMF 3, QQQ 3, SCO 1
+  day  64  2000-06-27  0.75  -4.5%  TMF 60, SHY 32, ERY 8
+  day  86  2000-07-28  0.78  -4.4%  GDX 30, TLT 25, QQQ 15, TMF 15, SCO 8, SHY 8
+  day 107  2000-08-28  0.79  +0.1%  QQQ 30, GLD 25, ERX 25, DBC 20
+  day 110  2000-08-31  0.79  -0.1%  QQQ 22, GLD 19, ERX 19, DBC 15, TMF 15, SHY 8, ERY 2
+  day 111  2000-09-01  0.81  +0.9%  QQQ 30, GLD 25, ERX 25, DBC 20
+  day 114  2000-09-07  0.81  -0.7%  QQQ 22, GLD 19, ERX 19, DBC 15, TMF 15, SHY 8, ERY 2
+  day 115  2000-09-08  0.81  +0.0%  QQQ 30, GLD 25, ERX 25, DBC 20
+  day 116  2000-09-11  0.79  -0.5%  QQQ 22, GLD 19, ERX 19, DBC 15, TMF 15, SHY 8, ERY 2
+  day 129  2000-09-28  0.77  -4.5%  TMF 60, SHY 32, ERY 8
+  day 216  2001-02-02  0.88  -3.1%  TMF 42, SHY 22, GDX 12, TLT 10, QQQ 6, ERY 4, SCO 3
+  day 238  2001-03-07  0.86  -10.5%  GDX 30, TLT 25, QQQ 15, TMF 15, SCO 8, SHY 8
+  day 369  2001-09-18  0.89  -16.6%  GDX 30, QQQ 25, TLT 15, TMF 15, SCO 8, SHY 8
+  trades in all: 29 over 946 days
+   January: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(21, 782, 13), (16, 777, 14), (11, 772, 6), (6, 445, 8)]
+   after a rally: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(44, 88, 22), (39, 83, 21), (34, 773, 21), (51, 486, 19)]
+
+2008: Aggressive, every trade (day, real date, value before, S&P against its 200-day, new holdings)
+  day  21  2007-11-08  1.01  -6.8%  TMF 60, SHY 32, ERY 8
+  day 151  2008-05-16  1.03  -1.6%  TMF 51, SHY 28, ERY 6, QQQ 4, GLD 4, ERX 4, DBC 3
+  day 173  2008-06-18  0.98  -5.1%  SHY 92, ERY 8
+  day 195  2008-07-21  1.00  -9.7%  TMF 60, SHY 32, ERY 8
+  day 216  2008-08-19  1.08  -6.5%  TMF 51, SHY 28, ERY 6, GDX 6, QQQ 5, TLT 3, SCO 1
+  day 238  2008-09-19  1.16  -10.3%  GDX 30, TLT 25, QQQ 15, TMF 15, SCO 8, SHY 8
+  day 261  2008-10-22  1.02  -26.4%  GDX 30, QQQ 25, TLT 15, TMF 15, SCO 8, SHY 8
+  day 412  2009-06-01  1.45  -1.0%  SHY 34, QLD 18, GDX 11, QQQ 9, TLT 9, TMF 5, GLD 3, ERX 3, SCO 3, ERY 3, DBC 2
+  day 413  2009-06-02  1.45  +1.7%  SHY 25, QLD 24, GDX 11, QQQ 10, TLT 9, TMF 5, GLD 4, ERX 4, DBC 3, SCO 3, ERY 2
+  day 428  2009-06-23  1.38  -0.9%  SHY 34, QLD 18, GDX 11, QQQ 9, TLT 9, TMF 5, GLD 3, ERX 3, SCO 3, ERY 3, DBC 2
+  day 430  2009-06-25  1.40  +0.4%  SHY 25, QLD 24, GDX 11, QQQ 10, TLT 9, TMF 5, GLD 4, ERX 4, DBC 3, SCO 3, ERY 2
+  day 435  2009-07-02  1.43  +3.8%  QLD 48, QQQ 11, SHY 8, GLD 8, ERX 8, DBC 6, GDX 4, TLT 3, TMF 2, SCO 1, ERY 1
+  day 438  2009-07-08  1.33  -0.4%  QLD 36, SHY 27, QQQ 9, GLD 6, ERX 6, DBC 5, GDX 4, TLT 3, ERY 2, TMF 2, SCO 1
+  day 440  2009-07-10  1.34  +0.1%  QLD 48, QQQ 11, SHY 8, GLD 8, ERX 8, DBC 6, GDX 4, TLT 3, TMF 2, SCO 1, ERY 1
+  trades in all: 18 over 562 days
+   January: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(21, None, 6), (16, None, 5), (11, 446, 4), (6, None, 3)]
+   after a rally: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(23, None, 15), (18, None, 15), (13, 448, 13), (8, 443, 13)]
+
+2020: Aggressive, every trade (day, real date, value before, S&P against its 200-day, new holdings)
+  day  21  2020-03-20  0.79  -28.7%  GDX 30, QQQ 25, TLT 15, TMF 15, SCO 8, SHY 8
+  day  86  2020-06-23  1.11  -2.8%  GDX 30, TLT 25, QQQ 15, TMF 15, SCO 8, SHY 8
+  day 107  2020-07-23  1.21  +3.3%  QLD 100
+  day 129  2020-08-24  1.36  +7.9%  QLD 80, QQQ 6, ERX 5, GLD 5, DBC 4
+  day 173  2020-10-26  1.34  +10.7%  QLD 40, QQQ 18, ERX 15, GLD 15, DBC 12
+  day 195  2020-11-25  1.51  +15.4%  QQQ 30, GLD 25, ERX 25, DBC 20
+  trades in all: 6 over 220 days
+   January: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(21, 107, 6), (16, 102, 7), (11, 76, 10), (6, 114, 7)]
+   after a rally: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(23, 88, 12), (18, 83, 8), (13, 78, 11), (8, 73, 12)]
+
+2022: Aggressive, every trade (day, real date, value before, S&P against its 200-day, new holdings)
+  day  21  2022-02-03  0.90  -5.2%  SHY 92, ERY 8
+  day 151  2022-08-11  0.86  -3.5%  SHY 76, ERY 6, GDX 6, QQQ 5, TMF 3, TLT 3, SCO 1
+  day 173  2022-09-13  0.84  -3.9%  SHY 59, GDX 12, QQQ 10, TLT 6, TMF 6, ERY 4, SCO 3
+  day 195  2022-10-13  0.80  -14.3%  SHY 25, GDX 24, QQQ 20, TLT 12, TMF 12, SCO 6, ERY 2
+  day 216  2022-11-11  0.83  -3.1%  SHY 25, GDX 24, TLT 20, QQQ 12, TMF 12, SCO 6, ERY 2
+  day 238  2022-12-14  0.90  -0.3%  GDX 24, TLT 20, QLD 15, QQQ 12, TMF 12, SHY 11, SCO 6
+  day 259  2023-01-17  0.91  +0.4%  GDX 24, TLT 20, QLD 20, QQQ 12, TMF 12, SHY 6, SCO 6
+  day 261  2023-01-19  0.90  -1.2%  GDX 30, TLT 25, QQQ 15, TMF 15, SCO 8, SHY 8
+  day 282  2023-02-17  0.85  +3.7%  QLD 100
+  day 296  2023-03-10  0.79  -0.6%  QLD 75, SHY 23, ERY 2
+  day 301  2023-03-17  0.85  +0.6%  QLD 100
+  day 302  2023-03-20  0.84  -0.5%  QLD 75, SHY 23, ERY 2
+  day 303  2023-03-21  0.84  +0.4%  GDX 24, TLT 20, QLD 20, QQQ 12, TMF 12, SHY 6, SCO 6
+  day 326  2023-04-24  0.85  +4.4%  QLD 100
+  trades in all: 23 over 500 days
+   January: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(21, 282, 6), (16, 277, 4), (11, 272, 8), (6, 267, 8)]
+   after a rally: days until QLD is under 10%, until 50% or more again, trades in 12 months, by start date: [(23, 263, 22), (18, 278, 18), (13, 230, 13), (29, 268, 15)]

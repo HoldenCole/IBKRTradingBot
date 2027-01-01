@@ -1,0 +1,148 @@
+check against the engines, no costs: 1987-2006 AGG +22.1% here, +22.1% engine; 2007-2026 AGG +26.6% here, +26.6% engine
+
+=== AGG: CAGR / maximum drawdown / Sortino, switches a year, and the drawdown of the model shrunk to the same CAGR ===
+                                            1987-2006                                         2007-2026
+   the model                                +21.7% /-43% / 0.98                               +26.2% /-33% / 1.35                               
+   U  price > 50d > 200d (indi CASH         +13.2% /-44% / 0.66  17.5/yr  control -21%        +14.8% /-36% / 0.91  17.4/yr  control -19%        no
+   U                           DEF          +14.0% /-44% / 0.75  17.3/yr  control -22%        +15.1% /-35% / 0.99  17.6/yr  control -19%        no
+   U                           BOTH         +14.4% /-44% / 0.72  17.8/yr  control -23%        +15.1% /-34% / 0.91  17.5/yr  control -19%        no
+   P  price vs 200d            CASH         +24.5% /-39% / 1.18   8.2/yr  control -43%        +27.0% /-30% / 1.51   7.0/yr  control -33%        no
+   P                           DEF          +24.7% /-39% / 1.20   7.7/yr  control -43%        +27.7% /-29% / 1.57   6.7/yr  control -33%        no
+   P                           BOTH         +23.5% /-39% / 1.12   9.9/yr  control -43%        +28.6% /-41% / 1.55   8.4/yr  control -33%        no
+   B5 5% below 200d            CASH         +23.3% /-41% / 1.08   3.7/yr  control -43%        +24.4% /-34% / 1.29   4.1/yr  control -31%        no
+   B5                          DEF          +23.6% /-41% / 1.09   3.6/yr  control -43%        +24.3% /-35% / 1.29   4.0/yr  control -31%        no
+   B5                          BOTH         +21.8% /-49% / 0.98   3.4/yr  control -43%        +25.8% /-45% / 1.27   4.0/yr  control -33%        no
+   X1 50d vs 200d              CASH         +19.1% /-43% / 0.86   3.9/yr  control -35%        +26.1% /-30% / 1.40   4.1/yr  control -33%        no
+   X1                          DEF          +19.4% /-43% / 0.89   3.6/yr  control -36%        +26.5% /-31% / 1.44   3.9/yr  control -33%        no
+   X1                          BOTH         +20.5% /-44% / 0.91   3.7/yr  control -39%        +24.1% /-52% / 1.08   3.8/yr  control -31%        no
+   X2 20d vs 200d              CASH         +21.0% /-42% / 0.94   4.3/yr  control -41%        +27.7% /-30% / 1.52   4.3/yr  control -33%        no
+   X2                          DEF          +21.0% /-41% / 0.95   4.0/yr  control -41%        +27.7% /-30% / 1.53   4.1/yr  control -33%        no
+   X2                          BOTH         +21.4% /-43% / 0.96   4.5/yr  control -42%        +25.8% /-55% / 1.20   4.2/yr  control -33%        no
+   X3 10d vs 50d               CASH         +20.3% /-34% / 0.99   8.5/yr  control -39%        +16.0% /-30% / 0.91   8.1/yr  control -20%        no
+   X3                          DEF          +21.1% /-32% / 1.10   8.5/yr  control -41%        +15.4% /-30% / 0.93   8.2/yr  control -20%        no
+   X3                          BOTH         +17.9% /-43% / 0.74   9.5/yr  control -32%        +22.2% /-30% / 1.14   8.5/yr  control -28%        no
+
+=== VAGG: CAGR / maximum drawdown / Sortino, switches a year, and the drawdown of the model shrunk to the same CAGR ===
+                                            1987-2006                                         2007-2026
+   the model                                +26.6% /-60% / 0.78                               +33.7% /-47% / 1.16                               
+   U  price > 50d > 200d (indi CASH         +12.4% /-63% / 0.41  17.5/yr  control -19%        +18.3% /-50% / 0.76  17.4/yr  control -26%        no
+   U                           DEF          +13.3% /-60% / 0.46  17.3/yr  control -21%        +18.7% /-50% / 0.83  17.6/yr  control -26%        no
+   U                           BOTH         +14.2% /-59% / 0.46  17.8/yr  control -23%        +19.1% /-48% / 0.78  17.5/yr  control -27%        no
+   P  price vs 200d            CASH         +28.8% /-55% / 0.91   8.2/yr  control -60%        +35.8% /-43% / 1.34   7.0/yr  control -47%        no
+   P                           DEF          +29.1% /-55% / 0.92   7.7/yr  control -60%        +36.7% /-42% / 1.39   6.7/yr  control -47%        no
+   P                           BOTH         +27.8% /-55% / 0.87   9.9/yr  control -60%        +38.1% /-55% / 1.38   8.4/yr  control -47%        no
+   B5 5% below 200d            CASH         +28.6% /-57% / 0.87   3.7/yr  control -60%        +31.1% /-48% / 1.10   4.1/yr  control -44%        no
+   B5                          DEF          +28.9% /-57% / 0.88   3.6/yr  control -60%        +31.1% /-49% / 1.10   4.0/yr  control -43%        no
+   B5                          BOTH         +26.6% /-66% / 0.78   3.4/yr  control -60%        +32.4% /-60% / 1.06   4.0/yr  control -45%        no
+   X1 50d vs 200d              CASH         +21.5% /-60% / 0.63   3.9/yr  control -44%        +34.4% /-45% / 1.23   4.1/yr  control -47%        no
+   X1                          DEF          +21.9% /-60% / 0.65   3.6/yr  control -45%        +34.9% /-46% / 1.26   3.9/yr  control -47%        no
+   X1                          BOTH         +23.6% /-61% / 0.69   3.7/yr  control -50%        +31.5% /-70% / 0.94   3.8/yr  control -44%        no
+   X2 20d vs 200d              CASH         +24.1% /-60% / 0.71   4.3/yr  control -52%        +37.3% /-43% / 1.37   4.3/yr  control -47%        no
+   X2                          DEF          +24.1% /-60% / 0.71   4.0/yr  control -52%        +37.3% /-43% / 1.38   4.1/yr  control -47%        no
+   X2                          BOTH         +25.3% /-60% / 0.74   4.5/yr  control -56%        +34.2% /-73% / 1.06   4.2/yr  control -47%        no
+   X3 10d vs 50d               CASH         +23.7% /-49% / 0.76   8.5/yr  control -51%        +19.5% /-43% / 0.75   8.1/yr  control -28%        no
+   X3                          DEF          +24.7% /-47% / 0.83   8.5/yr  control -54%        +18.8% /-43% / 0.76   8.2/yr  control -27%        no
+   X3                          BOTH         +19.5% /-75% / 0.53   9.5/yr  control -38%        +28.4% /-43% / 0.98   8.5/yr  control -40%        no
+
+=== MOD: CAGR / maximum drawdown / Sortino, switches a year, and the drawdown of the model shrunk to the same CAGR ===
+                                            1987-2006                                         2007-2026
+   the model                                +13.4% /-24% / 1.36                               +14.5% /-14% / 1.63                               
+   U  price > 50d > 200d (indi CASH         +10.4% /-20% / 1.28  17.5/yr  control -16%         +8.1% /-13% / 1.00  18.6/yr  control  -7%        no
+   U                           DEF          +11.2% /-19% / 1.46  17.3/yr  control -18%         +8.6% /-18% / 1.11  18.8/yr  control  -8%        no
+   U                           BOTH         +10.8% /-20% / 1.32  17.8/yr  control -17%         +8.3% /-13% / 1.02  18.8/yr  control  -8%        no
+   P  price vs 200d            CASH         +15.1% /-19% / 1.73   8.2/yr  control -24%        +13.9% /-13% / 1.63   8.8/yr  control -14%        no
+   P                           DEF          +15.2% /-19% / 1.76   7.7/yr  control -24%        +14.5% /-14% / 1.71   8.6/yr  control -14%        no
+   P                           BOTH         +14.3% /-19% / 1.64   9.9/yr  control -24%        +14.8% /-17% / 1.71  10.4/yr  control -14%        no
+   B5 5% below 200d            CASH         +14.9% /-19% / 1.64   3.7/yr  control -24%        +13.6% /-15% / 1.54   6.0/yr  control -13%        no
+   B5                          DEF          +15.1% /-19% / 1.66   3.6/yr  control -24%        +13.5% /-16% / 1.53   5.9/yr  control -13%        no
+   B5                          BOTH         +14.5% /-19% / 1.58   3.4/yr  control -24%        +14.5% /-20% / 1.58   6.2/yr  control -14%        no
+   X1 50d vs 200d              CASH         +12.7% /-24% / 1.29   3.9/yr  control -22%        +14.1% /-13% / 1.60   6.0/yr  control -14%        no
+   X1                          DEF          +13.0% /-24% / 1.33   3.6/yr  control -23%        +14.4% /-13% / 1.65   5.8/yr  control -14%        no
+   X1                          BOTH         +12.6% /-26% / 1.28   3.7/yr  control -22%        +13.6% /-19% / 1.40   5.9/yr  control -13%        no
+   X2 20d vs 200d              CASH         +13.5% /-22% / 1.40   4.3/yr  control -24%        +14.3% /-13% / 1.63   6.1/yr  control -14%        no
+   X2                          DEF          +13.5% /-21% / 1.40   4.0/yr  control -24%        +14.3% /-13% / 1.64   5.9/yr  control -14%        no
+   X2                          BOTH         +13.2% /-24% / 1.36   4.5/yr  control -24%        +14.0% /-21% / 1.48   6.2/yr  control -14%        no
+   X3 10d vs 50d               CASH         +12.6% /-16% / 1.46   8.5/yr  control -22%         +9.5% /-12% / 1.11   9.4/yr  control  -9%        no
+   X3                          DEF          +13.2% /-17% / 1.61   8.5/yr  control -24%         +9.2% /-15% / 1.12   9.5/yr  control  -8%        no
+   X3                          BOTH         +11.9% /-16% / 1.23   9.5/yr  control -20%        +11.6% /-18% / 1.28   9.9/yr  control -11%        no
+
+=== No trial earned a verdict on AGG ===
+
+=== The same triggers on the plain S&P 500, in or in bills ===
+                                                 1928-1949         1950-1986         1987-2006         2007-2026
+   held throughout                          -0.2% /-86%     +7.5% /-48%     +9.2% /-49%     +8.6% /-57% 
+   U price > 50d > 200d (indices rule)      +4.5% /-37%     +9.0% /-10%     +4.5% /-23%     +3.5% /-24% 
+   P price vs 200d                          +5.5% /-49%     +9.9% /-14%     +8.7% /-24%     +6.1% /-21% 
+   B5 5% below 200d                         +3.9% /-47%     +9.0% /-17%    +10.5% /-26%     +6.2% /-26% 
+   X1 50d vs 200d                           +4.3% /-46%     +9.3% /-17%     +9.2% /-33%     +7.5% /-34% 
+   X2 20d vs 200d                           +4.1% /-55%     +8.7% /-18%     +8.5% /-33%     +7.5% /-34% 
+   X3 10d vs 50d                            +4.5% /-49%     +7.4% /-18%     +7.4% /-27%     +5.2% /-26% 
+
+=== The indices rule by itself on the Nasdaq-100 fund, against AGG ===
+   1987-2006: held 1x +12.6% /-83% / 0.59; rule 1x +10.2% /-25% / 0.65; rule 2x +12.9% /-47% / 0.41; rule 3x +13.3% /-69% / 0.28; AGG +21.7% /-43% / 0.98
+   2007-2026: held 1x +15.7% /-53% / 0.91; rule 1x  +7.0% /-21% / 0.58; rule 2x +10.6% /-38% / 0.44; rule 3x +13.4% /-52% / 0.37; AGG +26.2% /-33% / 1.35
+
+=== AGG's worst falls, and the same dates with each trigger (CASH) ===
+   1987-08-04 to 1988-11-21: model -43%; U -15%, P -31%, B5 -30%, X1 -43%, X2 -42%, X3 -14%
+   1998-07-21 to 1998-08-31: model -41%; U -17%, P -22%, B5 -41%, X1 -41%, X2 -41%, X3 -18%
+   1997-08-21 to 1997-12-24: model -36%; U -36%, P -36%, B5 -36%, X1 -36%, X2 -36%, X3 -34%
+   1992-01-16 to 1992-08-24: model -35%; U -22%, P -39%, B5 -35%, X1 -35%, X2 -35%, X3 -14%
+   1997-01-13 to 1997-04-02: model -31%; U -25%, P -31%, B5 -31%, X1 -31%, X2 -31%, X3 -27%
+   2010-04-26 to 2010-09-10: model -33%; U -11%, P -29%, B5 -31%, X1 -26%, X2 -22%, X3 -15%
+   2018-10-04 to 2018-12-24: model -33%; U -8%, P -9%, B5 -16%, X1 -11%, X2 -6%, X3 -0%
+   2015-07-21 to 2016-01-27: model -31%; U -17%, P -15%, B5 -34%, X1 -30%, X2 -24%, X3 -3%
+   2020-02-20 to 2020-03-13: model -30%; U -19%, P -30%, B5 -30%, X1 -30%, X2 -30%, X3 -30%
+   2022-04-19 to 2022-12-28: model -24%; U +6%, P -0%, B5 -24%, X1 +6%, X2 -2%, X3 -22%
+
+state at the last close: U OUT, P OUT, B5 OUT, X1 IN, X2 OUT, X3 OUT (2026-12-21)
+
+=== Added after the results: attempts to break P DEF ===
+1. Trade later, or at higher cost (AGG): CAGR / maximum drawdown / Sortino
+   the model               +21.7% /-43% / 0.98   |   +26.2% /-33% / 1.35
+   at the signal's close   +24.7% /-39% / 1.20   |   +27.7% /-29% / 1.57
+   one session later       +22.8% /-36% / 1.11   |   +23.3% /-34% / 1.29
+   two sessions later      +21.4% /-41% / 0.99   |   +24.1% /-30% / 1.33
+   0.20% a side            +21.9% /-40% / 1.07   |   +25.4% /-30% / 1.44     model at 0.20%: +20.4% /-43% / 0.92 | +25.0% /-34% / 1.29
+   one later and 0.20%     +20.0% /-37% / 0.98   |   +21.0% /-36% / 1.16     model at 0.20%: +20.4% /-43% / 0.92 | +25.0% /-34% / 1.29
+
+2. Other averages, and a buffer before selling (AGG; change against the model: CAGR points, drawdown points)
+   100d sell 0% below:  -0.4  +1.3 |  -4.3  -5.3
+   100d sell 1% below:  -0.2  -0.6 |  -3.1  +0.4
+   100d sell 2% below:  +0.5  +1.6 |  -2.1  +4.2
+   125d sell 0% below:  +0.1  +0.1 |  -3.5  +4.2
+   125d sell 1% below:  +1.7  +3.0 |  -1.9  +4.2
+   125d sell 2% below:  +1.2  +3.4 |  -1.5  +4.2
+   150d sell 0% below:  +1.2  +3.3 |  -1.0  +4.2
+   150d sell 1% below:  +0.7  +6.4 |  -0.6  +4.2
+   150d sell 2% below:  +1.5  +6.4 |  +0.4  +4.2  both better
+   175d sell 0% below:  +1.7  +4.1 |  -0.0  +4.2
+   175d sell 1% below:  +1.8  +6.4 |  -0.4  +4.2
+   175d sell 2% below:  +2.2  +6.4 |  +1.0  +4.2  both better
+   200d sell 0% below:  +3.1  +3.2 |  +1.5  +4.2  both better
+   200d sell 1% below:  +1.8  +6.4 |  -0.5  +4.0
+   200d sell 2% below:  +2.4  +6.4 |  -1.1  +2.9
+   225d sell 0% below:  +2.6  +6.4 |  +0.8  +4.2  both better
+   225d sell 1% below:  +1.4  +6.4 |  +0.3  +2.7  both better
+   225d sell 2% below:  +1.4  +1.1 |  -0.6  +3.3
+   250d sell 0% below:  +2.2  +6.4 |  -0.3  +2.3
+   250d sell 1% below:  +0.4  +1.1 |  -0.6  +2.1
+   250d sell 2% below:  +1.9  +1.1 |  +0.3  +3.3  both better
+   return and drawdown better in both eras: 6 of 21; drawdown better in both: 19 of 21; return better in 1987-2006: 19 of 21, in 2007-2026: 6 of 21
+
+3. The same in/out pattern moved to random dates (400 draws an era, AGG)
+   1987-2006: median draw +16.9% / -42%; draws with a higher return 0.5%, a smaller fall 13.5%, a higher Sortino 1.5%
+   2007-2026: median draw +21.5% / -33%; draws with a higher return 0.8%, a smaller fall 0.8%, a higher Sortino 0.8%
+
+4. Where it helps: yearly return with the trigger minus the model (AGG, points)
+   1987-2006: 1987 +24, 1988 -4, 1990 +6, 1991 +12, 1992 -7, 1994 +3, 1998 +85, 1999 -2, 2000 -12, 2002 +6, 2004 -7, 2005 -3, 2006 +3; better 7, worse 6, same 8
+      total gain +0.50 in logs, of which the best five months +0.76: 1998-08, 1987-10, 1994-03, 2002-04, 2000-03
+   2007-2026: 2007 -5, 2010 +10, 2011 +7, 2012 -7, 2014 -4, 2015 -2, 2016 +14, 2018 +18, 2020 +2, 2022 +15, 2023 -15, 2025 -9, 2026 -13; better 6, worse 7, same 7
+      total gain +0.24 in logs, of which the best five months +0.63: 2018-12, 2016-01, 2022-12, 2010-08, 2010-06
+
+5. Rough after-tax return a year (30% short-term, 15% long-term): model, then with the trigger
+   AGG 1987-2006: +17.4% to +19.7%
+   AGG 2007-2026: +21.2% to +22.3%
+   VAGG 1987-2006: +22.5% to +24.4%
+   VAGG 2007-2026: +27.8% to +30.2%
+
+6. Today: SPY -0.05% from its 200-day average (dividend-adjusted); AGG's month book ('G', {'QLD': 1.0}); with the trigger out {'SHY': 0.925, 'ERY': 0.075}

@@ -1,0 +1,25 @@
+100% at the close: +10.9% fall -10.8% worst 12m -10.4% worst yr  -5.5% (1994) losing yrs  14% mths  31% worst mth -5.6% |  +8.6% fall -10.3% worst 12m  -7.2% worst yr  -4.7% (2015) losing yrs  15% mths  35% worst mth -6.1%
+100% one day late:  +9.9% fall -15.3% worst 12m -12.4% worst yr  -7.5% (1994) losing yrs  14% mths  32% worst mth -5.2% |  +8.2% fall -10.2% worst 12m  -7.6% worst yr  -4.8% (2015) losing yrs  15% mths  37% worst mth -6.1%
+100% no trigger  : +10.0% fall -17.3% worst 12m -14.7% worst yr  -7.8% (1994) losing yrs  14% mths  32% worst mth -14.1% |  +9.2% fall -10.2% worst 12m  -6.3% worst yr  -2.1% (2015) losing yrs  10% mths  34% worst mth -6.1%
+95% at the close: +10.6% fall -10.1% worst 12m  -9.7% worst yr  -5.0% (1994) losing yrs  14% mths  31% worst mth -5.3% |  +8.2% fall -9.8% worst 12m  -6.9% worst yr  -4.5% (2015) losing yrs  15% mths  35% worst mth -5.8%
+95% one day late:  +9.6% fall -14.6% worst 12m -11.6% worst yr  -7.0% (1994) losing yrs  14% mths  32% worst mth -4.9% |  +7.9% fall -9.8% worst 12m  -7.2% worst yr  -4.6% (2015) losing yrs  15% mths  37% worst mth -5.8%
+95% no trigger  :  +9.7% fall -16.4% worst 12m -13.7% worst yr  -7.2% (1994) losing yrs  14% mths  32% worst mth -13.4% |  +8.8% fall -9.8% worst 12m  -5.9% worst yr  -2.0% (2015) losing yrs  10% mths  34% worst mth -5.8%
+90% at the close: +10.3% fall -9.4% worst 12m  -9.0% worst yr  -4.5% (1994) losing yrs  14% mths  31% worst mth -5.0% |  +7.9% fall -9.3% worst 12m  -6.5% worst yr  -4.2% (2015) losing yrs  15% mths  35% worst mth -5.5%
+90% one day late:  +9.3% fall -13.8% worst 12m -10.8% worst yr  -6.4% (1994) losing yrs  14% mths  32% worst mth -4.6% |  +7.6% fall -9.3% worst 12m  -6.9% worst yr  -4.3% (2015) losing yrs  15% mths  36% worst mth -5.5%
+90% no trigger  :  +9.5% fall -15.5% worst 12m -12.7% worst yr  -6.6% (1994) losing yrs  14% mths  32% worst mth -12.7% |  +8.5% fall -9.3% worst 12m  -5.6% worst yr  -1.9% (2015) losing yrs  10% mths  34% worst mth -5.5%
+85% at the close:  +9.9% fall -8.7% worst 12m  -8.3% worst yr  -4.0% (1994) losing yrs  10% mths  31% worst mth -4.7% |  +7.6% fall -8.8% worst 12m  -6.1% worst yr  -3.9% (2015) losing yrs  15% mths  34% worst mth -5.2%
+85% one day late:  +9.1% fall -13.0% worst 12m -10.0% worst yr  -5.8% (1994) losing yrs  10% mths  31% worst mth -4.3% |  +7.3% fall -8.8% worst 12m  -6.8% worst yr  -4.0% (2015) losing yrs  15% mths  36% worst mth -5.2%
+85% no trigger  :  +9.2% fall -14.6% worst 12m -11.7% worst yr  -6.0% (1994) losing yrs  10% mths  31% worst mth -12.0% |  +8.1% fall -8.8% worst 12m  -5.3% worst yr  -1.7% (2015) losing yrs  10% mths  34% worst mth -5.2%
+80% at the close:  +9.6% fall -8.1% worst 12m  -7.6% worst yr  -3.5% (1994) losing yrs  10% mths  30% worst mth -4.4% |  +7.2% fall -8.4% worst 12m  -5.7% worst yr  -3.7% (2015) losing yrs  15% mths  34% worst mth -4.9%
+80% one day late:  +8.8% fall -12.1% worst 12m  -9.2% worst yr  -5.3% (1994) losing yrs  10% mths  30% worst mth -4.1% |  +7.0% fall -8.4% worst 12m  -6.7% worst yr  -3.8% (2015) losing yrs  15% mths  36% worst mth -4.9%
+80% no trigger  :  +8.9% fall -13.8% worst 12m -10.8% worst yr  -5.4% (1994) losing yrs  10% mths  30% worst mth -11.3% |  +7.7% fall -8.4% worst 12m  -4.9% worst yr  -1.6% (2015) losing yrs  10% mths  34% worst mth -4.9%
+90% with a 150-day average: +9.9% / -10.6% | +7.1% / -12.7%
+90% with a 175-day average: +9.9% / -11.5% | +7.5% / -9.5%
+90% with a 225-day average: +10.1% / -10.0% | +7.9% / -9.5%
+90% with a 250-day average: +9.7% / -10.9% | +7.8% / -9.3%
+
+=== The adopted version (matrix v10), run through the live cells; lag 0, 1, 2 sessions, then double costs ===
+lag 0 +10.3% fall -9.4% worst 12m  -9.0% worst yr  -4.5% (1994) losing yrs  14% mths  31% worst mth -5.0% |  +7.9% fall -9.3% worst 12m  -6.5% worst yr  -4.2% (2015) losing yrs  15% mths  35% worst mth -5.5%
+lag 1  +9.3% fall -13.8% worst 12m -10.8% worst yr  -6.4% (1994) losing yrs  14% mths  32% worst mth -4.6% |  +7.6% fall -9.3% worst 12m  -6.9% worst yr  -4.3% (2015) losing yrs  15% mths  36% worst mth -5.5%
+lag 2  +9.4% fall -12.2% worst 12m -11.8% worst yr  -7.4% (1994) losing yrs  14% mths  32% worst mth -7.9% |  +7.1% fall -9.3% worst 12m  -6.1% worst yr  -3.7% (2015) losing yrs  15% mths  37% worst mth -5.8%
+0.10% a side  +9.8% fall -10.5% worst 12m -10.1% worst yr  -5.6% (1994) losing yrs  14% mths  32% worst mth -5.4% |  +7.3% fall -9.6% worst 12m  -7.8% worst yr  -5.4% (2015) losing yrs  15% mths  36% worst mth -5.5%
