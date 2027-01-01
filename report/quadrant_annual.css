@@ -1,0 +1,29 @@
+/* Quadrant Annual: landscape overrides on top of quadrant_weekly.css. */
+@page { size: 11in 8.5in; margin: 0; }
+body { font-size: 9.8pt; }
+.page { width: 11in; height: 8.5in; padding: 0.38in 0.62in 0.395in; }
+.page.cover { padding: 0; }
+.rh { font-size: 7pt; } .rh .meta { font-size: 7.4pt; } .rf { font-size: 7pt; }
+.sec { margin: 11pt 0 9pt; grid-template-columns: 0.5in 1fr; } .sec .no { font-size: 9pt; padding-top: 8pt; } .sec h2 { font-size: 24pt; }
+.sec p.lede { font-size: 10.6pt; max-width: 8.9in; margin-top: 4pt; }
+h3 { font-size: 7.6pt; letter-spacing: 0.1em; margin-bottom: 5pt; } h3 .sub { font-size: 8.4pt; }
+p { font-size: 9.8pt; line-height: 1.45; } p.src { font-size: 7.6pt; line-height: 1.4; } p.note { font-size: 8.8pt; }
+table.t { font-size: 9.4pt; } table.t th { font-size: 7.2pt; letter-spacing: 0.06em; } table.t td { padding-top: 4.3pt; padding-bottom: 4.3pt; } table.t.tight td { padding-top: 3.2pt; padding-bottom: 3.2pt; }
+table.t td .sym { font-size: 8pt; } .wb { width: 80pt; height: 7pt; }
+.mast { padding: 0.36in 0.62in 0.3in; } .mast h1 { font-size: 46pt; } .mast .top { font-size: 8pt; } .mast .tag { font-size: 10.4pt; max-width: 5.6in; } .mast .wave { width: 2.5in; right: 0.62in; }
+.cover .body { padding: 0.24in 0.62in 0.395in; } .headline { font-size: 27pt; max-width: 9.4in; } .deck { font-size: 11pt; max-width: 9.4in; }
+.kicker { font-size: 7.6pt; } .trio3 { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 0.3in; margin-top: 14pt; }
+ul.pts li { font-size: 9.6pt; line-height: 1.42; padding: 4.6pt 0 4.6pt 13pt; } ul.pts li::before { top: 11.6pt; }
+.tile .k { font-size: 7.2pt; } .tile .v { font-size: 20pt; } .tile .c { font-size: 8.4pt; white-space: normal; } .tile .c span { width: auto; }
+.tiles.t5 { grid-template-columns: repeat(5, 1fr); }
+.box p { font-size: 9.4pt; line-height: 1.45; } .box { padding: 10pt 13pt 7pt; }
+.board th { font-size: 7.4pt; } .board th .tfn { font-size: 8pt; } .board th:first-child, .board td:first-child { width: 1.5in; } .board .rl, .st .nm { font-size: 9.2pt; } .board .rl small, .st .ct { font-size: 8pt; } .seg i { font-size: 7.6pt; } .seg { height: 15pt; } .legend { font-size: 8.2pt; } .code { font-size: 8.4pt; }
+.sw { width: 13.5pt; height: 13.5pt; font-size: 8.2pt; }
+.rmap { grid-template-columns: 0.24in 1fr 1fr; gap: 5pt; } .rmap .ax, .rmap .ay { font-size: 7.4pt; } .rc { min-height: 1.72in; padding: 11pt 13pt; } .rc .rn { font-size: 17pt; } .rc .rd { font-size: 9pt; } .rc .hold { font-size: 8.9pt; line-height: 1.42; margin-top: 6pt; } .rc .tag { font-size: 7.2pt; }
+.rc.cur .hold { color: #e4e8ec; }
+ol.ev { list-style: none; counter-reset: ev; columns: 2; column-gap: 0.34in; } ol.ev li { counter-increment: ev; font-size: 9.2pt; line-height: 1.4; padding: 3.4pt 0 3.4pt 20pt; position: relative; break-inside: avoid; }
+ol.ev li::before { content: counter(ev); position: absolute; left: 0; top: 4pt; width: 13pt; height: 13pt; border-radius: 50%; background: var(--ink); color: #fff; font-size: 7.4pt; font-weight: 600; text-align: center; line-height: 13pt; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 0.28in; } .steps h4 { font-family: var(--serif); font-weight: 540; font-size: 13pt; margin: 3pt 0 3pt; } .steps .n { font-family: var(--mono); font-size: 8pt; color: var(--muted); } .steps > div { border-top: 0.75pt solid var(--ink); padding-top: 6pt; }
+.method p, .method li { font-size: 8.7pt; } .method h3 { margin-top: 8pt; }
+.neg { color: #b3322e; }
+.cover ul.pts li { font-size: 11pt; line-height: 1.46; padding-top: 6.4pt; padding-bottom: 6.4pt; } .cover ul.pts li::before { top: 14pt; } .cover .trio3 { margin-top: 20pt; }

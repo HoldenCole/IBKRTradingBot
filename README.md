@@ -352,7 +352,7 @@ Recurring lessons:
 
 ## 9. Quadrant Weekly, the research report
 
-A nine-page PDF, `reports/Quadrant_Weekly_YYYY-MM-DD.pdf`, built each Saturday.
+A nine-page PDF, `reports/Quadrant_Weekly_YYYY-MM-DD.pdf`, built each Saturday. The yearly edition for outside readers is `reports/Quadrant_Annual_2026-2027.pdf` (`src/report/annual.py`, data from `research/annual_2026.py`).
 
 | Page | Content |
 |---|---|
